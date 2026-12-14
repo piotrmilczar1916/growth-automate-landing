@@ -1,33 +1,45 @@
 # Growth Automate
 
-Statyczna strona w Astro. Wymaga Node.js zgodnego z Astro 7 (testowana z Node 24.15 i npm 11).
+Statyczne strony w Astro i funkcja Vercel `POST /api/lead`. Wymaga Node.js zgodnego z Astro 7 (testowana z Node 24.15 i npm 11).
 
 - `npm ci` — instalacja zależności z pliku blokady.
 - `npm run dev` — serwer lokalny, domyślnie http://localhost:4321.
-- `npm run build` — generowanie gotowych plików w `dist/`.
-- `npm run preview` — podgląd ostatniego buildu.
+- `npm run build` — generowanie stron i funkcji w `.vercel/output/`. Sam hosting statyczny nie obsłuży formularza.
+- `npm run test:lead` — testy Playwright z lokalnym serwerem HTTP zamiast GHL. Przed pierwszym uruchomieniem `npx playwright install chromium` lub `PLAYWRIGHT_CHANNEL=chrome npm run test:lead` z zainstalowanym Chrome.
 
 ## Przed publikacją
 
-1. W Vercel → Settings → Environment Variables (lokalnie w `.env`) ustaw publiczne dane używane przez `src/site.ts`:
-   - `PUBLIC_BOOKING_URL` — pełny adres HTTPS z atrybutu `src` iframe kalendarza GoHighLevel, nie cały kod osadzenia. Kalendarz ładuje się po otwarciu okna. Bez adresu HTTPS okno pokazuje kontakt.
-   - `PUBLIC_CONTACT_EMAIL` i `PUBLIC_CONTACT_PHONE` — adres e-mail i telefon do kontaktu. Bez nich wyświetlają się placeholdery, a linki nie zawierają adresata ani numeru.
+1. W Vercel → Settings → Environment Variables (lokalnie w `.env`) ustaw zmienne:
+   - `GHL_WEBHOOK_URL` — **tylko po stronie serwera**, `[[UZUPEŁNIJ: URL webhooka workflow GHL]]`. Ustaw osobno dla każdego środowiska. Nie dodawaj prefiksu `PUBLIC_`, nie wklejaj adresu do repozytorium. Bez adresu API zwraca 503, formularz zachowuje dane i nie pokazuje potwierdzenia.
+   - `PUBLIC_BUDGET_RANGES` — `[[UZUPEŁNIJ: widełki budżetu]]`. Etykiety oddziel `|`, od najniższej do najwyższej. „Jeszcze nie wiem” dodaje się automatycznie. Bez widełek tylko ta odpowiedź jest aktywna.
+   - `PUBLIC_LEAD_CONSENT` — `[[UZUPEŁNIJ: treść zgody do weryfikacji prawnej]]`. Wstaw sam tekst, link do polityki jest już w komponencie.
+   - `PUBLIC_BOOKING_URL` — pełny adres HTTPS z `src` iframe kalendarza GHL. Dopiero po przyjęciu zgłoszenia przez webhook (HTTP 2xx) formularz pokazuje kalendarz lub, bez adresu, podziękowanie i dane kontaktowe.
+   - `PUBLIC_BOOKING_PREFILL_PARAMS` — opcjonalne nazwy trzech parametrów rozdzielone przecinkami w kolejności: imię, telefon, e-mail. Potwierdź ich obsługę dla konkretnego kalendarza GHL przed włączeniem. Jeśli brak potwierdzenia, zostaw puste: dane osobowe nie będą dołączane do URL. Przy włączeniu mogą trafić do logów adresata.
+   - `PUBLIC_CONTACT_EMAIL` i `PUBLIC_CONTACT_PHONE` — opcjonalnie zastępują domyślny adres e-mail i numer telefonu z `src/site.ts`.
    - `PUBLIC_COMPANY_DETAILS` — nazwa firmy, NIP i adres do stopki.
 2. Ustaw `SITE_URL` w środowisku procesu budowania na publiczny adres HTTPS witryny. Astro użyje go do adresu kanonicznego i pełnych adresów Open Graph. Bez tej zmiennej obraz OG ma ścieżkę względną.
-3. Uzupełnij `src/pages/polityka-prywatnosci.astro` zgodnie z faktycznym przetwarzaniem danych. Po weryfikacji prawnej usuń `noindex` ze strony dokumentu. Sama wzmianka o pikselu Meta w szkielecie nie włącza śledzenia.
+3. Uzupełnij `src/pages/polityka-prywatnosci.astro` zgodnie z faktycznym przetwarzaniem danych, w tym przekazywaniem danych do GHL oraz zapisem UTM i referrera w `sessionStorage`. Po weryfikacji prawnej usuń `noindex` ze strony dokumentu. Sama wzmianka o pikselu Meta w szkielecie nie włącza śledzenia.
 4. Po zmianie zmiennych zbuduj stronę ponownie. W podglądzie Vercel sprawdź osadzenie i rezerwację w GHL, linki kontaktowe i dokument prywatności. Nie publikuj wersji z placeholderami.
+
+## Formularz i workflow GHL
+
+`src/components/LeadForm.astro` zawiera kroki i wygląd karty, `src/lead/client.ts` obsługuje nawigację, błędy i wysyłkę. Wspólna walidacja jest w `src/lead/fields.ts`, a przekazanie do GHL w `src/pages/api/lead.ts`.
+
+Zmapuj w workflow pola JSON: `company`, `service`, `city`, `serviceType`, `otherService`, `sources` (tablica), `otherSource`, `capacity`, `budget`, `firstName`, `phone`, `email`, `consent` (boolean), `timestamp` (ISO UTC), `pageUrl`, `tag`, `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `referrer`. Źródło bez UTM to `organic`. W przeglądarce między odsłonami przechowywane są tylko parametry kampanii i referrer, nie odpowiedzi.
+
+Serwer przypisuje `pasuje` dla usługi innej niż „Inna usługa”, dostępnych mocy i budżetu powyżej najniższych widełek. Pozostałe zgłoszenia mają `do-sprawdzenia`. Obie grupy przechodzą do tego samego kroku. Limit 8 prób na minutę na IP działa w pamięci jednej instancji, nie jest współdzielony między instancjami Vercel.
 
 ## Edycja
 
 `src/pages/index.astro` składa stronę i zawiera sekcję problemu oraz metadane.
 Sekcje i komponenty wielokrotnego użytku są w `src/components/`, a wspólne kolory, odstępy i typografia w `src/styles/global.css`.
-`Hero.astro`, `System.astro` i `Paths.astro` zawierają wyłącznie przykładowe dane prezentacji. Strona nie łączy się z CRM.
+Przykłady w `System.astro` to dane demonstracyjne, niezwiązane z wysyłką formularza.
 
 ### Fotografie
 
-Zamień pliki w `src/images/` zachowując nazwy. Astro podczas budowania generuje rozmiary WebP oraz JPG dla Open Graph. Przy zmianie zdjęć sprawdź opisy alternatywne, kadr mobilny i pozycję znacznika na wentylatorze w `Hero.astro`.
+Zamień pliki w `src/images/` zachowując nazwy. Astro podczas budowania generuje rozmiary WebP oraz JPG dla Open Graph. Przy zmianie zdjęć sprawdź opisy alternatywne i kadr mobilny.
 
-- `klimatyzacja.jpg` — [Nevtuğ Yalçın, klimatyzator na elewacji](https://www.pexels.com/photo/minimalist-outdoor-air-conditioner-unit-against-blue-sky-39318564/), hero.
+- `klimatyzacja.jpg` — [Nevtuğ Yalçın, klimatyzator na elewacji](https://www.pexels.com/photo/minimalist-outdoor-air-conditioner-unit-against-blue-sky-39318564/), nieużywane w obecnym hero.
 - `pompa-ogrod.jpg` — [alpha innotec, pompa ciepła przy domu](https://www.pexels.com/photo/modern-heat-pump-in-residential-setting-38067300/), przykład reklamy.
 - `serwis-hvac.jpg` — [Kathleen Austin Kuhn, przegląd jednostki zewnętrznej](https://www.pexels.com/photo/technician-inspecting-outdoor-hvac-unit-32497161/), sekcja „Dla kogo”.
 - `pompy-instalacja.jpg` — [alpha innotec, instalacja pomp ciepła](https://www.pexels.com/photo/modern-heat-pump-installation-for-energy-efficiency-38067246/), tło kontaktu i Open Graph.

@@ -6,8 +6,6 @@ import Booking from './Booking.astro';
 import ContactLinks from './ContactLinks.astro';
 import Icon from './Icon.astro';
 import { site, navigation } from '../site';
-
-const hasCalendar = URL.canParse(site.bookingUrl) && new URL(site.bookingUrl).protocol === 'https:';
 ---
 <section id="kontakt" class="block dark">
   <Image src={heatPumps} alt="" widths={[640, 1024, 1440, 1920]} sizes="(max-width: 900px) 960px, 100vw" format="webp"/>
@@ -21,7 +19,7 @@ const hasCalendar = URL.canParse(site.bookingUrl) && new URL(site.bookingUrl).pr
   <div class="links">
     <div>
       <Brand />
-      <p class="body">System pozyskiwania i obsługi zapytań dla firm usługowych w Polsce.</p>
+      <p class="body">System pozyskiwania i obsługi zapytań dla lokalnych firm usługowych w Polsce.</p>
     </div>
     <nav aria-label="Stopka">
       {navigation.map(({ label, href }) => <a href={href}>{label}</a>)}
@@ -38,36 +36,6 @@ const hasCalendar = URL.canParse(site.bookingUrl) && new URL(site.bookingUrl).pr
     <a class="back" href="#start">Wróć na górę <Icon name="down" size={16}/></a>
   </div>
 </footer>
-<dialog id="booking" class:list={{ calendar: hasCalendar }} aria-labelledby="booking-title">
-  <form method="dialog"><button aria-label="Zamknij"><Icon name="close"/></button></form>
-  <p class="label">Growth Automate</p>
-  <h2 id="booking-title">Rozmowa wstępna</h2>
-  {hasCalendar ? (
-    <iframe title="Wybierz termin rozmowy z Growth Automate" data-src={site.bookingUrl}></iframe>
-  ) : (
-    <div class="contact">
-      <p class="body">Napisz lub zadzwoń, żeby ustalić termin rozmowy.</p>
-      <ContactLinks />
-    </div>
-  )}
-</dialog>
-<script>
-  const dialog = document.querySelector<HTMLDialogElement>('#booking')!;
-  const calendar = dialog.querySelector('iframe');
-  document.querySelectorAll('[data-booking]').forEach(button => {
-    button.addEventListener('click', () => {
-      dialog.showModal();
-      if (calendar?.dataset.src && !calendar.hasAttribute('src')) {
-        calendar.src = calendar.dataset.src;
-      }
-    });
-  });
-  dialog.addEventListener('click', e => {
-    if (e.target !== dialog) return;
-    const rect = dialog.getBoundingClientRect();
-    if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) dialog.close();
-  });
-</script>
 <style>
   #kontakt { position: relative; isolation: isolate; overflow: hidden; }
   #kontakt img, #kontakt::before { position: absolute; inset: 0; height: 100%; width: 100%; z-index: -2; object-fit: cover; object-position: 76% 36%; }
@@ -91,14 +59,5 @@ const hasCalendar = URL.canParse(site.bookingUrl) && new URL(site.bookingUrl).pr
   .back { display: inline-flex; align-items: center; gap: 8px; }
   .back :global(svg) { transform: rotate(180deg); }
   a:hover { color: var(--rust); }
-  dialog { width: min(450px, 90vw); border: 0; padding: 44px 30px; background: var(--paper); color: var(--ink); border-radius: 16px; }
-  dialog::backdrop { background: #12120fb3; }
-  dialog h2 { font-size: 2rem; margin-block: 24px 12px; }
-  dialog button { position: absolute; right: 12px; top: 12px; width: 44px; height: 44px; }
-  :global(html:has(#booking[open])) { overflow: hidden; }
-  dialog.calendar { width: min(1000px, 96vw); height: min(900px, 94dvh); max-height: 94dvh; padding: 24px 12px 12px; }
-  .calendar[open] { display: flex; flex-direction: column; }
-  .calendar .label, .calendar h2 { margin-inline: 12px; }
-  iframe { border: 0; width: 100%; flex: 1; min-height: 0; }
   @media (min-width: 960px) { #kontakt::before { background: linear-gradient(90deg,#0f0f0de8, #0f0f0dba 42%,#0f0f0d0a 92%); } }
 </style>

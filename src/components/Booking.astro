@@ -3,6 +3,6 @@ import Icon from './Icon.astro';
 
 const { compact = false } = Astro.props;
 ---
-<button class:list={['button', { compact }]} type="button" data-booking aria-haspopup="dialog" aria-controls="booking">
-  <slot /><Icon name="diagonal" />
-</button>
+<a class:list={['button', { compact }]} href="#formularz">
+  <slot />{!compact && <Icon name="diagonal" />}
+</a>

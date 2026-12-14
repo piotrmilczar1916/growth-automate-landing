@@ -1,71 +1,32 @@
 ---
-import { navigation } from '../site';
 import Brand from './Brand.astro';
 import Booking from './Booking.astro';
 ---
 <header>
   <div class="wrap bar">
     <Brand />
-    <button id="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menu główne">
-      <span></span><span></span>
-    </button>
-    <nav id="menu" aria-label="Główna">
-      {navigation.map(({ href, label }) => <a href={href}>{label}</a>)}
-      <Booking compact>Porozmawiajmy</Booking>
-    </nav>
+    <Booking compact>Porozmawiajmy</Booking>
   </div>
 </header>
 <style>
-  header { border-bottom: 1px solid var(--line); position: relative; z-index: 2; background: var(--paper); }
-  .bar { display: flex; align-items: center; justify-content: space-between; min-height: 74px; }
-  nav {
-    position: absolute;
-    inset: 100% 0 auto;
-    background: var(--paper);
-    padding: 12px var(--gutter) 32px;
-    display: none;
-    box-shadow: 0 20px 22px #1819140d;
-    font-size: .95rem;
-    font-weight: 620;
-    letter-spacing: -.02em;
+  header { border-bottom: 1px solid var(--line); background: var(--paper); }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 74px;
   }
-  nav > a { display: block; padding-block: 16px; transition: color .2s; }
-  nav > a:hover { color: var(--rust); }
-  #toggle { width: 44px; height: 44px; margin-right: -8px; display: grid; place-content: center; gap: 6px; }
-  #toggle span { width: 24px; height: 2px; background: currentColor; transition: transform .22s; }
-  #toggle[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
-  #toggle[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
-  #toggle[aria-expanded="true"] + nav { display: block; }
+  .bar :global(.brand) { min-width: 0; }
+  .bar :global(.compact) { flex-shrink: 0; }
+  @media (max-width: 440px) {
+    .bar :global(.compact) {
+      font-size: clamp(.8rem, 3.5vw, .92rem);
+      padding-inline: 1em;
+      gap: .5em;
+    }
+  }
   @media (min-width: 960px) {
     .bar { min-height: clamp(86px, 6.8vw, 102px); }
-    #toggle { display: none; }
-    nav, #toggle[aria-expanded="true"] + nav {
-      position: static;
-      display: flex;
-      align-items: center;
-      gap: clamp(22px, 3vw, 54px);
-      box-shadow: none;
-      padding: 0;
-      flex: 1;
-    }
-    nav > a:first-child, nav :global(.compact) { margin-left: auto; }
   }
 </style>
-<script>
-  const toggle = document.querySelector<HTMLButtonElement>('#toggle')!;
-  const setMenu = (open: boolean) => toggle.setAttribute('aria-expanded', String(open));
-  toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
-  document.addEventListener('click', (e) => {
-    if (!toggle.contains(e.target as Node)) setMenu(false);
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-      setMenu(false);
-      toggle.focus();
-    }
-  });
-  document.querySelector('header')!.addEventListener('focusout', (e) => {
-    if (e.relatedTarget && !(e.currentTarget as HTMLElement).contains(e.relatedTarget as Node)) setMenu(false);
-  });
-  matchMedia('(min-width: 960px)').addEventListener('change', () => setMenu(false));
-</script>

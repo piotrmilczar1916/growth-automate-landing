@@ -42,12 +42,9 @@ const features = [
             <tr>
               <th scope="row">{name}</th>
               <td><span class="sr-only">Tak</span><Icon name="check" /></td>
-              <td>
-                {adsOnly ? (
-                  <><span class="sr-only">Tak</span><Icon name="check" /></>
-                ) : (
-                  <><span class="sr-only">Nie</span><span class="dash" aria-hidden="true">—</span></>
-                )}
+              <td class:list={{ unavailable: !adsOnly }}>
+                <span class="sr-only">{adsOnly ? 'Tak' : 'Nie'}</span>
+                <Icon name={adsOnly ? 'check' : 'close'} />
               </td>
             </tr>
           ))}
@@ -90,7 +87,7 @@ const features = [
   th:nth-child(2), td:nth-child(2) { width: 28%; color: var(--rust); }
   td { text-align: center; }
   td :global(svg) { display: block; margin-inline: auto; }
-  .dash { color: #989892; }
+  .unavailable { color: #989892; }
   p { margin-top: 20px; font-size: .89rem; line-height: 1.6; color: var(--muted); text-wrap: pretty; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   @media (max-width: 959px) {

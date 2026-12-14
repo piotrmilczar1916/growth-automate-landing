@@ -1,0 +1,59 @@
+---
+import Brand from '../components/Brand.astro';
+import '../styles/global.css';
+
+// Szkielet wymaga uzupełnienia i weryfikacji prawnej przed publikacją.
+const sections = [
+  ['Administrator danych', '[[UZUPEŁNIJ: pełne dane administratora danych]]'],
+  ['Cele i podstawy przetwarzania', '[[UZUPEŁNIJ: cele, zakres danych i podstawy prawne przetwarzania]]'],
+  ['Odbiorcy danych', '[[UZUPEŁNIJ: odbiorcy danych i ewentualne transfery poza EOG]]'],
+  ['Okres przechowywania', '[[UZUPEŁNIJ: okresy przechowywania danych lub kryteria ich ustalania]]'],
+  ['Prawa osoby, której dane dotyczą', '[[UZUPEŁNIJ: prawa osoby, sposób ich realizacji i składania skarg]]'],
+  ['Kontakt', '[[UZUPEŁNIJ: kontakt w sprawach ochrony danych]]'],
+  ['Pliki cookie, narzędzia analityczne i piksel Meta', '[[UZUPEŁNIJ: faktycznie używane cookies, analityka, status piksela Meta i zarządzanie zgodami]]'],
+];
+---
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Polityka prywatności — Growth Automate</title>
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="wrap">
+      <Brand />
+      <a href="/">Wróć na stronę główną</a>
+    </header>
+    <main class="wrap block">
+      <p class="label">Growth Automate</p>
+      <h1>Polityka prywatności</h1>
+      {sections.map(([heading, content]) => (
+        <section>
+          <h2>{heading}</h2>
+          <p class="body">{content}</p>
+        </section>
+      ))}
+    </main>
+  </body>
+</html>
+<style>
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding-block: 18px;
+    border-bottom: 1px solid var(--line);
+    font-weight: 620;
+    font-size: .95rem;
+  }
+  header a:hover { color: var(--rust); }
+  main { max-width: 52rem; overflow-wrap: anywhere; }
+  h1 { margin: .5em 0 1em; font-size: clamp(2rem, 4.5vw, 4.5rem); letter-spacing: -.052em; line-height: 1.1; }
+  section { padding-block: 28px; border-top: 1px solid var(--line); }
+  h2 { margin-bottom: 12px; font-size: clamp(1.35rem, 1.75vw, 1.9rem); letter-spacing: -.045em; }
+</style>

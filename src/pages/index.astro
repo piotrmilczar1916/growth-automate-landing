@@ -7,16 +7,14 @@ import Hero from '../components/Hero.astro';
 import System from '../components/System.astro';
 import Paths from '../components/Paths.astro';
 import Business from '../components/Business.astro';
+import FAQ from '../components/FAQ.astro';
 import Footer from '../components/Footer.astro';
-import house from '../images/dom.jpg';
+import heatPumps from '../images/pompy-instalacja.jpg';
 import { site } from '../site';
 import '../styles/global.css';
 
-const social = await getImage({ src: house, width: 1200, height: 630, format: 'jpg' });
+const social = await getImage({ src: heatPumps, width: 1200, height: 630, format: 'jpg' });
 const problems = [
-  'Nowe zapytania pojawiają się nieregularnie.',
-  'Część kontaktów nie pasuje do Twojej oferty.',
-  'Brakuje pytań, które pomogłyby ocenić potrzeby klienta.',
   'Pierwszy kontakt następuje zbyt późno.',
   'Po pierwszej próbie brakuje systematycznego follow-upu.',
   'Zapytania przepadają, bo nikt nie wrócił do klienta.',
@@ -43,7 +41,7 @@ const problems = [
     <meta property="og:image" content={Astro.site ? new URL(social.src, Astro.site).href : social.src} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Dom z dużymi przeszkleniami o zmierzchu" />
+    <meta property="og:image:alt" content="Rząd zewnętrznych jednostek pomp ciepła przy budynku" />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body id="start">
@@ -56,13 +54,18 @@ const problems = [
           <p class="label">Gdzie uciekają szanse?</p>
           <h2>Nie chodzi o więcej leadów. Chodzi o&nbsp;lepsze wykorzystanie każdego zapytania.</h2>
         </div>
-        <ul class="reveal">
-          {problems.map(problem => <li>{problem}</li>)}
-        </ul>
+        <div class="reveal">
+          <p class="description"><strong>Przykład:</strong> klient z reklamy wypełnia formularz w poniedziałek wieczorem. Oddzwaniasz w czwartek. W międzyczasie rozmawia już z dwiema innymi firmami.</p>
+          <ul>
+            {problems.map(problem => <li>{problem}</li>)}
+          </ul>
+        </div>
       </section>
       <System />
       <Paths />
       <Business />
+      <FAQ />
+      <p class="wrap pilots">Jesteśmy na etapie pilotaży z pierwszymi firmami HVAC. Wyniki pokażemy, gdy będą prawdziwe.</p>
     </main>
     <Footer />
     <script>
@@ -82,6 +85,9 @@ const problems = [
 <style>
   .skip { position: fixed; top: -100px; left: 20px; padding: 16px; background: white; z-index: 3; }
   .skip:focus { top: 12px; }
+  .pilots { margin-bottom: 28px; font-size: .92rem; line-height: 1.6; color: var(--muted); text-wrap: pretty; }
+  .problems .description { margin-bottom: 24px; }
+  .problems strong { color: var(--ink); }
   .problems li {
     position: relative;
     padding: 18px 0 18px 32px;

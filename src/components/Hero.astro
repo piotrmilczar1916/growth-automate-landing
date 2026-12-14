@@ -1,13 +1,13 @@
 ---
 import { Image } from 'astro:assets';
-import house from '../images/dom.jpg';
+import outdoorUnit from '../images/klimatyzacja.jpg';
 import Booking from './Booking.astro';
 import Icon from './Icon.astro';
 
 const leads = [
-  ['AK', 'Anna Kowalska', 'Nowe zapytanie', 'SMS'],
-  ['MN', 'Marek Nowak', 'W kontakcie', 'Telefon'],
-  ['KW', 'Kamil Wiśniewski', 'Umówione', 'SMS'],
+  ['AK', 'Anna Kowalska', 'Pompa ciepła', 'Nowe zapytanie', 'SMS'],
+  ['MN', 'Marek Nowak', 'Klimatyzacja', 'W kontakcie', 'Telefon'],
+  ['KW', 'Kamil Wiśniewski', 'Pompa ciepła', 'Umówione', 'SMS'],
 ];
 const steps = [
   ['meta', 'Meta Ads'], ['qualify', 'Kwalifikacja'], ['contact', 'Kontakt'], ['calendar', 'Spotkanie'],
@@ -17,15 +17,15 @@ const steps = [
   <div class="intro">
     <p class="label">System pozyskiwania klientów dla firm usługowych</p>
     <h1 id="headline">Więcej wartościowych zapytań. Mniej szans, które przepadają<span>.</span></h1>
-    <p class="description">Łączymy reklamy Meta, kwalifikację leadów i&nbsp;uporządkowaną obsługę kontaktu, aby Twoja firma mogła skuteczniej pozyskiwać potencjalnych klientów i&nbsp;doprowadzać ich do spotkań.</p>
+    <p class="description">Łączymy reklamy Meta, kwalifikację leadów i&nbsp;uporządkowaną obsługę kontaktu, aby firmy usługowe – w&nbsp;szczególności montujące pompy ciepła i&nbsp;klimatyzację – mogły skuteczniej pozyskiwać klientów i&nbsp;doprowadzać ich do spotkań.</p>
     <div class="actions">
       <Booking>Umów krótką rozmowę</Booking>
       <a class="secondary" href="#jak-dzialamy">Zobacz, jak działa system <Icon name="down" size={17}/></a>
     </div>
-    <p class="location"><Icon name="pin" size={16}/> Dla firm usługowych <span>•</span> Polska</p>
+    <p class="location"><Icon name="pin" size={16}/> <span>Dla firm usługowych&nbsp;• HVAC: pompy ciepła i&nbsp;klimatyzacja&nbsp;•&nbsp;Polska</span></p>
   </div>
   <div class="hero-visual">
-    <Image class="house" src={house} alt="Nowoczesny dom z ciemną elewacją i dużymi przeszkleniami"
+    <Image class="outdoor-unit" src={outdoorUnit} alt="Jednostka zewnętrzna klimatyzatora na jasnej elewacji"
       width={1280} height={1350} widths={[480, 720, 960, 1280, 1600]} sizes="(max-width: 959px) 92vw, 43vw"
       format="webp" quality={86} priority />
     <div class="signal" aria-hidden="true"><i></i></div>
@@ -37,9 +37,14 @@ const steps = [
       <table aria-label="Przykładowe dane z systemu CRM">
         <thead><tr><th>Kontakt</th><th>Status</th><th>Kanał</th></tr></thead>
         <tbody>
-          {leads.map(([initials, name, status, channel]) => (
+          {leads.map(([initials, name, service, status, channel]) => (
             <tr>
-              <td><span class="name"><span class="avatar" aria-hidden="true">{initials}</span>{name}</span></td>
+              <td>
+                <span class="name">
+                  <span class="avatar" aria-hidden="true">{initials}</span>
+                  <span>{name}<small>{service}</small></span>
+                </span>
+              </td>
               <td><span class="status">{status}</span></td>
               <td><span class="channel"><Icon name={channel === 'SMS' ? 'sms' : 'phone'} size={14}/>{channel}</span></td>
             </tr>
@@ -88,20 +93,20 @@ const steps = [
   .secondary :global(svg) { transition: transform .2s; }
   .secondary:hover :global(svg) { transform: translateY(3px); }
   .location { color: var(--muted); font-size: .83rem; display: flex; gap: 8px; align-items: center; font-weight: 550; }
-  .location span { font-size: .7em; }
+  .location span { text-wrap: balance; line-height: 1.5; }
   .hero-visual { position: relative; min-height: clamp(366px, 103vw, 540px); isolation: isolate; }
-  .house { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; object-position: 50% 34%; border-radius: 18px; z-index: -1; }
+  .outdoor-unit { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; object-position: 62% 33.5%; border-radius: 18px; z-index: -1; }
   .signal {
     position: absolute;
-    top: 40%;
-    right: 40%;
+    top: 33.5%;
+    right: 42%;
     width: 15%;
     height: 7%;
     border: 1.5px dashed #fffc;
     border-width: 0 1.5px 1.5px 0;
     border-bottom-right-radius: 14px;
   }
-  .signal::after { content: ''; position: absolute; left: 0; top: 100%; height: 210%; border-left: 1.5px dashed #fffc; }
+  .signal::after { content: ''; position: absolute; left: 0; top: 100%; height: 310%; border-left: 1.5px dashed #fffc; }
   .signal i {
     position: absolute;
     top: 0;
@@ -142,7 +147,8 @@ const steps = [
   .panel-head span { font-size: .68em; letter-spacing: .015em; margin-left: auto; font-weight: 600; color: #62625f; background: #f4f4f1; padding: .32em .8em; border-radius: 2em; }
   table { border-collapse: collapse; width: 100%; text-align: left; }
   th { color: #70706b; font-size: .86em; font-weight: 560; padding: 0 0 .7em; }
-  td { padding: .72em 0; border-top: 1px solid #ebebe8; font-weight: 660; }
+  td { padding: .57em 0; border-top: 1px solid #ebebe8; font-weight: 660; }
+  .name small { display: block; color: var(--muted); font-size: .86em; font-weight: 510; }
   td:last-child { width: 18%; }
   .avatar {
     border-radius: 50%;
@@ -203,7 +209,8 @@ const steps = [
     .hero { padding-top: 33px; gap: 30px; }
     .actions { margin: 24px 0 10px; gap: 6px; }
     .actions > :global(*) { width: 100%; }
-    .location { justify-content: center; }
+    .location { display: block; text-align: center; text-wrap: balance; }
+    .location :global(svg) { vertical-align: middle; margin-right: 4px; }
     .hero-visual { margin-bottom: 18px; }
     .crm { bottom: -18px; }
   }

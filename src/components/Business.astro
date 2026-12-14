@@ -1,15 +1,15 @@
 ---
 import { Image } from 'astro:assets';
-import pump from '../images/pompa.jpg';
+import technician from '../images/serwis-hvac.jpg';
 import CallComparison from './CallComparison.astro';
 import Icon from './Icon.astro';
 
 const fit = [
-  'Oferujesz konkretne usługi.',
-  'Masz określony obszar działania.',
-  'Możesz przyjąć dodatkowe zlecenia.',
-  'Chcesz aktywnie pozyskiwać nowych klientów.',
-  'Potrzebujesz uporządkować obsługę zapytań.',
+  'Montujesz pompy ciepła, klimatyzację lub inne instalacje i masz określony obszar działania.',
+  'Sprzedajesz usługi o wartości, która uzasadnia koszt pozyskania klienta.',
+  'Możesz przyjąć dodatkowe zlecenia w najbliższych miesiącach.',
+  'Masz budżet na reklamy (opłacany osobno, przez Ciebie).',
+  'Jesteś w stanie szybko reagować na nowe zapytania, telefonem lub SMS-em, najlepiej tego samego dnia.',
 ];
 const cooperation = [
   ['Rozmowa wstępna', 'Poznajemy Twoją firmę, ofertę i obecny sposób pozyskiwania klientów.'],
@@ -26,9 +26,10 @@ const cooperation = [
     <ul>
       {fit.map(item => <li><Icon name="check" size={19}/>{item}</li>)}
     </ul>
+    <p class="body specialty">Pracujemy z firmami usługowymi. Aktualnie specjalizujemy się w&nbsp;branży HVAC.</p>
   </div>
   <div class="photo reveal">
-    <Image src={pump} alt="Zewnętrzna jednostka pompy ciepła przy elewacji współczesnego budynku"
+    <Image src={technician} alt="Technik sprawdza jednostkę zewnętrzną klimatyzacji przy domu"
       widths={[480, 800, 1120, 1400]} sizes="(min-width: 960px) 41vw, 90vw" format="webp" quality={82}/>
   </div>
 </section>
@@ -46,13 +47,14 @@ const cooperation = [
 <style>
   #dla-kogo, #wspolpraca { border-top: 1px solid var(--line); }
   .description { margin-block: 24px; }
+  .specialty { margin-top: 24px; }
   ul li {
     display: flex; align-items: center; gap: 14px; font-weight: 590; font-size: clamp(.94rem, 1.15vw, 1.1rem);
     padding: 14px 0; border-bottom: 1px solid var(--line); letter-spacing: -.018em;
   }
   ul :global(svg) { color: var(--rust); }
   .photo { position: relative; min-height: min(85vw, 540px); }
-  .photo img { position: absolute; height: 100%; width: 100%; object-fit: cover; border-radius: 16px; object-position: 30% 50%; }
+  .photo img { position: absolute; height: 100%; width: 100%; object-fit: cover; border-radius: 16px; object-position: 53% 50%; }
   ol { margin-top: clamp(38px,5vw,80px); display: grid; gap: 24px; }
   ol li { border-top: 1px solid #c6c6bf; padding-top: 18px; }
   ol span { font-size: clamp(2rem,3vw,3.25rem); font-weight: 540; color: var(--rust); letter-spacing: -.06em; }

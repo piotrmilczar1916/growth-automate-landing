@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import facade from '../images/elewacja.jpg';
+import heatPump from '../images/pompa-ogrod.jpg';
 import Icon from './Icon.astro';
 
 const stages = [
@@ -11,9 +11,9 @@ const stages = [
 const flow = [
   ['Reklama Meta', 'Klient widzi reklamę Twojej usługi.'],
   ['Formularz', 'Opisuje potrzeby i wybiera SMS lub telefon.'],
-  ['Zapis w CRM', 'Dane i odpowiedzi automatycznie trafiają do CRM.'],
-  ['Kwalifikacja', 'System sprawdza zapytanie według Twoich kryteriów.'],
-  ['Powiadomienie', 'Po kwalifikacji zespół od razu dostaje dane do rozmowy.'],
+  ['Kwalifikacja', 'Odpowiedzi niepasujące do Twoich kryteriów odpadają już na etapie formularza.'],
+  ['Zapis w CRM', 'Zakwalifikowane zapytania trafiają do CRM razem z odpowiedziami.'],
+  ['Powiadomienie', 'Zespół od razu dostaje dane do rozmowy.'],
   ['Pierwszy kontakt', 'Asystent wysyła SMS lub pracownik firmy dzwoni.'],
   ['Follow-up', 'Brak odpowiedzi? System ponawia SMS lub przypomina o telefonie.'],
   ['Spotkanie', 'Potwierdzony termin trafia do kalendarza firmy.'],
@@ -40,22 +40,23 @@ const flow = [
         <span>Przykład działania systemu</span>
         <div class="example-item">
           <div class="example-title"><Icon name="meta" size={24} /> Twoja firma <small>Sponsorowane</small></div>
-          <Image src={facade} alt="Jasna fasada domu z drewnianymi detalami" width={900} height={500}
+          <Image src={heatPump} alt="Pompa ciepła w ogrodzie przy ścianie domu" width={900} height={500}
             widths={[480, 720, 900]} sizes="(min-width: 960px) 32vw, 85vw" format="webp"/>
-          <div class="caption">Planujesz modernizację domu? <Icon name="diagonal" size={18}/></div>
+          <div class="caption">Planujesz pompę ciepła do domu? <Icon name="diagonal" size={18}/></div>
         </div>
         <div class="example-item" hidden>
           <div class="example-title"><Icon name="qualify" /> Formularz kwalifikujący</div>
           <dl>
-            <dt>Jakiej usługi potrzebujesz?</dt><dd>Wymiana okien</dd>
-            <dt>Gdzie ma zostać wykonana?</dt><dd>Wrocław</dd>
+            <dt>Jakiej usługi potrzebujesz?</dt><dd>Pompa ciepła</dd>
+            <dt>Gdzie ma zostać wykonany montaż?</dt><dd>Wrocław</dd>
+            <dt>Kiedy planujesz montaż?</dt><dd>W ciągu 3 miesięcy</dd>
             <dt>Jak wolisz się kontaktować?</dt><dd>SMS</dd>
           </dl>
         </div>
         <div class="example-item" hidden>
           <div class="example-title"><Icon name="calendar" /> Kalendarz firmy</div>
           <div class="meeting">
-            <strong>Pomiar okien</strong>
+            <strong>Oględziny pod montaż pompy ciepła</strong>
             <p>Anna Kowalska · Wrocław</p>
             <p>Wtorek, 14:00–14:45</p>
             <span><Icon name="check" size={16}/> Termin potwierdzony przez SMS</span>

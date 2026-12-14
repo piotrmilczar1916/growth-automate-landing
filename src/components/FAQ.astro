@@ -1,0 +1,46 @@
+---
+import Icon from './Icon.astro';
+
+const questions = [
+  ['Ile to kosztuje?', 'Warunki ustalamy indywidualnie po rozmowie, zależą od zakresu współpracy. Budżet reklamowy Meta jest opłacany osobno.'],
+  ['Jak szybko pojawią się efekty?', 'Nie obiecujemy konkretnej liczby klientów ani terminu. Wyniki zależą m.in. od oferty, cen, budżetu reklamowego i obsługi po stronie firmy. Po uruchomieniu na bieżąco mierzymy koszt zapytania i koszt zakwalifikowanego zapytania.'],
+  ['Czy muszę mieć własny CRM?', 'Nie. Wdrażamy i obsługujemy cały system, Ty dostajesz powiadomienia i uporządkowany widok zapytań.'],
+  ['Jak wygląda kontakt z klientem i zgody?', 'Kontaktujemy się kanałem wybranym przez klienta w formularzu. Jeśli wybrał telefon, dzwoni Twoja firma. Kwestie zgód i obowiązków informacyjnych ustalamy przy wdrożeniu.'],
+  ['Skąd mam wiedzieć, czy to dla mojej firmy?', 'Na rozmowie wstępnej szczerze oceniamy, czy system pasuje do Twojego modelu działania. Jeśli nie, powiemy to wprost.'],
+];
+---
+<section class="wrap block split" id="faq" aria-labelledby="faq-title">
+  <div>
+    <p class="label">FAQ</p>
+    <h2 id="faq-title">Najczęściej zadawane pytania</h2>
+  </div>
+  <div>
+    {questions.map(([question, answer]) => (
+      <details name="faq">
+        <summary>{question}<Icon name="plus" /></summary>
+        <p class="body">{answer}</p>
+      </details>
+    ))}
+  </div>
+</section>
+<style>
+  details { border-top: 1px solid var(--line); }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 22px 5px 22px 0;
+    font-size: clamp(1.03rem, 1.36vw, 1.4rem);
+    font-weight: 570;
+    letter-spacing: -.03em;
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { color: var(--rust); }
+  summary :global(svg) { color: var(--rust); transition: transform .2s; }
+  details[open] :global(svg) { transform: rotate(45deg); }
+  details p { padding: 0 26px 22px 0; }
+</style>

@@ -1,0 +1,13 @@
+---
+import { site } from '../site';
+
+// Nie przekazuj tekstu placeholdera do dialera ani do pola adresata.
+const email = site.email.startsWith('[[') ? '' : site.email;
+const phone = site.phone.startsWith('[[') ? '' : site.phone.replace(/[\s()-]/g, '');
+---
+<a href={`mailto:${email}`}>{site.email}</a>
+<a href={`tel:${phone}`}>{site.phone}</a>
+<style>
+  a { width: fit-content; overflow-wrap: anywhere; }
+  a:hover { color: var(--rust); }
+</style>

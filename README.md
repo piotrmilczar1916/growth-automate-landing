@@ -9,9 +9,13 @@ Statyczna strona w Astro. Wymaga Node.js zgodnego z Astro 7 (testowana z Node 24
 
 ## Przed publikacją
 
-1. W `src/site.ts` uzupełnij `bookingUrl` (pełny link HTTPS do kalendarza), `privacyUrl` (adres dokumentu), opcjonalnie `email` i `phone`. Bez kalendarza CTA używa najpierw e-maila, potem numeru telefonu. Jeśli brakuje wszystkich trzech danych, strona informuje o niedostępności rezerwacji. Nie wysyła formularza ani nie przechowuje kontaktów.
+1. W Vercel → Settings → Environment Variables (lokalnie w `.env`) ustaw publiczne dane używane przez `src/site.ts`:
+   - `PUBLIC_BOOKING_URL` — pełny adres HTTPS z atrybutu `src` iframe kalendarza GoHighLevel, nie cały kod osadzenia. Kalendarz ładuje się po otwarciu okna. Bez adresu HTTPS okno pokazuje kontakt.
+   - `PUBLIC_CONTACT_EMAIL` i `PUBLIC_CONTACT_PHONE` — adres e-mail i telefon do kontaktu. Bez nich wyświetlają się placeholdery, a linki nie zawierają adresata ani numeru.
+   - `PUBLIC_COMPANY_DETAILS` — nazwa firmy, NIP i adres do stopki.
 2. Ustaw `SITE_URL` w środowisku procesu budowania na publiczny adres HTTPS witryny. Astro użyje go do adresu kanonicznego i pełnych adresów Open Graph. Bez tej zmiennej obraz OG ma ścieżkę względną.
-3. Zbuduj ponownie i opublikuj zawartość `dist/` w katalogu głównym hostingu statycznego. Sprawdź kalendarz i dokument prywatności na docelowej domenie.
+3. Uzupełnij `src/pages/polityka-prywatnosci.astro` zgodnie z faktycznym przetwarzaniem danych. Po weryfikacji prawnej usuń `noindex` ze strony dokumentu. Sama wzmianka o pikselu Meta w szkielecie nie włącza śledzenia.
+4. Po zmianie zmiennych zbuduj stronę ponownie. W podglądzie Vercel sprawdź osadzenie i rezerwację w GHL, linki kontaktowe i dokument prywatności. Nie publikuj wersji z placeholderami.
 
 ## Edycja
 
@@ -21,11 +25,11 @@ Sekcje i komponenty wielokrotnego użytku są w `src/components/`, a wspólne ko
 
 ### Fotografie
 
-Zamień pliki w `src/images/` zachowując nazwy. Astro podczas budowania generuje rozmiary WebP oraz JPG dla Open Graph. Sprawdź kadr mobilny i pozycję znacznika na elewacji w `Hero.astro`.
+Zamień pliki w `src/images/` zachowując nazwy. Astro podczas budowania generuje rozmiary WebP oraz JPG dla Open Graph. Przy zmianie zdjęć sprawdź opisy alternatywne, kadr mobilny i pozycję znacznika na wentylatorze w `Hero.astro`.
 
-- `dom.jpg` — [Unsplash, dom o zmierzchu](https://images.unsplash.com/photo-1600585154340-be6161a56a0c), hero i Open Graph.
-- `elewacja.jpg` — [Unsplash, drewniane podbitki](https://images.unsplash.com/photo-1613490493576-7fde63acd811), przykład reklamy.
-- `pompa.jpg` — [alpha innotec / Pexels](https://www.pexels.com/photo/modern-heat-pump-outside-new-building-38067323/), sekcja „Dla kogo”.
-- `fasada.jpg` — [Unsplash, jasny budynek](https://images.unsplash.com/photo-1600596542815-ffad4c1539a9), tło kontaktu.
+- `klimatyzacja.jpg` — [Nevtuğ Yalçın, klimatyzator na elewacji](https://www.pexels.com/photo/minimalist-outdoor-air-conditioner-unit-against-blue-sky-39318564/), hero.
+- `pompa-ogrod.jpg` — [alpha innotec, pompa ciepła przy domu](https://www.pexels.com/photo/modern-heat-pump-in-residential-setting-38067300/), przykład reklamy.
+- `serwis-hvac.jpg` — [Kathleen Austin Kuhn, przegląd jednostki zewnętrznej](https://www.pexels.com/photo/technician-inspecting-outdoor-hvac-unit-32497161/), sekcja „Dla kogo”.
+- `pompy-instalacja.jpg` — [alpha innotec, instalacja pomp ciepła](https://www.pexels.com/photo/modern-heat-pump-installation-for-energy-efficiency-38067246/), tło kontaktu i Open Graph.
 
-Licencje: [Unsplash](https://unsplash.com/license), [Pexels](https://www.pexels.com/license/). Zdjęcia ilustrują branże usługowe, nie są prezentacją realizacji marki.
+Licencja: [Pexels](https://www.pexels.com/license/). Zdjęcia ilustrują branżę HVAC, nie są prezentacją realizacji ani zespołu Growth Automate.

@@ -12,9 +12,9 @@ import Icon from './Icon.astro';
       <p class="body">Klient wybiera SMS. Asystent rozpoczyna rozmowę, zadaje dodatkowe pytania i&nbsp;pomaga w&nbsp;kwalifikacji. Wraca do kontaktu, jeśli klient nie odpowie.</p>
       <figure class="reveal">
         <figcaption>Przykładowa rozmowa SMS</figcaption>
-        <p>Ile okien chcesz wymienić?</p>
-        <p class="reply">Sześć, wszystkie na parterze.</p>
-        <p>Możemy przyjechać na pomiar we wtorek o&nbsp;14:00. Czy ten termin Ci pasuje?</p>
+        <p>Czy to dom jednorodzinny i&nbsp;jaka jest jego powierzchnia?</p>
+        <p class="reply">Tak, dom 140&nbsp;m².</p>
+        <p>Możemy przyjechać na oględziny we wtorek o&nbsp;14:00. Czy ten termin Ci pasuje?</p>
       </figure>
       <p class="body">Asystent może zaproponować wolny termin. Po potwierdzeniu spotkanie trafia do kalendarza firmy.</p>
     </article>
@@ -26,7 +26,7 @@ import Icon from './Icon.astro';
         <figcaption>Przykładowe powiadomienie dla firmy</figcaption>
         <div class="notice">
           <span class="person">MN</span>
-          <span><strong>Marek Nowak</strong>Wymiana okien · Wrocław</span>
+          <span><strong>Marek Nowak</strong> · Klimatyzacja&nbsp;· Wrocław</span>
           <Icon name="phone"/>
         </div>
         <div class="reminder"><Icon name="calendar" size={18}/> Ponów próbę kontaktu jutro o&nbsp;10:00</div>
@@ -56,9 +56,9 @@ import Icon from './Icon.astro';
   figure .reply { background: var(--ink); color: white; margin: 9px 0 9px auto; border-radius: 16px 16px 3px 16px; }
   .notice, .reminder { display: flex; align-items: center; gap: 12px; }
   .notice { padding-block: 18px; border-top: 1px solid var(--line); }
-  .notice strong { display: block; font-size: 1.15em; }
+  .notice strong { font-size: 1.15em; }
   .notice :global(svg) { margin-left: auto; }
-  .person { display: grid; place-items: center; background: #f2ebe2; border-radius: 50%; width: 40px; height: 40px; font-size: .8rem; font-weight: 700; }
+  .person { display: grid; place-items: center; background: #f2ebe2; border-radius: 50%; flex: none; width: 40px; height: 40px; font-size: .8rem; font-weight: 700; }
   .reminder { padding: 14px; background: #fff0e5; color: #883604; border-radius: 8px; margin-top: 10px; }
   @media (min-width: 760px) {
     .branches { grid-template-columns: 1fr 1fr; }

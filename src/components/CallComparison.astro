@@ -1,0 +1,103 @@
+---
+import Icon from './Icon.astro';
+
+const takeaways = [
+  'Analizę obecnego sposobu pozyskiwania klientów i\u00a0Twojej oferty.',
+  'Pomysły na kampanie reklamowe i\u00a0formularze dopasowane do Twoich usług.',
+  'Wskazanie miejsc, w\u00a0których tracisz potencjalnych klientów przez brak kontaktu i\u00a0follow‑upu.',
+  'Jasne kolejne kroki i\u00a0szczerą ocenę, czy nasz system pasuje do Twojej firmy.',
+];
+
+const features = [
+  { name: 'Kampanie reklamowe Meta', adsOnly: true },
+  { name: 'Formularze kwalifikujące', adsOnly: false },
+  { name: 'CRM i uporządkowanie leadów', adsOnly: false },
+  { name: 'Automatyzacja follow‑up', adsOnly: false },
+  { name: 'Kontakt SMS z\u00a0AI Assistant', adsOnly: false },
+  { name: 'Ścieżka kontaktu telefonicznego', adsOnly: false },
+];
+---
+<section id="co-zyskujesz" class="dark" aria-label="Co zyskujesz z Growth Automate?">
+  <div class="wrap block split">
+    <div>
+      <h2>Co zyskasz podczas rozmowy?</h2>
+      <ul class="reveal">
+        {takeaways.map(text => (
+          <li><Icon name="check" size={23} /><span>{text}</span></li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h2 id="porownanie">Growth Automate vs same reklamy</h2>
+      <table aria-labelledby="porownanie" aria-describedby="zakres-porownania">
+        <thead>
+          <tr>
+            <th scope="col">Co otrzymujesz</th>
+            <th scope="col">Growth Automate</th>
+            <th scope="col">Same reklamy</th>
+          </tr>
+        </thead>
+        <tbody>
+          {features.map(({ name, adsOnly }) => (
+            <tr>
+              <th scope="row">{name}</th>
+              <td><span class="sr-only">Tak</span><Icon name="check" /></td>
+              <td>
+                {adsOnly ? (
+                  <><span class="sr-only">Tak</span><Icon name="check" /></>
+                ) : (
+                  <><span class="sr-only">Nie</span><span class="dash" aria-hidden="true">—</span></>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p id="zakres-porownania">Porównujemy system z&nbsp;samym prowadzeniem kampanii Meta, a&nbsp;nie z&nbsp;ofertami poszczególnych agencji.</p>
+    </div>
+  </div>
+</section>
+<style>
+  #co-zyskujesz { border-bottom: 1px solid var(--line); }
+  .split > div { min-width: 0; }
+  h2 { text-wrap: balance; margin-bottom: clamp(28px, 3vw, 48px); }
+  ul { display: grid; gap: clamp(24px, 2.4vw, 40px); }
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(14px, 1.3vw, 22px);
+    font-size: clamp(1.06rem, 1.48vw, 1.5rem);
+    font-weight: 510;
+    letter-spacing: -.025em;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  li :global(svg) { color: var(--orange); margin-top: calc(.775em - 11.5px); }
+  table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: clamp(.95rem, 1.15vw, 1.15rem);
+    line-height: 1.4;
+    letter-spacing: -.015em;
+  }
+  tr { border-bottom: 1px solid var(--line); }
+  th { font-weight: 510; text-wrap: balance; }
+  th:first-child { text-align: left; width: 49%; padding-right: 8px; }
+  thead { color: var(--muted); }
+  thead th { padding: 0 0 16px; font-size: .92em; font-weight: 660; }
+  tbody th, td { padding: clamp(14px, 1.2vw, 20px) 0; }
+  th:nth-child(2), td:nth-child(2) { width: 28%; color: var(--rust); }
+  td { text-align: center; }
+  td :global(svg) { display: block; margin-inline: auto; }
+  .dash { color: #989892; }
+  p { margin-top: 20px; font-size: .89rem; line-height: 1.6; color: var(--muted); text-wrap: pretty; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  @media (max-width: 959px) {
+    .split { gap: 64px; }
+  }
+  @media (max-width: 359px) {
+    th:first-child { width: 47%; }
+    th:nth-child(2), td:nth-child(2) { width: 29%; }
+  }
+</style>

@@ -1,0 +1,92 @@
+@import '@fontsource-variable/manrope/index.css';
+
+:root {
+  --paper: #f9f9f5;
+  --ink: #151513;
+  --orange: #ff651f;
+  --rust: #b43d07;
+  --muted: #595a54;
+  --line: #dbdcd4;
+  --gutter: max(5.2vw, 20px);
+  --space: clamp(72px, 8.5vw, 150px);
+  font-family: 'Manrope Variable', Arial, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  scroll-behavior: smooth;
+  scroll-padding-top: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+body, p, h1, h2, h3, ol, ul, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+button, a { font: inherit; color: inherit; text-decoration: none; cursor: pointer; }
+button { border: 0; padding: 0; background: none; }
+button, summary, a { -webkit-tap-highlight-color: transparent; }
+img { display: block; max-width: 100%; }
+svg { flex-shrink: 0; }
+::selection { background: #ffccad; color: var(--ink); }
+:focus-visible { outline: 3px solid #ba480e; outline-offset: 5px; }
+.wrap { width: min(calc(100% - 2 * var(--gutter)), 1500px); margin-inline: auto; }
+.block { padding-block: var(--space); }
+.split { display: grid; gap: 40px; }
+.dark { background: var(--ink); color: var(--paper); --line: #41413e; --muted: #c2c2bb; --rust: #ff773d; }
+.label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: .76rem;
+  line-height: 1.5;
+  font-weight: 750;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.label::before { content: ''; flex: none; width: 24px; height: 2px; background: var(--orange); }
+h2 {
+  font-weight: 680;
+  font-size: clamp(2rem, 3.5vw, 3.75rem);
+  line-height: 1.12;
+  letter-spacing: -.055em;
+  text-wrap: pretty;
+}
+.label + h2 { margin-top: .6em; }
+h3 { font-size: clamp(1.35rem, 1.75vw, 1.9rem); letter-spacing: -.045em; font-weight: 680; line-height: 1.22; }
+.description, .body {
+  color: var(--muted);
+  line-height: 1.65;
+  letter-spacing: -.015em;
+  font-weight: 485;
+  text-wrap: pretty;
+  font-size: clamp(1rem, 1.22vw, 1.22rem);
+}
+.body { font-size: clamp(.96rem, 1.12vw, 1.13rem); }
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.15em;
+  min-height: 56px;
+  padding: 1.05em 1.6em;
+  background: var(--orange);
+  color: #14110e;
+  font-size: clamp(.94rem, 1.1vw, 1.08rem);
+  font-weight: 720;
+  letter-spacing: -.025em;
+  border-radius: 60px;
+  transition: background .2s, transform .2s;
+}
+.button.compact { min-height: 46px; padding: .9em 1.4em; gap: 1em; color: white; background: var(--ink); font-size: .92rem; }
+.button.compact svg { width: 17px; }
+.button:hover { background: #ff7d43; transform: translateY(-2px); }
+.button.compact:hover { background: #343430; }
+.button svg { transition: transform .22s; }
+.button:hover svg { transform: translate(2px,-2px); }
+.button:active { transform: translateY(0); }
+.reveal.show { animation: appear .6s ease-out both; }
+@keyframes appear { from { transform: translateY(10px); opacity: 0; } }
+@media (min-width: 960px) {
+  .split { grid-template-columns: 45.5% 47%; justify-content: space-between; gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

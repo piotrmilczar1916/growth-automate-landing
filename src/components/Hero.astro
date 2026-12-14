@@ -1,0 +1,247 @@
+---
+import { Image } from 'astro:assets';
+import house from '../images/dom.jpg';
+import Booking from './Booking.astro';
+import Icon from './Icon.astro';
+
+const leads = [
+  ['AK', 'Anna Kowalska', 'Nowe zapytanie', 'SMS'],
+  ['MN', 'Marek Nowak', 'W kontakcie', 'Telefon'],
+  ['KW', 'Kamil Wiśniewski', 'Umówione', 'SMS'],
+];
+const steps = [
+  ['meta', 'Meta Ads'], ['qualify', 'Kwalifikacja'], ['contact', 'Kontakt'], ['calendar', 'Spotkanie'],
+] as const;
+---
+<section class="wrap hero" aria-labelledby="headline">
+  <div class="intro">
+    <p class="label">System pozyskiwania klientów dla firm usługowych</p>
+    <h1 id="headline">Więcej wartościowych zapytań. Mniej szans, które przepadają<span>.</span></h1>
+    <p class="description">Łączymy reklamy Meta, kwalifikację leadów i&nbsp;uporządkowaną obsługę kontaktu, aby Twoja firma mogła skuteczniej pozyskiwać potencjalnych klientów i&nbsp;doprowadzać ich do spotkań.</p>
+    <div class="actions">
+      <Booking>Umów krótką rozmowę</Booking>
+      <a class="secondary" href="#jak-dzialamy">Zobacz, jak działa system <Icon name="down" size={17}/></a>
+    </div>
+    <p class="location"><Icon name="pin" size={16}/> Dla firm usługowych <span>•</span> Polska</p>
+  </div>
+  <div class="hero-visual">
+    <Image class="house" src={house} alt="Nowoczesny dom z ciemną elewacją i dużymi przeszkleniami"
+      width={1280} height={1350} widths={[480, 720, 960, 1280, 1600]} sizes="(max-width: 959px) 92vw, 43vw"
+      format="webp" quality={86} priority />
+    <div class="signal" aria-hidden="true"><i></i></div>
+    <div class="crm">
+      <div class="panel-head">
+        <Icon name="layers" size={19}/> Panel zapytań
+        <span>Dane demo</span>
+      </div>
+      <table aria-label="Przykładowe dane z systemu CRM">
+        <thead><tr><th>Kontakt</th><th>Status</th><th>Kanał</th></tr></thead>
+        <tbody>
+          {leads.map(([initials, name, status, channel]) => (
+            <tr>
+              <td><span class="name"><span class="avatar" aria-hidden="true">{initials}</span>{name}</span></td>
+              <td><span class="status">{status}</span></td>
+              <td><span class="channel"><Icon name={channel === 'SMS' ? 'sms' : 'phone'} size={14}/>{channel}</span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <ol class="rail" aria-label="Od reklamy do spotkania">
+    {steps.map(([icon, label]) => <li><Icon name={icon} size={27}/>{label}</li>)}
+  </ol>
+</section>
+<style>
+  .hero { display: grid; padding-top: 44px; gap: 38px; }
+  .intro { align-self: center; }
+  .intro .label { font-size: clamp(.66rem, 1.85vw, .74rem); letter-spacing: .085em; text-wrap: balance; }
+  h1 {
+    font-size: clamp(1.875rem, 8.95vw, 4.6rem);
+    letter-spacing: -.052em;
+    line-height: 1.1;
+    font-weight: 720;
+    margin: .55em 0 .43em;
+    text-wrap: balance;
+  }
+  h1 span { color: var(--orange); }
+  .description { max-width: 32em; }
+  .actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    margin: 28px 0 16px;
+  }
+  .secondary {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    letter-spacing: -.025em;
+    font-weight: 670;
+    font-size: .94rem;
+    transition: color .2s;
+  }
+  .secondary:hover { color: var(--rust); }
+  .secondary :global(svg) { transition: transform .2s; }
+  .secondary:hover :global(svg) { transform: translateY(3px); }
+  .location { color: var(--muted); font-size: .83rem; display: flex; gap: 8px; align-items: center; font-weight: 550; }
+  .location span { font-size: .7em; }
+  .hero-visual { position: relative; min-height: clamp(366px, 103vw, 540px); isolation: isolate; }
+  .house { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; object-position: 50% 34%; border-radius: 18px; z-index: -1; }
+  .signal {
+    position: absolute;
+    top: 40%;
+    right: 40%;
+    width: 15%;
+    height: 7%;
+    border: 1.5px dashed #fffc;
+    border-width: 0 1.5px 1.5px 0;
+    border-bottom-right-radius: 14px;
+  }
+  .signal::after { content: ''; position: absolute; left: 0; top: 100%; height: 210%; border-left: 1.5px dashed #fffc; }
+  .signal i {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    transform: translate(-50%, -50%);
+    background: var(--orange);
+    width: 15px;
+    height: 15px;
+    border: 2px solid white;
+    box-shadow: 0 0 0 7px #ffffff40;
+    border-radius: 50%;
+  }
+  .signal i::before {
+    content: '';
+    position: absolute;
+    inset: -15px;
+    border: 1px solid #fffa;
+    border-radius: inherit;
+    animation: pulse 3s ease-out 2;
+  }
+  .crm {
+    font-size: clamp(.68rem, 2.94vw, .86rem);
+    position: absolute;
+    width: min(93%, 465px);
+    bottom: 4%;
+    left: 3.5%;
+    background: #fff;
+    border-radius: 14px;
+    padding: 1.25em 1.35em .55em;
+    box-shadow: 0 15px 45px #17170f24, 0 2px 8px #17170f0a;
+    animation: appear .65s .15s backwards;
+    letter-spacing: -.02em;
+    white-space: nowrap;
+  }
+  .panel-head, .name, .channel, .status { display: flex; align-items: center; gap: .6em; }
+  .panel-head { font-size: 1.2em; font-weight: 760; letter-spacing: -.04em; margin-bottom: .95em; }
+  .panel-head :global(svg) { color: var(--orange); }
+  .panel-head span { font-size: .68em; letter-spacing: .015em; margin-left: auto; font-weight: 600; color: #62625f; background: #f4f4f1; padding: .32em .8em; border-radius: 2em; }
+  table { border-collapse: collapse; width: 100%; text-align: left; }
+  th { color: #70706b; font-size: .86em; font-weight: 560; padding: 0 0 .7em; }
+  td { padding: .72em 0; border-top: 1px solid #ebebe8; font-weight: 660; }
+  td:last-child { width: 18%; }
+  .avatar {
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    width: 2.7em;
+    height: 2.7em;
+    font-size: .78em;
+    background: #eeefeb;
+    color: #54544e;
+  }
+  tr:nth-child(2) .avatar { background: #f2ebe2; }
+  tr:last-child .avatar { background: #e8ecef; }
+  .channel { font-weight: 550; font-size: .96em; gap: .46em; color: #484943; }
+  .status {
+    width: fit-content;
+    font-weight: 640;
+    color: #934409;
+    background: #fff0e5;
+    font-size: .86em;
+    border-radius: 2em;
+    padding: .38em .74em;
+  }
+  .status::before { content: ''; width: .52em; height: .52em; background: var(--dot, var(--orange)); border-radius: 50%; }
+  tr:nth-child(2) .status { background: #e9f2ff; color: #265697; --dot: #4b87ed; }
+  tr:last-child .status { background: #e4f6ec; color: #246443; --dot: #31ae69; }
+  .rail {
+    grid-column: 1/-1;
+    display: flex;
+    padding: 26px 0;
+    border-block: 1px solid var(--line);
+    align-items: center;
+    justify-content: space-between;
+  }
+  .rail li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-weight: 680;
+    font-size: clamp(.67rem, 2.75vw, 1.2rem);
+    letter-spacing: -.035em;
+  }
+  .rail li:first-child :global(svg) { transform: scale(1.28); }
+  .rail li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: calc(50% + 9vw);
+    width: 6vw;
+    height: 7px;
+    background: var(--orange);
+    clip-path: polygon(0 40%, 81% 40%, 71% 0, 80% 0, 100% 50%, 80% 100%, 71% 100%, 81% 60%, 0 60%);
+  }
+  @keyframes pulse { from { scale: .55; } to { scale: 1.35; opacity: 0; } }
+  @media (max-width: 559px) {
+    .hero { padding-top: 33px; gap: 30px; }
+    .actions { margin: 24px 0 10px; gap: 6px; }
+    .actions > :global(*) { width: 100%; }
+    .location { justify-content: center; }
+    .hero-visual { margin-bottom: 18px; }
+    .crm { bottom: -18px; }
+  }
+  @media (max-width: 374px) {
+    h1 { font-size: 8.8vw; }
+    .crm { font-size: .65rem; padding-inline: .9em; }
+    .avatar { display: none; }
+    .status { font-size: .93em; }
+  }
+  @media (min-width: 700px) {
+    .rail { padding: clamp(32px, 3vw, 48px) 4%; }
+    .rail li { flex-direction: row; gap: .8em; font-size: clamp(1rem, 1.36vw, 1.28rem); }
+    .rail li:not(:last-child) { flex: 1; }
+    .rail li:not(:last-child)::after {
+      position: static;
+      width: auto;
+      height: 9px;
+      flex: 1;
+      margin: 0 2.7vw 0 1.7vw;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='9'%3E%3Cpath d='M5 1l4 3.5L5 8' stroke='%23f65c16' stroke-width='1.4' fill='none'/%3E%3C/svg%3E") no-repeat right center, linear-gradient(#b6b6ae,#b6b6ae) left center / calc(100% - 3px) 1px no-repeat;
+      clip-path: none;
+    }
+  }
+  @media (min-width: 960px) {
+    .hero {
+      grid-template-columns: 51.5% 45.5%;
+      gap: clamp(48px, 4.3vw, 76px) 3%;
+      padding-top: clamp(40px, 3.55vw, 62px);
+    }
+    .hero-visual { min-height: clamp(510px, 42.5vw, 690px); }
+    .intro .label { font-size: clamp(.65rem, .82vw, .82rem); }
+    h1 { font-size: min(4.54vw, 4.76rem); }
+    .description { font-size: clamp(1rem, 1.28vw, 1.29rem); max-width: 29.6em; }
+    .crm { width: max(330px, 79%); left: -6%; bottom: 7%; font-size: clamp(.7rem, .96vw, .97rem); }
+    .actions { margin: min(2.45vw,42px) 0 min(1.7vw,30px); column-gap: clamp(18px, 2.2vw, 42px); }
+    .secondary { font-size: clamp(.82rem, 1.08vw, 1.06rem); }
+  }
+  @media (min-width: 960px) and (max-width: 1040px) {
+    .actions :global(.button) { font-size: .875rem; padding-inline: 1.2em; gap: .8em; }
+  }
+</style>

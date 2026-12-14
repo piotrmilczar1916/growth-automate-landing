@@ -1,0 +1,74 @@
+---
+import Icon from './Icon.astro';
+---
+<section class="wrap block paths">
+  <p class="label">Dwie ścieżki kontaktu</p>
+  <h2>Kontakt dopasowany do preferencji potencjalnego klienta.</h2>
+  <div class="fork" aria-hidden="true"><i></i></div>
+  <div class="branches">
+    <article>
+      <div class="route"><Icon name="sms" size={24}/> Ścieżka A</div>
+      <h3>SMS i AI Assistant</h3>
+      <p class="body">Klient wybiera SMS. Asystent rozpoczyna rozmowę, zadaje dodatkowe pytania i&nbsp;pomaga w&nbsp;kwalifikacji. Wraca do kontaktu, jeśli klient nie odpowie.</p>
+      <figure class="reveal">
+        <figcaption>Przykładowa rozmowa SMS</figcaption>
+        <p>Ile okien chcesz wymienić?</p>
+        <p class="reply">Sześć, wszystkie na parterze.</p>
+        <p>Możemy przyjechać na pomiar we wtorek o&nbsp;14:00. Czy ten termin Ci pasuje?</p>
+      </figure>
+      <p class="body">Asystent może zaproponować wolny termin. Po potwierdzeniu spotkanie trafia do kalendarza firmy.</p>
+    </article>
+    <article>
+      <div class="route"><Icon name="phone" size={23}/> Ścieżka B</div>
+      <h3>Kontakt telefoniczny</h3>
+      <p class="body">Klient wybiera telefon. Twoja firma otrzymuje powiadomienie z&nbsp;danymi kontaktowymi i&nbsp;odpowiedziami z&nbsp;formularza. Przedstawiciel firmy sam dzwoni do klienta.</p>
+      <figure class="reveal">
+        <figcaption>Przykładowe powiadomienie dla firmy</figcaption>
+        <div class="notice">
+          <span class="person">MN</span>
+          <span><strong>Marek Nowak</strong>Wymiana okien · Wrocław</span>
+          <Icon name="phone"/>
+        </div>
+        <div class="reminder"><Icon name="calendar" size={18}/> Ponów próbę kontaktu jutro o&nbsp;10:00</div>
+      </figure>
+      <p class="body">System może przypomnieć o&nbsp;kolejnej próbie kontaktu. Rozmowę prowadzi i&nbsp;spotkanie umawia pracownik Twojej firmy.</p>
+    </article>
+  </div>
+</section>
+<style>
+  .paths { border-top: 1px solid var(--line); }
+  .label { justify-content: center; }
+  h2 { max-width: 18em; text-align: center; margin-inline: auto; text-wrap: balance; }
+  .fork { margin: 30px auto 0; height: 56px; width: 1px; background: #bbbcb6; position: relative; }
+  .fork i { position: absolute; top: 0; left: 50%; transform: translateX(-50%); background: var(--orange); width: 10px; height: 10px; border-radius: 50%; }
+  .branches { display: grid; background: #efefe9; border-radius: 16px; }
+  article { padding: clamp(22px, 4vw, 68px); }
+  article + article { border-top: 1px solid #cdcec6; }
+  .route { color: var(--rust); display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: .88rem; }
+  h3 { font-size: clamp(1.75rem, 2.35vw, 2.55rem); margin: 20px 0 14px; }
+  figure {
+    margin-block: 28px; background: white; border: 1px solid #dfdfd9; border-radius: 14px;
+    padding: clamp(16px, 2vw, 32px); font-weight: 540; font-size: clamp(.84rem, 1vw, 1rem);
+    letter-spacing: -.015em; line-height: 1.5;
+  }
+  figcaption { color: var(--muted); margin-bottom: 18px; font-size: .9em; }
+  figure p { background: #f2f3ef; width: fit-content; max-width: 90%; padding: 10px 14px; border-radius: 16px 16px 16px 3px; }
+  figure .reply { background: var(--ink); color: white; margin: 9px 0 9px auto; border-radius: 16px 16px 3px 16px; }
+  .notice, .reminder { display: flex; align-items: center; gap: 12px; }
+  .notice { padding-block: 18px; border-top: 1px solid var(--line); }
+  .notice strong { display: block; font-size: 1.15em; }
+  .notice :global(svg) { margin-left: auto; }
+  .person { display: grid; place-items: center; background: #f2ebe2; border-radius: 50%; width: 40px; height: 40px; font-size: .8rem; font-weight: 700; }
+  .reminder { padding: 14px; background: #fff0e5; color: #883604; border-radius: 8px; margin-top: 10px; }
+  @media (min-width: 760px) {
+    .branches { grid-template-columns: 1fr 1fr; }
+    article { display: grid; grid-row: span 5; grid-template-rows: subgrid; }
+    article + article { border-top: 0; border-left: 1px solid #cdcec6; }
+    .fork { height: 76px; }
+    .fork::before {
+      content: ''; position: absolute; top: 50%; left: 50%; transform: translateX(-50%);
+      width: min(44.8vw, 750px); height: 50%; background: var(--paper);
+      border: 1px solid #bbbcb6; border-bottom: 0; border-radius: 18px 18px 0 0;
+    }
+  }
+</style>

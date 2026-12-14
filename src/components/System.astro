@@ -1,0 +1,169 @@
+---
+import { Image } from 'astro:assets';
+import facade from '../images/elewacja.jpg';
+import Icon from './Icon.astro';
+
+const stages = [
+  ['Pozyskujemy', 'Tworzymy i optymalizujemy kampanie na Facebooku i Instagramie. Dla każdej z nich możesz porównać liczbę zapytań, zakwalifikowanych kontaktów i umówionych spotkań.'],
+  ['Kwalifikujemy', 'Wspólnie ustalamy, które zlecenia pasują do Twojej firmy. W formularzu pytamy na przykład o rodzaj usługi, lokalizację i termin.'],
+  ['Prowadzimy do spotkania', 'Ustalamy, kiedy i jak wrócić do klienta. W CRM widzisz, kto czeka na odpowiedź, a kto już potwierdził termin spotkania.'],
+];
+const flow = [
+  ['Reklama Meta', 'Klient widzi reklamę Twojej usługi.'],
+  ['Formularz', 'Opisuje potrzeby i wybiera SMS lub telefon.'],
+  ['Zapis w CRM', 'Dane i odpowiedzi automatycznie trafiają do CRM.'],
+  ['Kwalifikacja', 'System sprawdza zapytanie według Twoich kryteriów.'],
+  ['Powiadomienie', 'Po kwalifikacji zespół od razu dostaje dane do rozmowy.'],
+  ['Pierwszy kontakt', 'Asystent wysyła SMS lub pracownik firmy dzwoni.'],
+  ['Follow-up', 'Brak odpowiedzi? System ponawia SMS lub przypomina o telefonie.'],
+  ['Spotkanie', 'Potwierdzony termin trafia do kalendarza firmy.'],
+];
+---
+<section id="jak-dzialamy" class="dark block">
+  <div class="wrap">
+    <p class="label">Jak działamy</p>
+    <h2>Jeden system. Trzy etapy.<br/> Lepsza kontrola nad pozyskiwaniem klientów.</h2>
+    <div class="split solution">
+      <ol class="stages">
+        {stages.map(([title, description], i) => (
+          <li>
+            <h3>
+              <button class="stage" aria-pressed={i === 0} aria-controls="example">
+                <span>0{i + 1}</span>{title}<Icon name="arrow" />
+              </button>
+            </h3>
+            <p class="body">{description}</p>
+          </li>
+        ))}
+      </ol>
+      <div id="example" aria-live="polite" class="reveal">
+        <span>Przykład działania systemu</span>
+        <div class="example-item">
+          <div class="example-title"><Icon name="meta" size={24} /> Twoja firma <small>Sponsorowane</small></div>
+          <Image src={facade} alt="Jasna fasada domu z drewnianymi detalami" width={900} height={500}
+            widths={[480, 720, 900]} sizes="(min-width: 960px) 32vw, 85vw" format="webp"/>
+          <div class="caption">Planujesz modernizację domu? <Icon name="diagonal" size={18}/></div>
+        </div>
+        <div class="example-item" hidden>
+          <div class="example-title"><Icon name="qualify" /> Formularz kwalifikujący</div>
+          <dl>
+            <dt>Jakiej usługi potrzebujesz?</dt><dd>Wymiana okien</dd>
+            <dt>Gdzie ma zostać wykonana?</dt><dd>Wrocław</dd>
+            <dt>Jak wolisz się kontaktować?</dt><dd>SMS</dd>
+          </dl>
+        </div>
+        <div class="example-item" hidden>
+          <div class="example-title"><Icon name="calendar" /> Kalendarz firmy</div>
+          <div class="meeting">
+            <strong>Pomiar okien</strong>
+            <p>Anna Kowalska · Wrocław</p>
+            <p>Wtorek, 14:00–14:45</p>
+            <span><Icon name="check" size={16}/> Termin potwierdzony przez SMS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="wrap block flow" id="proces">
+  <p class="label">Przepływ danych</p>
+  <h2>Od kliknięcia do kalendarza.</h2>
+  <ol class="reveal">
+    {flow.map(([title, text], i) => (
+      <li><span>0{i + 1}</span><h3>{title}</h3><p class="body">{text}</p></li>
+    ))}
+  </ol>
+</section>
+<script>
+  const stages = document.querySelectorAll<HTMLButtonElement>('.stage');
+  const previews = document.querySelectorAll<HTMLElement>('.example-item');
+  stages.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      stages.forEach((stage, i) => {
+        stage.setAttribute('aria-pressed', String(i === index));
+        previews[i].hidden = i !== index;
+      });
+      if (matchMedia('(max-width: 959px)').matches) {
+        document.getElementById('example')?.scrollIntoView({ block: 'nearest' });
+      }
+    });
+  });
+</script>
+<style>
+  h2 { max-width: 21em; }
+  .solution, .flow ol { margin-top: clamp(32px, 4vw, 70px); }
+  .stages li { border-top: 1px solid var(--line); padding: 24px 0; }
+  .stages li:last-child { border-bottom: 1px solid var(--line); }
+  .stage { display: flex; width: 100%; align-items: center; text-align: left; gap: 16px; letter-spacing: inherit; min-height: 44px; }
+  .stage span { color: var(--muted); font-size: .9rem; font-weight: 600; letter-spacing: 0; }
+  .stage :global(svg) { margin-left: auto; transition: transform .25s; }
+  .stage:hover :global(svg) { transform: translateX(4px); }
+  .stage[aria-pressed="true"] > :global(*), .stage:hover { color: var(--orange); }
+  @media (max-width: 959px) {
+    .stage :global(svg) { transform: rotate(90deg); }
+    .stage:hover :global(svg) { transform: translateY(3px) rotate(90deg); }
+  }
+  .stages p { margin: .7em 0 0 34px; }
+  #example {
+    background: radial-gradient(#ffffff1f .8px, transparent 1px) 0 0 / 17px 17px, #262623;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    min-height: 400px;
+    padding: 60px 6% 40px;
+  }
+  #example > span { position: absolute; top: 20px; left: 24px; font-size: .8rem; color: #d4d4cd; }
+  .example-item {
+    width: min(100%, 390px);
+    background: white;
+    color: var(--ink);
+    border-radius: 12px;
+    overflow: hidden;
+    font-weight: 680;
+    animation: appear .3s;
+    font-size: clamp(.83rem, 1.05vw, 1rem);
+    box-shadow: 0 12px 28px #0002;
+  }
+  .example-title, .caption { display: flex; align-items: center; gap: 10px; padding: 18px; }
+  .example-title small { margin-left: auto; color: #62635b; font-weight: 500; }
+  .example-item img { height: auto; }
+  .caption { justify-content: space-between; }
+  dl, .meeting { padding: 20px; margin: 0; border-top: 1px solid #eee; }
+  dt { color: #64645c; font-size: .9em; font-weight: 500; }
+  dd { margin: 4px 0 18px; }
+  dd:last-child { margin: 4px 0; }
+  .meeting strong { font-size: 1.45em; letter-spacing: -.04em; }
+  .meeting p { margin: 10px 0; font-weight: 550; }
+  .meeting span { display: flex; align-items: center; gap: 8px; background: #e4f6ec; color: #246443; padding: 12px; margin-top: 32px; font-size: .9em; }
+  .flow ol { display: grid; }
+  .flow li { position: relative; padding: 5px 0 24px 54px; }
+  .flow li:last-child { padding-bottom: 0; }
+  .flow li:not(:last-child)::before { content: ''; position: absolute; inset: 0 auto 0 18px; border-left: 1px dashed #b2b2a9; }
+  .flow li span {
+    display: grid; place-items: center; background: var(--paper); border-radius: 50%;
+    width: 37px; height: 37px; border: 1px solid #bbbbb3; font-size: .8rem;
+    font-weight: 700; position: absolute; top: 0; left: 0;
+  }
+  .flow li:is(:first-child,:last-child) span { background: var(--orange); border-color: var(--orange); }
+  .flow h3 { font-size: clamp(1.2rem, 1.45vw, 1.6rem); }
+  .flow p { margin-top: .4em; }
+  @media (min-width: 760px) {
+    .flow ol { --row-gap: 36px; grid-template-columns: repeat(4, 1fr); row-gap: var(--row-gap); }
+    .flow li { padding: 52px 10% 0 0; }
+    .flow ol li::before { content: ''; position: absolute; inset: 18px 0 auto 0; border-left: none; border-top: 1px dashed #b2b2a9; }
+    .flow li:not(:nth-child(4))::after {
+      content: ''; position: absolute; top: 14px; left: 55%; width: 8px; height: 8px;
+      border-style: solid; border-width: 1.5px 1.5px 0 0; border-color: var(--orange); transform: rotate(45deg);
+    }
+    .flow li:nth-child(n+5)::after { transform: rotate(-135deg); }
+    .flow li:nth-child(4)::after {
+      content: ''; position: absolute; top: 18px; left: 100%; width: 2vw; height: calc(100% + var(--row-gap));
+      border: 1px dashed #b2b2a9; border-left: 0; border-radius: 0 20px 20px 0;
+    }
+    .flow li:nth-child(5) { grid-column: 4; grid-row: 2; }
+    .flow li:nth-child(6) { grid-column: 3; grid-row: 2; }
+    .flow li:nth-child(7) { grid-column: 2; grid-row: 2; }
+  }
+</style>

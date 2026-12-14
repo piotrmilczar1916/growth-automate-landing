@@ -1,0 +1,96 @@
+---
+import { getImage } from 'astro:assets';
+import font from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import fontPL from '@fontsource-variable/manrope/files/manrope-latin-ext-wght-normal.woff2?url';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import System from '../components/System.astro';
+import Paths from '../components/Paths.astro';
+import Business from '../components/Business.astro';
+import Footer from '../components/Footer.astro';
+import house from '../images/dom.jpg';
+import { site } from '../site';
+import '../styles/global.css';
+
+const social = await getImage({ src: house, width: 1200, height: 630, format: 'jpg' });
+const problems = [
+  'Nowe zapytania pojawiają się nieregularnie.',
+  'Część kontaktów nie pasuje do Twojej oferty.',
+  'Brakuje pytań, które pomogłyby ocenić potrzeby klienta.',
+  'Pierwszy kontakt następuje zbyt późno.',
+  'Po pierwszej próbie brakuje systematycznego follow-upu.',
+  'Zapytania przepadają, bo nikt nie wrócił do klienta.',
+];
+---
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.title}</title>
+    <meta name="description" content={site.description} />
+    <meta name="theme-color" content="#f9f9f5" />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" href={font} crossorigin="anonymous" />
+    <link rel="preload" as="font" type="font/woff2" href={fontPL} crossorigin="anonymous" />
+    {Astro.site && <link rel="canonical" href={Astro.site.href}/>}
+    {Astro.site && <meta property="og:url" content={Astro.site.href}/>}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:site_name" content="Growth Automate"/>
+    <meta property="og:title" content={site.title}/>
+    <meta property="og:description" content={site.description} />
+    <meta property="og:image" content={Astro.site ? new URL(social.src, Astro.site).href : social.src} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Dom z dużymi przeszkleniami o zmierzchu" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body id="start">
+    <a class="skip" href="#tresc">Przejdź do treści</a>
+    <Header />
+    <main id="tresc">
+      <Hero />
+      <section class="wrap block split problems">
+        <div>
+          <p class="label">Gdzie uciekają szanse?</p>
+          <h2>Nie chodzi o więcej leadów. Chodzi o&nbsp;lepsze wykorzystanie każdego zapytania.</h2>
+        </div>
+        <ul class="reveal">
+          {problems.map(problem => <li>{problem}</li>)}
+        </ul>
+      </section>
+      <System />
+      <Paths />
+      <Business />
+    </main>
+    <Footer />
+    <script>
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const observer = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.classList.add('show');
+            observer.unobserve(entry.target);
+          }
+        });
+        document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+      }
+    </script>
+  </body>
+</html>
+<style>
+  .skip { position: fixed; top: -100px; left: 20px; padding: 16px; background: white; z-index: 3; }
+  .skip:focus { top: 12px; }
+  .problems li {
+    position: relative;
+    padding: 18px 0 18px 32px;
+    border-top: 1px solid var(--line);
+    font-size: clamp(1rem, 1.25vw, 1.26rem);
+    font-weight: 550;
+    line-height: 1.5;
+    letter-spacing: -.025em;
+  }
+  .problems li:last-child { border-bottom: 1px solid var(--line); }
+  .problems li::before { content: ''; position: absolute; top: calc(18px + .75em); left: 0; height: 2px; width: 14px; background: var(--orange); }
+</style>

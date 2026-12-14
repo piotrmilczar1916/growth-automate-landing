@@ -1,0 +1,88 @@
+---
+import { Image } from 'astro:assets';
+import building from '../images/fasada.jpg';
+import Brand from './Brand.astro';
+import Booking from './Booking.astro';
+import Icon from './Icon.astro';
+import { site, navigation } from '../site';
+---
+<section id="kontakt" class="block dark">
+  <Image src={building} alt="" widths={[640, 1024, 1440, 1920]} sizes="100vw" format="webp"/>
+  <div class="wrap">
+    <h2>Twoja firma może lepiej wykorzystywać potencjał każdego zapytania.</h2>
+    <p class="description">Porozmawiajmy o tym, jak wygląda obecnie pozyskiwanie klientów w&nbsp;Twojej firmie i&nbsp;czy możemy pomóc Ci je usprawnić.</p>
+    <Booking>Umów krótką rozmowę</Booking>
+  </div>
+</section>
+<footer class="wrap">
+  <div class="links">
+    <div>
+      <Brand />
+      <p class="body">System pozyskiwania i obsługi zapytań dla firm usługowych w Polsce.</p>
+    </div>
+    <nav aria-label="Stopka">
+      {navigation.map(({ label, href }) => <a href={href}>{label}</a>)}
+    </nav>
+    <div class="contact">
+      <strong>Kontakt</strong>
+      {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
+      {site.phone && <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a>}
+      {site.bookingUrl && <a href={site.bookingUrl}>Umów rozmowę <Icon name="diagonal" size={16}/></a>}
+      {!site.bookingUrl && !site.phone && !site.email && <span>Rezerwacje wkrótce</span>}
+    </div>
+  </div>
+  <div class="legal">
+    <span>© {new Date().getFullYear()} Growth Automate. Wszelkie prawa zastrzeżone.</span>
+    {site.privacyUrl ? <a href={site.privacyUrl}>Polityka prywatności</a> : <span>Polityka prywatności — w przygotowaniu</span>}
+    <a class="back" href="#start">Wróć na górę <Icon name="down" size={16}/></a>
+  </div>
+</footer>
+{!site.bookingUrl && !site.email && !site.phone && (
+  <dialog id="booking" aria-labelledby="booking-title" aria-describedby="booking-text">
+    <form method="dialog"><button aria-label="Zamknij"><Icon name="close"/></button></form>
+    <p class="label">Growth Automate</p>
+    <h2 id="booking-title">Rozmowa wstępna</h2>
+    <p class="body" id="booking-text">Kalendarz rezerwacji nie jest jeszcze dostępny. Wróć tutaj później, aby wybrać termin rozmowy.</p>
+    <a href="#wspolpraca">Zobacz, jak wygląda współpraca <Icon name="arrow" size={17}/></a>
+  </dialog>
+)}
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#booking');
+  document.querySelectorAll('[data-booking]').forEach(button => {
+    button.addEventListener('click', () => dialog?.showModal());
+  });
+  dialog?.querySelector('a')?.addEventListener('click', () => dialog.close());
+  dialog?.addEventListener('click', e => {
+    const rect = dialog.getBoundingClientRect();
+    if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) dialog.close();
+  });
+</script>
+<style>
+  #kontakt { position: relative; isolation: isolate; overflow: hidden; }
+  #kontakt img, #kontakt::before { position: absolute; inset: 0; height: 100%; width: 100%; z-index: -2; object-fit: cover; object-position: 50% 36%; }
+  #kontakt::before { content: ''; z-index: -1; background: linear-gradient(90deg, #10100ef2 0%, #10100ebb 53%, #10100e70); }
+  #kontakt h2 { max-width: 14em; font-size: clamp(2.1rem, 4.1vw, 4.4rem); }
+  .description { margin: 24px 0 32px; color: #f5f5ef; max-width: 29em; }
+  .links, .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px 18px; }
+  .links { padding-block: clamp(46px, 6vw, 92px); font-size: .96rem; font-weight: 570; }
+  .links p { max-width: 23em; margin-top: 14px; }
+  nav, .contact { display: grid; align-content: start; gap: 14px; }
+  .contact span { color: var(--muted); }
+  .legal {
+    border-top: 1px solid var(--line);
+    padding-block: 28px;
+    font-size: .82rem;
+    color: var(--muted);
+    font-weight: 530;
+    gap: 18px;
+  }
+  .back, dialog a, .contact a { display: inline-flex; align-items: center; gap: 8px; }
+  .back :global(svg) { transform: rotate(180deg); }
+  a:hover { color: var(--rust); }
+  dialog { width: min(450px, 90vw); border: 0; padding: 44px 30px; background: var(--paper); color: var(--ink); border-radius: 16px; }
+  dialog::backdrop { background: #12120fb3; }
+  dialog h2 { font-size: 2rem; margin-block: 24px 12px; }
+  dialog button { position: absolute; right: 12px; top: 12px; width: 44px; height: 44px; }
+  dialog a { margin-top: 28px; font-weight: 670; font-size: .93rem; }
+  @media (min-width: 960px) { #kontakt::before { background: linear-gradient(90deg,#0f0f0de8, #0f0f0dba 42%,#0f0f0d0a 92%); } }
+</style>

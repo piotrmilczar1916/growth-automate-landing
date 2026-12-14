@@ -1,0 +1,13 @@
+---
+import { site } from '../site';
+import Icon from './Icon.astro';
+
+const { compact = false } = Astro.props;
+const classes = compact ? 'button compact' : 'button';
+const url = site.bookingUrl || (site.email && `mailto:${site.email}?subject=Rozmowa%20wst%C4%99pna`) || (site.phone && `tel:${site.phone.replace(/\s/g, '')}`);
+---
+{url ? (
+  <a class={classes} href={url}><slot /><Icon name="diagonal" /></a>
+) : (
+  <button class={classes} type="button" data-booking aria-haspopup="dialog" aria-controls="booking"><slot /><Icon name="diagonal" /></button>
+)}

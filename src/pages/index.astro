@@ -63,7 +63,7 @@ const problems = [
       <System />
       <Business />
       <FAQ />
-      <p class="wrap pilots">Jesteśmy na etapie pilotaży z pierwszymi firmami HVAC. Wyniki pokażemy, gdy będą prawdziwe.</p>
+      <p class="wrap pilots">Jesteśmy na etapie pilotaży z pierwszymi firmami HVAC. Wyniki pierwszych wdrożeń opublikujemy, gdy zbierzemy dane.</p>
     </main>
     <Footer />
     <script>
@@ -83,7 +83,15 @@ const problems = [
 <style>
   .skip { position: fixed; top: -100px; left: 20px; padding: 16px; background: white; z-index: 3; }
   .skip:focus { top: 12px; }
-  .pilots { margin-bottom: 28px; font-size: .92rem; line-height: 1.6; color: var(--muted); text-wrap: pretty; }
+  .pilots {
+    margin: clamp(8px, 2vw, 20px) auto 28px;
+    max-width: 36em;
+    font-size: .88rem;
+    line-height: 1.6;
+    color: var(--muted);
+    text-align: center;
+    text-wrap: balance;
+  }
   .problems .description { margin-bottom: 24px; }
   .problems strong { color: var(--ink); }
   .problems li {

@@ -1,11 +1,12 @@
 ---
+import Booking from './Booking.astro';
 import Icon from './Icon.astro';
 
 const takeaways = [
+  'Jasne kolejne kroki i\u00a0szczerą ocenę, czy nasz system pasuje do Twojej firmy.',
   'Analizę obecnego sposobu pozyskiwania klientów i\u00a0Twojej oferty.',
   'Pomysły na kampanie reklamowe i\u00a0formularze dopasowane do Twoich usług.',
   'Wskazanie miejsc, w\u00a0których tracisz potencjalnych klientów przez brak kontaktu i\u00a0follow‑upu.',
-  'Jasne kolejne kroki i\u00a0szczerą ocenę, czy nasz system pasuje do Twojej firmy.',
 ];
 
 const features = [
@@ -24,6 +25,10 @@ const features = [
           <li><Icon name="check" size={23} /><span>{text}</span></li>
         ))}
       </ul>
+      <div class="talk-cta reveal">
+        <Booking>Umów krótką rozmowę</Booking>
+        <p>Rozmowa [[UZUPEŁNIJ: czas trwania]], bez zobowiązań.</p>
+      </div>
     </div>
     <div>
       <h2 id="porownanie">Growth Automate vs same reklamy</h2>
@@ -68,6 +73,15 @@ const features = [
     text-wrap: pretty;
   }
   li :global(svg) { color: var(--orange); margin-top: calc(.775em - 11.5px); }
+  .talk-cta { margin-top: clamp(28px, 3vw, 40px); }
+  .talk-cta p {
+    margin-top: 14px;
+    font-size: .88rem;
+    font-weight: 510;
+    line-height: 1.55;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
   table {
     width: 100%;
     table-layout: fixed;

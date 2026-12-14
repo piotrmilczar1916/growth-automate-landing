@@ -1,4 +1,4 @@
-// Publiczne dane z konfiguracji Vercel lub lokalnego pliku .env, używane podczas budowania.
+// Publiczne dane z Netlify / lokalnego .env, wstrzykiwane przy buildzie (prefiks PUBLIC_).
 export const site = {
   bookingUrl: import.meta.env.PUBLIC_BOOKING_URL?.trim() || '[[UZUPEŁNIJ: URL kalendarza GHL]]',
   privacyUrl: '/polityka-prywatnosci',

@@ -2,6 +2,7 @@ node_modules/
 .astro/
 dist/
 .vercel/
+.netlify/
 test-results/
 playwright-report/
 .env*

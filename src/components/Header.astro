@@ -9,7 +9,14 @@ import Booking from './Booking.astro';
   </div>
 </header>
 <style>
-  header { border-bottom: 1px solid var(--line); background: var(--paper); }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--paper) 92%, transparent);
+    backdrop-filter: blur(10px);
+  }
   .bar {
     display: flex;
     align-items: center;

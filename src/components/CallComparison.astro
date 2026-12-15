@@ -18,9 +18,9 @@ const features = [
 ---
 <section id="co-zyskujesz" class="dark" aria-label="Co zyskujesz z Growth Automate?">
   <div class="wrap block split">
-    <div>
+    <div class="reveal reveal--left">
       <h2>Co zyskasz podczas rozmowy?</h2>
-      <ul class="reveal">
+      <ul class="reveal-stagger">
         {takeaways.map(text => (
           <li><Icon name="check" size={23} /><span>{text}</span></li>
         ))}
@@ -30,7 +30,7 @@ const features = [
         <p>Rozmowa [[UZUPEŁNIJ: czas trwania]], bez zobowiązań.</p>
       </div>
     </div>
-    <div>
+    <div class="reveal reveal--right">
       <h2 id="porownanie">Growth Automate vs same reklamy</h2>
       <table aria-labelledby="porownanie" aria-describedby="zakres-porownania">
         <thead>

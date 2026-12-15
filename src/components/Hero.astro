@@ -3,21 +3,32 @@ import LeadForm from './LeadForm.astro';
 import Icon from './Icon.astro';
 
 const steps = [
-  ['meta', 'Meta Ads'], ['qualify', 'Kwalifikacja'], ['contact', 'Kontakt'], ['calendar', 'Spotkanie'],
+  ['meta', 'Meta Ads'], ['qualify', 'Kwalifikacja'], ['contact', 'Obsługa kontaktu'], ['calendar', 'Umówione spotkanie'],
 ] as const;
 ---
 <section class="wrap hero" aria-labelledby="headline">
   <div class="intro">
-    <p class="label">DLA WŁAŚCICIELI FIRM USŁUGOWYCH</p>
-    <h1 id="headline">Chcesz <span class="accent">Więcej Umówionych Spotkań</span>, <span class="second-line"><span class="lead-in">A Mniej</span> Gonić Za&nbsp;Zapytaniami?</span></h1>
-    <p class="description">Growth Automate prowadzi Twoje reklamy Meta, kwalifikuje zapytania i&nbsp;automatyzuje follow-up, aby więcej zapytań kończyło się umówionym spotkaniem. Dla firm usługowych, w&nbsp;szczególności z&nbsp;branży HVAC.</p>
-    <LeadForm />
-    <a class="secondary" href="#jak-dzialamy">Zobacz, jak działa system <Icon name="down" size={17}/></a>
-    <p class="location"><Icon name="pin" size={16}/> <span>Dla firm usługowych&nbsp;• HVAC: pompy ciepła i&nbsp;klimatyzacja&nbsp;•&nbsp;Polska</span></p>
+    <p class="label hero-enter">DLA WŁAŚCICIELI FIRM USŁUGOWYCH</p>
+    <h1 id="headline" class="hero-enter">
+      <span class="headline-line">Chcesz <span class="accent">Więcej Umówionych Spotkań</span>,</span>
+      <span class="headline-line">a Mniej Gonienia Za&nbsp;Potencjalnymi Klientami?</span>
+    </h1>
+    <p class="description hero-enter">Growth Automate prowadzi Twoje reklamy Meta, kwalifikuje zapytania i&nbsp;automatyzuje follow-up, aby więcej zapytań kończyło się umówionym spotkaniem. Dla firm usługowych, w&nbsp;szczególności z&nbsp;branży HVAC.</p>
+    <div class="hero-enter"><LeadForm /></div>
+    <a class="secondary hero-enter" href="#jak-dzialamy">Zobacz, jak działa system <Icon name="down" size={17}/></a>
+    <p class="location hero-enter"><Icon name="pin" size={16}/> <span>Dla firm usługowych&nbsp;• HVAC: pompy ciepła i&nbsp;klimatyzacja&nbsp;•&nbsp;Polska</span></p>
   </div>
-  <ol class="rail" aria-label="Od reklamy do spotkania">
-    {steps.map(([icon, label]) => <li><Icon name={icon} size={27}/>{label}</li>)}
-  </ol>
+  <div class="rail-band">
+    <p class="rail-kicker" id="rail-kicker">Od reklamy do spotkania</p>
+    <ol class="rail reveal-stagger" aria-labelledby="rail-kicker">
+      {steps.map(([icon, label], i) => (
+        <li class:list={{ 'is-end': i === steps.length - 1 }}>
+          <span class="icon-wrap"><Icon name={icon} size={22}/></span>
+          <span class="rail-label">{label}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
 </section>
 <style>
   .intro {
@@ -35,18 +46,34 @@ const steps = [
     letter-spacing: .085em;
     text-wrap: balance;
   }
-  .intro .label::before { width: .55em; height: .55em; border-radius: 50%; }
+  .intro .label::before {
+    width: .55em;
+    height: .55em;
+    border-radius: 50%;
+    background: var(--orange);
+    animation: label-dot-pulse 2.2s var(--ease-out) infinite;
+  }
+  @keyframes label-dot-pulse {
+    0%, 100% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--orange) 50%, transparent);
+    }
+    55% {
+      transform: scale(1.06);
+      box-shadow: 0 0 0 0.42em color-mix(in srgb, var(--orange) 0%, transparent);
+    }
+  }
   h1 {
     font-size: clamp(1.75rem, 8.8vw, 2.75rem);
     letter-spacing: -.052em;
     line-height: 1.1;
     font-weight: 720;
     margin: .55em 0 .43em;
-    text-wrap: balance;
+    text-wrap: pretty;
   }
+  .headline-line { display: block; }
+  .headline-line + .headline-line { margin-top: .1em; }
   .accent { color: var(--orange); }
-  .second-line { display: block; }
-  .lead-in { white-space: nowrap; word-spacing: .12em; }
   .description {
     max-width: 41em;
     margin-inline: auto;
@@ -70,48 +97,117 @@ const steps = [
   .secondary:hover :global(svg) { transform: translateY(3px); }
   .location { color: var(--muted); font-size: .83rem; font-weight: 550; text-wrap: balance; line-height: 1.5; }
   .location :global(svg) { vertical-align: middle; margin-right: 4px; }
+  .rail-band {
+    position: relative;
+    margin-top: clamp(4px, 1.5vw, 16px);
+    padding: clamp(22px, 3.2vw, 36px) 0 clamp(26px, 3.5vw, 40px);
+  }
+  .rail-band::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    left: 50%;
+    z-index: -1;
+    width: 100vw;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, #efefe9 0%, color-mix(in srgb, var(--paper) 88%, #efefe9) 100%);
+    border-block: 1px solid var(--line);
+  }
+  .rail-kicker {
+    margin-bottom: clamp(14px, 2vw, 22px);
+    text-align: center;
+    font-size: .72rem;
+    font-weight: 750;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
   .rail {
     display: flex;
-    padding: 26px 0;
-    border-block: 1px solid var(--line);
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
+    padding-inline: clamp(4px, 2vw, 28px);
   }
   .rail li {
     position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
-    font-weight: 680;
-    font-size: clamp(.67rem, 2.75vw, 1.2rem);
-    letter-spacing: -.035em;
+    gap: 10px;
+    text-align: center;
+    min-width: 0;
   }
-  .rail li:first-child :global(svg) { transform: scale(1.28); }
+  .rail-label {
+    font-weight: 680;
+    font-size: clamp(.68rem, 2.65vw, 1.05rem);
+    letter-spacing: -.035em;
+    line-height: 1.2;
+  }
+  .icon-wrap {
+    display: grid;
+    place-items: center;
+    width: clamp(42px, 11vw, 50px);
+    height: clamp(42px, 11vw, 50px);
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid color-mix(in srgb, var(--line) 85%, var(--orange));
+    box-shadow: 0 6px 18px #1515130b;
+    color: var(--ink);
+  }
+  .rail li.is-end .icon-wrap {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: #14110e;
+    box-shadow: 0 8px 22px color-mix(in srgb, var(--orange) 35%, transparent);
+  }
   .rail li:not(:last-child)::after {
     content: '';
     position: absolute;
-    top: 10px;
-    left: calc(50% + 9vw);
-    width: 6vw;
+    top: calc(clamp(42px, 11vw, 50px) / 2 - 1px);
+    left: calc(50% + clamp(21px, 5.5vw, 25px));
+    width: clamp(12px, 5vw, 28px);
+    height: 2px;
+    background: linear-gradient(90deg, var(--line), var(--orange));
+    border-radius: 2px;
+  }
+  .rail li:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: calc(clamp(42px, 11vw, 50px) / 2 - 4px);
+    left: calc(50% + clamp(21px, 5.5vw, 25px) + clamp(12px, 5vw, 28px) - 2px);
+    width: 7px;
     height: 7px;
-    background: var(--orange);
-    clip-path: polygon(0 40%, 81% 40%, 71% 0, 80% 0, 100% 50%, 80% 100%, 71% 100%, 81% 60%, 0 60%);
+    border: solid var(--orange);
+    border-width: 2px 2px 0 0;
+    transform: rotate(45deg);
   }
   @media (min-width: 700px) {
     h1 { font-size: clamp(2.25rem, 4.8vw, 4.76rem); }
-    .rail { padding: clamp(32px, 3vw, 48px) 4%; }
-    .rail li { flex-direction: row; gap: .8em; font-size: clamp(1rem, 1.36vw, 1.28rem); }
+    .rail { padding-inline: 2%; gap: 0; }
+    .rail li {
+      flex-direction: row;
+      gap: .75em;
+      text-align: left;
+    }
+    .rail-label { font-size: clamp(.98rem, 1.28vw, 1.22rem); }
+    .icon-wrap { width: 48px; height: 48px; flex: none; }
     .rail li:not(:last-child) { flex: 1; }
+    .rail li:not(:last-child)::before { display: none; }
     .rail li:not(:last-child)::after {
       position: static;
-      width: auto;
-      height: 9px;
       flex: 1;
-      margin: 0 2.7vw 0 1.7vw;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='9'%3E%3Cpath d='M5 1l4 3.5L5 8' stroke='%23f65c16' stroke-width='1.4' fill='none'/%3E%3C/svg%3E") no-repeat right center, linear-gradient(#b6b6ae,#b6b6ae) left center / calc(100% - 3px) 1px no-repeat;
-      clip-path: none;
+      width: auto;
+      min-width: 16px;
+      height: 10px;
+      margin: 0 clamp(14px, 2.2vw, 30px) 0 clamp(10px, 1.4vw, 18px);
+      align-self: center;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='9'%3E%3Cpath d='M5 1l4 3.5L5 8' stroke='%23ff651f' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right center,
+        linear-gradient(90deg, #c5c5bd, color-mix(in srgb, var(--orange) 75%, #c5c5bd)) left center / calc(100% - 5px) 2px no-repeat;
+      border-radius: 0;
     }
+    .rail li:last-child { flex: none; }
   }
   @media (min-width: 960px) {
     .intro .label { font-size: clamp(.65rem, .82vw, .82rem); }

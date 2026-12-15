@@ -49,13 +49,13 @@ const problems = [
     <main id="tresc">
       <Hero />
       <section class="wrap block split problems">
-        <div>
+        <div class="reveal reveal--left">
           <p class="label">Gdzie uciekają szanse?</p>
           <h2>Nie chodzi o więcej leadów. Chodzi o&nbsp;lepsze wykorzystanie każdego zapytania.</h2>
         </div>
-        <div class="reveal">
+        <div class="reveal reveal--right">
           <p class="description"><strong>Przykład:</strong> klient z reklamy wypełnia formularz w poniedziałek wieczorem. Oddzwaniasz w czwartek. W międzyczasie rozmawia już z dwiema innymi firmami.</p>
-          <ul>
+          <ul class="reveal-stagger">
             {problems.map(problem => <li>{problem}</li>)}
           </ul>
         </div>
@@ -63,20 +63,12 @@ const problems = [
       <System />
       <Business />
       <FAQ />
-      <p class="wrap pilots">Jesteśmy na etapie pilotaży z pierwszymi firmami HVAC. Wyniki pierwszych wdrożeń opublikujemy, gdy zbierzemy dane.</p>
+      <p class="wrap pilots reveal">Jesteśmy na etapie pilotaży z pierwszymi firmami HVAC. Wyniki pierwszych wdrożeń opublikujemy, gdy zbierzemy dane.</p>
     </main>
     <Footer />
     <script>
-      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const observer = new IntersectionObserver((entries) => {
-          for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
-            entry.target.classList.add('show');
-            observer.unobserve(entry.target);
-          }
-        });
-        document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
-      }
+      import { initMotion } from '../scripts/motion';
+      initMotion();
     </script>
   </body>
 </html>

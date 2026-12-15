@@ -19,7 +19,7 @@ const cooperation = [
 ];
 ---
 <section id="dla-kogo" class="wrap split block">
-  <div>
+  <div class="reveal reveal--left">
     <p class="label">Dla kogo</p>
     <h2>Dla lokalnych firm usługowych, które chcą rozwijać się w&nbsp;uporządkowany sposób.</h2>
     <p class="description">Współpracujemy z firmami, które chcą zwiększyć liczbę wartościowych zapytań, poprawić sposób ich obsługi i&nbsp;lepiej wykorzystywać potencjał sprzedażowy.</p>
@@ -28,15 +28,17 @@ const cooperation = [
     </ul>
     <p class="body specialty">Pracujemy z lokalnymi firmami usługowymi. Aktualnie specjalizujemy się w&nbsp;branży HVAC.</p>
   </div>
-  <div class="photo reveal">
+  <div class="photo reveal reveal--right">
     <Image src={technician} alt="Technik sprawdza jednostkę zewnętrzną klimatyzacji przy domu"
       widths={[480, 800, 1120, 1400]} sizes="(min-width: 960px) 41vw, 90vw" format="webp" quality={82}/>
   </div>
 </section>
 <section id="wspolpraca" class="wrap block">
-  <p class="label">Współpraca</p>
-  <h2>Zacznijmy od poznania Twojej firmy.</h2>
-  <ol class="reveal">
+  <div class="reveal-stagger section-intro">
+    <p class="label">Współpraca</p>
+    <h2>Zacznijmy od poznania Twojej firmy.</h2>
+  </div>
+  <ol class="reveal-stagger">
     {cooperation.map(([title, description], i) => (
       <li><span>0{i + 1}</span><h3>{title}</h3><p class="body">{description}</p></li>
     ))}

@@ -6,10 +6,12 @@ import Booking from './Booking.astro';
 import ContactLinks from './ContactLinks.astro';
 import Icon from './Icon.astro';
 import { site, navigation } from '../site';
+
+const company = site.company.startsWith('[[') ? '' : site.company;
 ---
 <section id="kontakt" class="block dark">
   <Image src={heatPumps} alt="" widths={[640, 1024, 1440, 1920]} sizes="(max-width: 900px) 960px, 100vw" format="webp"/>
-  <div class="wrap">
+  <div class="wrap reveal">
     <h2>Twoja firma może lepiej wykorzystywać potencjał każdego zapytania.</h2>
     <p class="description">Porozmawiajmy o tym, jak wygląda obecnie pozyskiwanie klientów w&nbsp;Twojej firmie i&nbsp;czy możemy pomóc Ci je usprawnić.</p>
     <Booking>Umów krótką rozmowę</Booking>
@@ -27,7 +29,7 @@ import { site, navigation } from '../site';
     <div class="contact">
       <strong>Kontakt</strong>
       <ContactLinks />
-      <span>{site.company}</span>
+      {company && <span>{company}</span>}
     </div>
   </div>
   <div class="legal">

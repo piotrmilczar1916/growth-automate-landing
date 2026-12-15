@@ -13,11 +13,11 @@ const questions = [
 ];
 ---
 <section class="wrap block split" id="faq" aria-labelledby="faq-title">
-  <div>
+  <div class="reveal reveal--left">
     <p class="label">FAQ</p>
     <h2 id="faq-title">Najczęściej zadawane pytania przed konsultacją</h2>
   </div>
-  <div>
+  <div class="reveal-stagger">
     {questions.map(([question, answer]) => (
       <details name="faq">
         <summary>{question}<Icon name="plus" /></summary>
@@ -46,4 +46,5 @@ const questions = [
   summary :global(svg) { color: var(--rust); transition: transform .2s; }
   details[open] :global(svg) { transform: rotate(45deg); }
   details p { padding: 0 26px 22px 0; }
+  details[open] .body { animation: reveal-up 0.38s var(--ease-out) both; }
 </style>

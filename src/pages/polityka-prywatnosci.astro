@@ -1,41 +1,165 @@
 ---
 import Brand from '../components/Brand.astro';
+import { site } from '../site';
 import '../styles/global.css';
 
-// Szkielet wymaga uzupełnienia i weryfikacji prawnej przed publikacją.
-const sections = [
-  ['Administrator danych', '[[UZUPEŁNIJ: pełne dane administratora danych]]'],
-  ['Cele i podstawy przetwarzania', '[[UZUPEŁNIJ: cele, zakres danych i podstawy prawne przetwarzania]]'],
-  ['Odbiorcy danych', '[[UZUPEŁNIJ: odbiorcy danych i ewentualne transfery poza EOG]]'],
-  ['Okres przechowywania', '[[UZUPEŁNIJ: okresy przechowywania danych lub kryteria ich ustalania]]'],
-  ['Prawa osoby, której dane dotyczą', '[[UZUPEŁNIJ: prawa osoby, sposób ich realizacji i składania skarg]]'],
-  ['Kontakt', '[[UZUPEŁNIJ: kontakt w sprawach ochrony danych]]'],
-  ['Pliki cookie, narzędzia analityczne i piksel Meta', '[[UZUPEŁNIJ: faktycznie używane cookies, analityka, status piksela Meta i zarządzanie zgodami]]'],
-];
+const siteUrl = (Astro.site?.href ?? 'https://growthautomate.pl').replace(/\/$/, '');
 ---
 <!doctype html>
 <html lang="pl">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
     <title>Polityka prywatności — Growth Automate</title>
+    <meta name="description" content="Polityka prywatności Growth Automate — informacje o administratorze danych, celach przetwarzania, prawach i cookies." />
     <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    {Astro.site && <link rel="canonical" href={new URL('/polityka-prywatnosci', Astro.site).href} />}
   </head>
   <body>
     <header class="wrap">
       <Brand />
       <a href="/">Wróć na stronę główną</a>
     </header>
-    <main class="wrap block">
+    <main class="wrap block legal-page">
       <p class="label">Growth Automate</p>
-      <h1>Polityka prywatności</h1>
-      {sections.map(([heading, content]) => (
-        <section>
-          <h2>{heading}</h2>
-          <p class="body">{content}</p>
-        </section>
-      ))}
+      <h1>Polityka prywatności Growth Automate</h1>
+      <p class="updated"><strong>Data ostatniej aktualizacji: 15 grudnia 2026&nbsp;r.</strong></p>
+
+      <section>
+        <h2>1. Administrator danych osobowych</h2>
+        <p class="body">Administratorem danych osobowych jest Piotr Milczarski, działający pod marką Growth Automate jako osoba fizyczna.</p>
+        <p class="body">Dane kontaktowe administratora:</p>
+        <ul class="body">
+          <li>Imię i nazwisko: Piotr Milczarski</li>
+          <li>Adres: Jana Olbrachta 23, Warszawa</li>
+          <li>Adres e-mail: <a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li>Strona internetowa: <a href={siteUrl}>{siteUrl}</a></li>
+        </ul>
+        <p class="body">Administrator nie posiada obecnie zarejestrowanej działalności gospodarczej. W przypadku rozpoczęcia działalności gospodarczej lub zmiany formy prawnej prowadzenia Growth Automate dane administratora zostaną odpowiednio zaktualizowane.</p>
+      </section>
+
+      <section>
+        <h2>2. Cele i podstawy prawne przetwarzania danych</h2>
+        <p class="body">Dane osobowe mogą być przetwarzane w następujących celach:</p>
+        <ol class="body">
+          <li><strong>Obsługa wiadomości i zapytań</strong> – udzielanie odpowiedzi na wiadomości przesłane pocztą elektroniczną lub za pośrednictwem formularza kontaktowego.</li>
+          <li><strong>Kontakt dotyczący współpracy</strong> – prowadzenie rozmów z osobami zainteresowanymi usługami Growth Automate oraz podejmowanie działań przed zawarciem ewentualnej umowy.</li>
+          <li><strong>Obsługa współpracy</strong> – przetwarzanie danych w celu realizacji zawartej umowy.</li>
+          <li><strong>Bezpieczeństwo strony internetowej</strong> – zapewnienie prawidłowego działania strony, wykrywanie błędów i ochrona przed nieuprawnionym dostępem.</li>
+          <li><strong>Ustalenie, dochodzenie lub obrona roszczeń</strong> – w przypadku wystąpienia takiej potrzeby.</li>
+        </ol>
+        <p class="body">Podstawą prawną przetwarzania danych może być:</p>
+        <ul class="body">
+          <li>art. 6 ust. 1 lit. b RODO – podejmowanie działań przed zawarciem umowy lub realizacja umowy;</li>
+          <li>art. 6 ust. 1 lit. f RODO – prawnie uzasadniony interes administratora, w szczególności obsługa korespondencji, zapewnienie bezpieczeństwa strony oraz obrona przed roszczeniami;</li>
+          <li>art. 6 ust. 1 lit. c RODO – wypełnianie obowiązków prawnych, jeżeli takie obowiązki będą miały zastosowanie.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>3. Zakres przetwarzanych danych</h2>
+        <p class="body">W zależności od sposobu kontaktu administrator może przetwarzać:</p>
+        <ul class="body">
+          <li>imię i nazwisko;</li>
+          <li>adres e-mail;</li>
+          <li>numer telefonu, jeżeli zostanie podany;</li>
+          <li>nazwę firmy i informacje dotyczące jej działalności;</li>
+          <li>treść przesłanej wiadomości;</li>
+          <li>informacje przekazane dobrowolnie przez osobę kontaktującą się;</li>
+          <li>dane techniczne związane z korzystaniem ze strony internetowej, takie jak adres IP, informacje o przeglądarce i dane dotyczące aktywności technicznej.</li>
+        </ul>
+        <p class="body">Administrator nie wymaga podawania danych, które nie są niezbędne do obsługi danego zapytania.</p>
+      </section>
+
+      <section>
+        <h2>4. Odbiorcy danych</h2>
+        <p class="body">Dane osobowe mogą być udostępniane podmiotom wspierającym administratora w prowadzeniu strony internetowej i obsłudze komunikacji, wyłącznie w zakresie niezbędnym do realizacji określonych celów.</p>
+        <p class="body">Potencjalne kategorie odbiorców obejmują:</p>
+        <ul class="body">
+          <li>dostawcę infrastruktury hostingowej i usług technicznych – Netlify;</li>
+          <li>dostawcę poczty elektronicznej – Google, w związku z korzystaniem z adresu Gmail;</li>
+          <li>dostawców narzędzi informatycznych i usług wspierających obsługę strony, jeżeli zostaną wdrożeni.</li>
+        </ul>
+        <p class="body">W przypadku uruchomienia formularzy lub systemu CRM lista odbiorców zostanie odpowiednio uzupełniona.</p>
+        <p class="body">Dane mogą być przekazywane poza Europejski Obszar Gospodarczy, jeżeli będzie to wynikało z infrastruktury lub usług wykorzystywanych dostawców. W takim przypadku przekazywanie danych będzie wymagało zastosowania odpowiednich mechanizmów prawnych przewidzianych w RODO.</p>
+      </section>
+
+      <section>
+        <h2>5. Okres przechowywania danych</h2>
+        <p class="body">Dane osobowe będą przechowywane przez okres niezbędny do realizacji celu, dla którego zostały zebrane.</p>
+        <p class="body">W szczególności:</p>
+        <ul class="body">
+          <li>dane związane z zapytaniami i korespondencją – przez okres potrzebny do obsługi sprawy, a następnie przez okres uzasadniony możliwością dochodzenia lub obrony roszczeń;</li>
+          <li>dane związane z przygotowaniem lub realizacją umowy – przez okres niezbędny do jej obsługi oraz przez okres wynikający z obowiązujących przepisów;</li>
+          <li>dane techniczne i logi – przez okres wynikający z ustawień infrastruktury oraz potrzeb związanych z bezpieczeństwem i diagnostyką strony.</li>
+        </ul>
+        <p class="body">Po upływie odpowiednich okresów dane zostaną usunięte lub zanonimizowane, o ile ich dalsze przechowywanie nie będzie wymagane przez prawo.</p>
+      </section>
+
+      <section>
+        <h2>6. Prawa osób, których dane dotyczą</h2>
+        <p class="body">Każdej osobie, której dane dotyczą, przysługują prawa wynikające z RODO, w szczególności:</p>
+        <ul class="body">
+          <li>prawo dostępu do swoich danych;</li>
+          <li>prawo do sprostowania danych;</li>
+          <li>prawo do usunięcia danych, jeżeli zachodzą przesłanki określone w RODO;</li>
+          <li>prawo do ograniczenia przetwarzania;</li>
+          <li>prawo do przenoszenia danych, jeżeli ma zastosowanie;</li>
+          <li>prawo wniesienia sprzeciwu wobec przetwarzania danych opartego na prawnie uzasadnionym interesie administratora;</li>
+          <li>prawo wycofania zgody, jeżeli przetwarzanie odbywa się na podstawie zgody.</li>
+        </ul>
+        <p class="body">Osobie, której dane dotyczą, przysługuje również prawo wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych.</p>
+        <p class="body">W celu skorzystania ze swoich praw można skontaktować się z administratorem pod adresem: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      </section>
+
+      <section>
+        <h2>7. Dobrowolność podania danych</h2>
+        <p class="body">Podanie danych osobowych jest dobrowolne, jednak może być niezbędne do uzyskania odpowiedzi na zapytanie, nawiązania kontaktu lub podjęcia działań związanych z ewentualną współpracą.</p>
+        <p class="body">Niepodanie danych niezbędnych do obsługi zapytania może uniemożliwić udzielenie odpowiedzi lub dalszy kontakt.</p>
+      </section>
+
+      <section>
+        <h2>8. Zautomatyzowane podejmowanie decyzji i profilowanie</h2>
+        <p class="body">Dane osobowe zbierane za pośrednictwem strony internetowej nie są obecnie wykorzystywane do podejmowania wobec użytkowników decyzji wywołujących skutki prawne lub w podobny sposób istotnie na nich wpływających, wyłącznie na podstawie zautomatyzowanego przetwarzania.</p>
+        <p class="body">Jeżeli w przyszłości zostaną wdrożone narzędzia realizujące takie procesy, niniejsza polityka zostanie odpowiednio zaktualizowana.</p>
+      </section>
+
+      <section>
+        <h2>9. Pliki cookies i technologie podobne</h2>
+        <p class="body">Strona internetowa może wykorzystywać pliki cookies oraz inne technologie niezbędne do jej prawidłowego działania, zapewnienia bezpieczeństwa i obsługi podstawowych funkcjonalności.</p>
+        <p class="body">Na dzień aktualizacji niniejszej polityki administrator nie korzysta z Google Analytics ani Meta Pixel.</p>
+        <p class="body">Jeżeli w przyszłości zostaną wdrożone dodatkowe narzędzia analityczne lub marketingowe, informacje o nich, ich celach i zasadach działania zostaną uzupełnione.</p>
+        <p class="body">Pliki cookies, które nie są niezbędne do działania strony, będą wykorzystywane zgodnie z obowiązującymi przepisami i po uzyskaniu wymaganej zgody użytkownika.</p>
+      </section>
+
+      <section>
+        <h2>10. Bezpieczeństwo danych</h2>
+        <p class="body">Administrator podejmuje odpowiednie działania organizacyjne i techniczne mające na celu ochronę danych osobowych przed utratą, nieuprawnionym dostępem, ujawnieniem, zmianą lub zniszczeniem.</p>
+        <p class="body">Dostęp do danych powinny posiadać wyłącznie osoby i podmioty, którym jest on niezbędny do realizacji określonych celów.</p>
+      </section>
+
+      <section>
+        <h2>11. Zmiany polityki prywatności</h2>
+        <p class="body">Administrator zastrzega sobie prawo do aktualizacji niniejszej polityki prywatności, w szczególności w przypadku:</p>
+        <ul class="body">
+          <li>zmian w funkcjonowaniu strony internetowej;</li>
+          <li>wdrożenia nowych narzędzi informatycznych;</li>
+          <li>rozpoczęcia korzystania z narzędzi analitycznych lub marketingowych;</li>
+          <li>uruchomienia formularzy kontaktowych lub systemów CRM;</li>
+          <li>zmian przepisów prawa dotyczących ochrony danych osobowych.</li>
+        </ul>
+        <p class="body">Aktualna wersja polityki prywatności będzie publikowana na stronie internetowej Growth Automate.</p>
+      </section>
+
+      <section>
+        <h2>12. Kontakt</h2>
+        <p class="body">W sprawach dotyczących ochrony danych osobowych można skontaktować się z administratorem:</p>
+        <p class="body contact-block">
+          <strong>Piotr Milczarski – Growth Automate</strong><br />
+          E-mail: <a href={`mailto:${site.email}`}>{site.email}</a><br />
+          Adres: Jana Olbrachta 23, Warszawa
+        </p>
+      </section>
     </main>
   </body>
 </html>
@@ -52,8 +176,18 @@ const sections = [
     font-size: .95rem;
   }
   header a:hover { color: var(--rust); }
-  main { max-width: 52rem; overflow-wrap: anywhere; }
-  h1 { margin: .5em 0 1em; font-size: clamp(2rem, 4.5vw, 4.5rem); letter-spacing: -.052em; line-height: 1.1; }
+  .legal-page { max-width: 52rem; overflow-wrap: anywhere; padding-bottom: clamp(64px, 8vw, 120px); }
+  h1 { margin: .5em 0 .35em; font-size: clamp(2rem, 4.5vw, 3.5rem); letter-spacing: -.052em; line-height: 1.1; }
+  .updated { margin-bottom: 1.5em; color: var(--muted); font-size: .95rem; }
   section { padding-block: 28px; border-top: 1px solid var(--line); }
-  h2 { margin-bottom: 12px; font-size: clamp(1.35rem, 1.75vw, 1.9rem); letter-spacing: -.045em; }
+  h2 { margin-bottom: 14px; font-size: clamp(1.25rem, 1.65vw, 1.75rem); letter-spacing: -.045em; font-weight: 680; }
+  .body + .body { margin-top: .85em; }
+  ul.body, ol.body { margin-top: .85em; padding-left: 1.35em; }
+  ul.body { list-style: disc; }
+  ol.body { list-style: decimal; }
+  ul.body li, ol.body li { margin-top: .5em; }
+  ul.body li:first-child, ol.body li:first-child { margin-top: 0; }
+  .contact-block { line-height: 1.7; }
+  a { text-decoration: underline; text-underline-offset: 3px; }
+  a:hover { color: var(--rust); }
 </style>

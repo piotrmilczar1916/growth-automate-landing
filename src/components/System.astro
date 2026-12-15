@@ -21,10 +21,12 @@ const flow = [
 ---
 <section id="jak-dzialamy" class="dark block">
   <div class="wrap">
-    <p class="label">Jak działamy</p>
-    <h2>Jeden system. Trzy etapy.<br/> Lepsza kontrola nad pozyskiwaniem klientów.</h2>
+    <div class="reveal-stagger section-intro">
+      <p class="label">Jak działamy</p>
+      <h2>Jeden system. Trzy etapy.<br/> Lepsza kontrola nad pozyskiwaniem klientów.</h2>
+    </div>
     <div class="split solution">
-      <ol class="stages">
+      <ol class="stages reveal-stagger">
         {stages.map(([title, description], i) => (
           <li>
             <h3>
@@ -36,7 +38,7 @@ const flow = [
           </li>
         ))}
       </ol>
-      <div id="example" aria-live="polite" class="reveal">
+      <div id="example" aria-live="polite" class="reveal reveal--right">
         <span>Przykład działania systemu</span>
         <div class="example-item">
           <div class="example-title"><Icon name="meta" size={24} /> Twoja firma <small>Sponsorowane</small></div>
@@ -67,9 +69,11 @@ const flow = [
   </div>
 </section>
 <section class="wrap block flow" id="proces">
-  <p class="label">Przepływ danych</p>
-  <h2>Od kliknięcia do kalendarza.</h2>
-  <ol class="reveal">
+  <div class="reveal-stagger section-intro">
+    <p class="label">Przepływ danych</p>
+    <h2>Od kliknięcia do kalendarza.</h2>
+  </div>
+  <ol class="reveal-stagger">
     {flow.map(([title, text], i) => (
       <li><span>0{i + 1}</span><h3>{title}</h3><p class="body">{text}</p></li>
     ))}
@@ -85,7 +89,10 @@ const flow = [
         previews[i].hidden = i !== index;
       });
       if (matchMedia('(max-width: 959px)').matches) {
-        document.getElementById('example')?.scrollIntoView({ block: 'nearest' });
+        document.getElementById('example')?.scrollIntoView({
+          behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+          block: 'nearest',
+        });
       }
     });
   });

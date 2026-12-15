@@ -5,8 +5,8 @@ import { site } from '../site';
 const email = site.email.startsWith('[[') ? '' : site.email;
 const phone = site.phone.startsWith('[[') ? '' : site.phone.replace(/[\s()-]/g, '');
 ---
-<a href={`mailto:${email}`}>{site.email}</a>
-<a href={`tel:${phone}`}>{site.phone}</a>
+{email && <a href={`mailto:${email}`}>{site.email}</a>}
+{phone && <a href={`tel:${phone}`}>{site.phone}</a>}
 <style>
   a { width: fit-content; overflow-wrap: anywhere; }
   a:hover { color: var(--rust); }

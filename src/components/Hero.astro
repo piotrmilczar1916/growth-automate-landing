@@ -3,7 +3,7 @@ import LeadForm from './LeadForm.astro';
 import Icon from './Icon.astro';
 
 const steps = [
-  ['meta', 'Meta Ads'], ['qualify', 'Kwalifikacja'], ['contact', 'Obsługa kontaktu'], ['calendar', 'Umówione spotkanie'],
+  ['meta', 'Meta Ads'], ['qualify', 'Kwalifikacja'], ['contact', 'Obsługa kontaktu'], ['calendar', 'Spotkanie'],
 ] as const;
 ---
 <section class="wrap hero" aria-labelledby="headline">
@@ -20,7 +20,7 @@ const steps = [
   </div>
   <div class="rail-band">
     <p class="rail-kicker" id="rail-kicker">Od reklamy do spotkania</p>
-    <ol class="rail reveal-stagger" aria-labelledby="rail-kicker">
+    <ol class="rail rail-arrow-svg reveal-stagger" aria-labelledby="rail-kicker">
       {steps.map(([icon, label], i) => (
         <li class:list={{ 'is-end': i === steps.length - 1 }}>
           <span class="icon-wrap"><Icon name={icon} size={22}/></span>
@@ -122,38 +122,63 @@ const steps = [
     text-transform: uppercase;
     color: var(--muted);
   }
+  .rail-arrow-svg {
+    --rail-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='9'%3E%3Cpath d='M5 1l4 3.5L5 8' stroke='%23ff651f' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");
+    --rail-arrow-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='20' viewBox='0 0 12 20'%3E%3Cpath d='M6 2v11M6 15l3.5-3.5M6 15 2.5 11.5' stroke='%23ff651f' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
   .rail {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding-inline: clamp(4px, 2vw, 28px);
+    display: grid;
+    gap: 0;
+    width: 100%;
+    max-width: 24rem;
+    margin-inline: auto;
+    padding-inline: clamp(12px, 4vw, 20px);
   }
   .rail li {
     position: relative;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr);
+    grid-template-rows: auto auto;
     align-items: center;
-    gap: 10px;
-    text-align: center;
+    column-gap: 14px;
+    padding: 8px 0 2px;
+    text-align: left;
+  }
+  .rail li .icon-wrap { grid-column: 1; grid-row: 1; }
+  .rail li .rail-label {
+    grid-column: 2;
+    grid-row: 1;
     min-width: 0;
+  }
+  .rail li:not(:last-child)::after {
+    content: '';
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
+    width: 12px;
+    height: 20px;
+    margin: 4px auto 6px;
+    background: var(--rail-arrow-down) center / contain no-repeat;
   }
   .rail-label {
     font-weight: 680;
-    font-size: clamp(.68rem, 2.65vw, 1.05rem);
+    font-size: clamp(.88rem, 3.6vw, 1.02rem);
     letter-spacing: -.035em;
-    line-height: 1.2;
+    line-height: 1.25;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
   }
   .icon-wrap {
     display: grid;
     place-items: center;
-    width: clamp(42px, 11vw, 50px);
-    height: clamp(42px, 11vw, 50px);
+    width: 46px;
+    height: 46px;
     border-radius: 50%;
     background: #fff;
     border: 1px solid color-mix(in srgb, var(--line) 85%, var(--orange));
     box-shadow: 0 6px 18px #1515130b;
     color: var(--ink);
+    flex: none;
   }
   .rail li.is-end .icon-wrap {
     background: var(--orange);
@@ -161,53 +186,69 @@ const steps = [
     color: #14110e;
     box-shadow: 0 8px 22px color-mix(in srgb, var(--orange) 35%, transparent);
   }
-  .rail li:not(:last-child)::after {
-    content: '';
-    position: absolute;
-    top: calc(clamp(42px, 11vw, 50px) / 2 - 1px);
-    left: calc(50% + clamp(21px, 5.5vw, 25px));
-    width: clamp(12px, 5vw, 28px);
-    height: 2px;
-    background: linear-gradient(90deg, var(--line), var(--orange));
-    border-radius: 2px;
-  }
-  .rail li:not(:last-child)::before {
-    content: '';
-    position: absolute;
-    top: calc(clamp(42px, 11vw, 50px) / 2 - 4px);
-    left: calc(50% + clamp(21px, 5.5vw, 25px) + clamp(12px, 5vw, 28px) - 2px);
-    width: 7px;
-    height: 7px;
-    border: solid var(--orange);
-    border-width: 2px 2px 0 0;
-    transform: rotate(45deg);
-  }
-  @media (min-width: 700px) {
+  @media (min-width: 880px) {
     h1 { font-size: clamp(2.25rem, 4.8vw, 4.76rem); }
-    .rail { padding-inline: 2%; gap: 0; }
+    .rail {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0;
+      max-width: none;
+      margin-inline: 0;
+      padding-inline: clamp(8px, 1.5vw, 20px);
+    }
     .rail li {
+      display: flex;
+      flex: 1 1 0;
       flex-direction: row;
-      gap: .75em;
-      text-align: left;
+      align-items: center;
+      gap: .55em;
+      min-width: 0;
+      padding: 0;
+      grid-template-rows: none;
+      grid-template-columns: none;
     }
-    .rail-label { font-size: clamp(.98rem, 1.28vw, 1.22rem); }
-    .icon-wrap { width: 48px; height: 48px; flex: none; }
-    .rail li:not(:last-child) { flex: 1; }
-    .rail li:not(:last-child)::before { display: none; }
+    .rail li .icon-wrap,
+    .rail li .rail-label {
+      grid-column: auto;
+      grid-row: auto;
+    }
+    .rail li:last-child { flex: 0 1 auto; }
+    .rail-label {
+      font-size: clamp(.84rem, 1.05vw, 1.08rem);
+      line-height: 1.18;
+    }
+    .icon-wrap { width: 46px; height: 46px; flex: none; }
     .rail li:not(:last-child)::after {
+      content: '';
+      display: block;
       position: static;
-      flex: 1;
+      flex: 1 1 12px;
       width: auto;
-      min-width: 16px;
+      min-width: 8px;
+      max-width: none;
       height: 10px;
-      margin: 0 clamp(14px, 2.2vw, 30px) 0 clamp(10px, 1.4vw, 18px);
-      align-self: center;
+      margin: 0 clamp(8px, 1.2vw, 16px);
+      grid-column: auto;
+      grid-row: auto;
       background:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='9'%3E%3Cpath d='M5 1l4 3.5L5 8' stroke='%23ff651f' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right center,
-        linear-gradient(90deg, #c5c5bd, color-mix(in srgb, var(--orange) 75%, #c5c5bd)) left center / calc(100% - 5px) 2px no-repeat;
-      border-radius: 0;
+        var(--rail-arrow) no-repeat right center / 11px 9px,
+        linear-gradient(90deg, #c5c5bd, color-mix(in srgb, var(--orange) 75%, #c5c5bd)) left center / calc(100% - 8px) 2px no-repeat;
     }
-    .rail li:last-child { flex: none; }
+  }
+  @media (min-width: 1100px) {
+    .rail-label { font-size: clamp(.92rem, 1.1vw, 1.12rem); }
+    .icon-wrap { width: 48px; height: 48px; }
+    .rail li:not(:last-child)::after {
+      margin-inline: clamp(10px, 1.5vw, 22px);
+    }
+  }
+  @media (max-width: 420px) {
+    h1 { font-size: clamp(1.55rem, 7.4vw, 2.75rem); letter-spacing: -.048em; }
+    .rail { padding-inline: 10px; }
+    .rail li { grid-template-columns: 42px minmax(0, 1fr); column-gap: 12px; }
+    .icon-wrap { width: 42px; height: 42px; }
+    .rail-label { font-size: .9rem; }
   }
   @media (min-width: 960px) {
     .intro .label { font-size: clamp(.65rem, .82vw, .82rem); }

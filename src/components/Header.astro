@@ -5,7 +5,10 @@ import Booking from './Booking.astro';
 <header>
   <div class="wrap bar">
     <Brand />
-    <Booking compact>Umów bezpłatną rozmowę</Booking>
+    <div class="actions">
+      <a class="pilot-cta" href="#pilotaz"><span class="short">Pilotaż</span><span class="full">Pilotaż HVAC</span></a>
+      <Booking compact>Umów bezpłatną rozmowę</Booking>
+    </div>
   </div>
 </header>
 <style>
@@ -25,19 +28,69 @@ import Booking from './Booking.astro';
   }
   .bar {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 10px 14px;
     min-height: 68px;
+    padding-block: 8px;
   }
-  .bar :global(.brand) { min-width: 0; }
-  .bar :global(.compact) { flex-shrink: 0; }
-  @media (max-width: 440px) {
-    .bar :global(.compact) {
-      font-size: clamp(.8rem, 3.5vw, .92rem);
-      padding-inline: 1em;
-      gap: .5em;
+  .bar :global(.brand) { min-width: 0; flex: 0 1 auto; }
+  @media (max-width: 899px) {
+    .bar :global(.brand) { flex: 1 1 120px; max-width: calc(100% - 11rem); }
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(6px, 1.5vw, 12px);
+    flex: 1 1 9.5rem;
+    min-width: 0;
+  }
+  .pilot-cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: .65em 1.05em;
+    border: 1px solid color-mix(in srgb, var(--orange) 45%, var(--line));
+    border-radius: 60px;
+    background: color-mix(in srgb, var(--orange) 10%, var(--paper));
+    color: var(--rust);
+    font-size: clamp(.78rem, 2.8vw, .86rem);
+    font-weight: 720;
+    letter-spacing: -.02em;
+    white-space: nowrap;
+    transition: background .2s, border-color .2s, color .2s;
+  }
+  .pilot-cta:hover {
+    background: color-mix(in srgb, var(--orange) 16%, var(--paper));
+    border-color: color-mix(in srgb, var(--orange) 65%, var(--line));
+    color: var(--ink);
+  }
+  @media (max-width: 480px) {
+    .bar :global(.brand) { max-width: 100%; flex-basis: 100%; }
+    .actions {
+      flex-basis: 100%;
+      justify-content: space-between;
     }
+    .pilot-cta {
+      padding-inline: .8em;
+      font-size: clamp(.72rem, 3vw, .8rem);
+      min-height: 40px;
+    }
+    .actions :global(.compact) {
+      font-size: clamp(.7rem, 2.9vw, .82rem);
+      padding-inline: .85em;
+      min-height: 40px;
+      gap: .45em;
+      line-height: 1.2;
+      text-align: center;
+    }
+  }
+  .pilot-cta .full { display: none; }
+  @media (min-width: 520px) {
+    .pilot-cta .short { display: none; }
+    .pilot-cta .full { display: inline; }
   }
   @media (min-width: 960px) {
     .bar { min-height: clamp(80px, 6.3vw, 94px); }

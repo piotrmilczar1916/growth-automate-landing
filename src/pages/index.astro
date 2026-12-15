@@ -6,6 +6,7 @@ import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import System from '../components/System.astro';
 import Business from '../components/Business.astro';
+import Pilot from '../components/Pilot.astro';
 import FAQ from '../components/FAQ.astro';
 import Footer from '../components/Footer.astro';
 import heatPumps from '../images/pompy-instalacja.jpg';
@@ -62,8 +63,8 @@ const problems = [
       </section>
       <System />
       <Business />
+      <Pilot />
       <FAQ />
-      <p class="wrap pilots reveal">Jesteśmy na etapie pilotaży z pierwszymi firmami HVAC. Wyniki pierwszych wdrożeń opublikujemy, gdy zbierzemy dane.</p>
     </main>
     <Footer />
     <script>
@@ -75,15 +76,6 @@ const problems = [
 <style>
   .skip { position: fixed; top: -100px; left: 20px; padding: 16px; background: white; z-index: 3; }
   .skip:focus { top: 12px; }
-  .pilots {
-    margin: clamp(8px, 2vw, 20px) auto 28px;
-    max-width: 36em;
-    font-size: .88rem;
-    line-height: 1.6;
-    color: var(--muted);
-    text-align: center;
-    text-wrap: balance;
-  }
   .problems .description { margin-bottom: 24px; }
   .problems strong { color: var(--ink); }
   .problems li {

@@ -16,7 +16,6 @@ export const utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content
 
 export const textFields = [
   { step: 1, name: 'company', label: 'Nazwa firmy', type: 'text', autocomplete: 'organization', max: 160 },
-  { step: 1, name: 'service', label: 'Główna usługa', type: 'text', autocomplete: 'off', max: 160 },
   { step: 1, name: 'city', label: 'Miasto lub obszar działania', type: 'text', autocomplete: 'address-level2', max: 160 },
   { step: 5, name: 'firstName', label: 'Imię', type: 'text', autocomplete: 'given-name', max: 160 },
   { step: 5, name: 'phone', label: 'Telefon', type: 'tel', autocomplete: 'tel', max: 32 },
@@ -57,7 +56,6 @@ export function validateLead(raw: Record<string, unknown>) {
 
   const data = {
     company: text('company'),
-    service: text('service'),
     city: text('city'),
     serviceType,
     otherService: serviceType === otherService ? text('otherService') : '',

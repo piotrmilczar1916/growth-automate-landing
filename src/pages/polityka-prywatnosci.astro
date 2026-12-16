@@ -23,7 +23,7 @@ const siteUrl = (Astro.site?.href ?? 'https://growthautomate.pl').replace(/\/$/,
     <main class="wrap block legal-page">
       <p class="label">Growth Automate</p>
       <h1>Polityka prywatności Growth Automate</h1>
-      <p class="updated"><strong>Data ostatniej aktualizacji: 15 grudnia 2026&nbsp;r.</strong></p>
+      <p class="updated"><strong>Data ostatniej aktualizacji: 16 grudnia 2026&nbsp;r.</strong></p>
 
       <section>
         <h2>1. Administrator danych osobowych</h2>
@@ -31,10 +31,10 @@ const siteUrl = (Astro.site?.href ?? 'https://growthautomate.pl').replace(/\/$/,
         <p class="body">Dane kontaktowe administratora:</p>
         <ul class="body">
           <li>Imię i nazwisko: Piotr Milczarski</li>
-          <li>Adres: Jana Olbrachta 23, Warszawa</li>
           <li>Adres e-mail: <a href={`mailto:${site.email}`}>{site.email}</a></li>
           <li>Strona internetowa: <a href={siteUrl}>{siteUrl}</a></li>
         </ul>
+        <p class="body">Kontakt z administratorem odbywa się przez adres e-mail. Adresu zamieszkania nie publikujemy. Adres do korespondencji pocztowej udostępniamy na wniosek wysłany na ten adres e-mail.</p>
         <p class="body">Administrator nie posiada obecnie zarejestrowanej działalności gospodarczej. W przypadku rozpoczęcia działalności gospodarczej lub zmiany formy prawnej prowadzenia Growth Automate dane administratora zostaną odpowiednio zaktualizowane.</p>
       </section>
 
@@ -156,8 +156,7 @@ const siteUrl = (Astro.site?.href ?? 'https://growthautomate.pl').replace(/\/$/,
         <p class="body">W sprawach dotyczących ochrony danych osobowych można skontaktować się z administratorem:</p>
         <p class="body contact-block">
           <strong>Piotr Milczarski – Growth Automate</strong><br />
-          E-mail: <a href={`mailto:${site.email}`}>{site.email}</a><br />
-          Adres: Jana Olbrachta 23, Warszawa
+          E-mail: <a href={`mailto:${site.email}`}>{site.email}</a>
         </p>
       </section>
     </main>

@@ -61,7 +61,6 @@ for (const scenario of ['empty', 'contact', 'calendar', 'prefill']) {
       await expect(form.locator('#company')).toBeFocused();
       await fits();
       await form.locator('#company').fill('TEST');
-      await form.locator('#service').fill('TEST');
       await form.locator('#city').fill('TEST');
       await form.locator('#city').press('Enter');
       await choose('Inna usługa');
@@ -122,7 +121,7 @@ for (const scenario of ['empty', 'contact', 'calendar', 'prefill']) {
       expect(exceptions).toEqual([]);
       expect(leads).toHaveLength(1);
       expect(leads[0]).toMatchObject({
-        company: 'TEST', service: 'TEST', city: 'TEST', firstName: 'Test', consent: true,
+        company: 'TEST', city: 'TEST', firstName: 'Test', consent: true,
         utm_source: 'test', utm_medium: 'm', utm_campaign: 'c', utm_content: 'a', utm_term: 't',
         referrer, pageUrl: `${base}/`, timestamp: expect.any(String),
         sources: ['Polecenia', 'Inaczej'], otherSource: 'TEST',

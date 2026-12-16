@@ -25,7 +25,7 @@ Statyczne strony w Astro i endpoint Netlify `POST /api/lead` (adapter `@astrojs/
 
 `src/components/LeadForm.astro` zawiera kroki i wygląd karty, `src/lead/client.ts` obsługuje nawigację, błędy i wysyłkę. Wspólna walidacja jest w `src/lead/fields.ts`, a przekazanie do GHL w `src/pages/api/lead.ts`.
 
-Zmapuj w workflow pola JSON: `company`, `service`, `city`, `serviceType`, `otherService`, `sources` (tablica), `otherSource`, `capacity`, `budget`, `firstName`, `phone`, `email`, `consent` (boolean), `timestamp` (ISO UTC), `pageUrl`, `tag`, `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `referrer`. Źródło bez UTM to `organic`. W przeglądarce między odsłonami przechowywane są tylko parametry kampanii i referrer, nie odpowiedzi.
+Zmapuj w workflow pola JSON: `company`, `city`, `serviceType`, `otherService`, `sources` (tablica), `otherSource`, `capacity`, `budget`, `firstName`, `phone`, `email`, `consent` (boolean), `timestamp` (ISO UTC), `pageUrl`, `tag`, `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `referrer`. Źródło bez UTM to `organic`. W przeglądarce między odsłonami przechowywane są tylko parametry kampanii i referrer, nie odpowiedzi.
 
 Serwer przypisuje `pasuje` dla usługi innej niż „Inna usługa”, dostępnych mocy i budżetu powyżej najniższych widełek. Pozostałe zgłoszenia mają `do-sprawdzenia`. Obie grupy przechodzą do tego samego kroku. Limit 8 prób na minutę na IP działa w pamięci jednej instancji funkcji, nie jest współdzielony między instancjami Netlify.
 

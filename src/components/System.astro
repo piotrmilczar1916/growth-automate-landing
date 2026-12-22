@@ -6,12 +6,12 @@ import Icon from './Icon.astro';
 const stages = [
   {
     id: 'pozyskujemy',
-    title: 'Reklamy, które przyprowadzają zapytania z Twojej okolicy.',
+    title: 'Reklamy, które przyprowadzają zapytania z\u00A0Twojej okolicy.',
     description: 'Kampanie na Facebooku i Instagramie, kierowane na Twój obszar i Twoje usługi.',
   },
   {
     id: 'kwalifikujemy',
-    title: 'Do Ciebie trafiają zapytania, które pasują do firmy.',
+    title: 'Do\u00A0Ciebie trafiają zapytania, które pasują do\u00A0firmy.',
     description: 'Formularz pyta o usługę, lokalizację i termin. Reszta odpada od razu.',
   },
   {
@@ -24,7 +24,7 @@ const stages = [
 <section id="jak-dzialamy" class="block" aria-labelledby="system-title">
   <div class="wrap">
     <p class="label">Jak działamy</p>
-    <h2 id="system-title">Od reklamy do oględzin w Twoim kalendarzu</h2>
+    <h2 id="system-title">Od reklamy do&nbsp;oględzin w&nbsp;Twoim kalendarzu</h2>
     <div class="cards">
       {stages.map(({ id, title, description }, i) => (
         <article id={id} aria-labelledby={`${id}-title`}>
@@ -42,6 +42,8 @@ const stages = [
               <p><Icon name="check" size={16} /> Pompa ciepła · usługa w ofercie</p>
               <p><Icon name="check" size={16} /> Grodzisk Mazowiecki · obszar działania</p>
               <p><Icon name="check" size={16} /> W ciągu 3 miesięcy · termin pasuje</p>
+              <p class="phone">600 000 000</p>
+              <p class="criteria"><Icon name="check" size={16} /> Spełnia Twoje kryteria</p>
             </figure>
           )}
           {i === 2 && (
@@ -90,7 +92,27 @@ const stages = [
   .ad :global(img) { height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; margin-top: 8px; }
   .lead { justify-content: flex-start; }
   .lead p { display: flex; align-items: flex-start; gap: 8px; margin-top: 8px; }
-  .lead :global(svg) { color: #246443; margin-top: 2px; }
+  .lead :global(svg) { color: #246443; margin-top: 2px; flex: none; }
+  .lead .phone {
+    margin-top: 10px;
+    font-size: 1rem;
+    font-weight: 720;
+    letter-spacing: -.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .lead .criteria {
+    width: fit-content;
+    max-width: 100%;
+    align-items: center;
+    margin-top: 8px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: #e5f4ea;
+    color: #1d6b40;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .lead .criteria :global(svg) { margin-top: 0; }
   .day ol { display: grid; flex: 1; }
   .day li {
     display: grid;
@@ -134,7 +156,7 @@ const stages = [
     .visual { height: 100%; min-height: 280px; }
     .ad { justify-content: space-between; }
     .ad :global(img) { margin-top: auto; }
-    .lead { justify-content: space-evenly; }
+    .lead { justify-content: flex-start; }
     .day ol { align-content: stretch; }
     .day li { min-height: 52px; }
     .day .busy { align-items: stretch; }

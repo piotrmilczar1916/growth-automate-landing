@@ -13,7 +13,7 @@ const calendarReady = URL.canParse(site.bookingUrl) && (
 const questions = [
   'Co montujesz?',
   'Ile montaży robicie miesięcznie?',
-  'Jak się z Tobą skontaktować?',
+  'Jak się z\u00A0Tobą skontaktować?',
 ];
 const groups = [
   { step: 1, name: 'serviceType', options: serviceTypes },
@@ -97,7 +97,7 @@ const groups = [
       <noscript>Włącz JavaScript, aby wypełnić i wysłać formularz.</noscript>
     </form>
     <div id="confirmation" hidden>
-      <h3 tabindex="-1">Dziękujemy. Sprawdzimy zgłoszenie i odezwiemy się.</h3>
+      <h3 tabindex="-1">Dziękujemy. Sprawdzimy zgłoszenie i&nbsp;odezwiemy się.</h3>
       <ContactLinks />
     </div>
     <div id="calendar" hidden>

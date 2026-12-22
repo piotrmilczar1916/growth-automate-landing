@@ -6,7 +6,7 @@ export const site = {
   phone: import.meta.env.PUBLIC_CONTACT_PHONE?.trim() || '+48 572 224 343',
   company: import.meta.env.PUBLIC_COMPANY_DETAILS?.trim() || '[[UZUPEŁNIJ: nazwa firmy, NIP, adres]]',
   title: 'Growth Automate — więcej umówionych spotkań dla firm usługowych i HVAC',
-  description: 'Łączymy reklamy Meta, formularze kwalifikujące i obsługę zapytań w jeden proces dla firm HVAC i lokalnych firm usługowych. Od pierwszego zapytania przez kontakt SMS lub telefoniczny aż do spotkania.',
+  description: 'Prowadzimy reklamy na Facebooku i Instagramie dla firm montujących pompy ciepła i klimatyzację. Pasujące zapytania pomagamy zamienić w umówione oględziny.',
 };
 
 export const navigation = [

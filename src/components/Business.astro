@@ -1,6 +1,6 @@
 ---
 import { Picture } from 'astro:assets';
-import technician from '../images/serwis-hvac.jpg';
+import installers from '../images/montaz-pompy.jpg';
 import Booking from './Booking.astro';
 import Icon from './Icon.astro';
 
@@ -25,8 +25,8 @@ const steps = [
     </ul>
   </div>
   <div class="photo reveal reveal--right">
-    <Picture src={technician} formats={['avif', 'webp']} widths={[375, 750, 1120]} sizes="(min-width: 960px) 41vw, 92vw"
-      alt="Technik sprawdza jednostkę zewnętrzną klimatyzacji przy domu" loading="lazy" decoding="async" />
+    <Picture src={installers} formats={['avif', 'webp']} widths={[375, 750, 819]} sizes="(min-width: 960px) 41vw, 92vw"
+      alt="Dwóch monterów podłącza pompę ciepła przy domu" loading="lazy" decoding="async" />
   </div>
 </section>
 <section id="wspolpraca" class="wrap block">
@@ -51,9 +51,9 @@ const steps = [
     padding: 8px 0; border-bottom: 1px solid var(--line); letter-spacing: -.018em; line-height: 1.4;
   }
   ul :global(svg) { color: var(--rust); margin-top: 3px; }
-  .photo { height: 220px; }
-  .photo :global(picture), .photo :global(img) { display: block; width: 100%; height: 220px; }
-  .photo :global(img) { object-fit: cover; border-radius: 16px; object-position: 53% 50%; }
+  .photo { height: 360px; }
+  .photo :global(picture), .photo :global(img) { display: block; width: 100%; height: 360px; }
+  .photo :global(img) { object-fit: cover; border-radius: 16px; object-position: 50% 42%; }
   ol { margin-top: 16px; display: grid; gap: 10px; }
   ol li { display: flex; gap: 12px; align-items: flex-start; border-top: 1px solid #c6c6bf; padding-top: 10px; }
   ol span { font-size: 1.4rem; font-weight: 640; color: var(--rust); letter-spacing: -.04em; }
@@ -61,7 +61,7 @@ const steps = [
   .cta { margin-top: 20px; }
   @media (min-width: 768px) {
     ul li { padding: 14px 0; }
-    .photo, .photo :global(picture), .photo :global(img) { height: min(42vw, 420px); }
+    .photo, .photo :global(picture), .photo :global(img) { height: min(78vw, 600px); }
     ol { gap: 20px; }
   }
   @media (min-width: 960px) {

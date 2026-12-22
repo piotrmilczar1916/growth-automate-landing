@@ -38,9 +38,10 @@ Przykłady w `System.astro` to dane demonstracyjne, niezwiązane z wysyłką for
 
 Zamień pliki w `src/images/` zachowując nazwy. Astro podczas budowania generuje rozmiary WebP oraz JPG dla Open Graph. Przy zmianie zdjęć sprawdź opisy alternatywne i kadr mobilny.
 
-- `klimatyzacja.jpg` — [Nevtuğ Yalçın, klimatyzator na elewacji](https://www.pexels.com/photo/minimalist-outdoor-air-conditioner-unit-against-blue-sky-39318564/), nieużywane w obecnym hero.
+- `montaz-pompy.jpg` — zdjęcie dostarczone do sekcji „Dla kogo”.
+- `klimatyzacja.jpg` — [Nevtuğ Yalçın, klimatyzator na elewacji](https://www.pexels.com/photo/minimalist-outdoor-air-conditioner-unit-against-blue-sky-39318564/), nieużywane.
 - `pompa-ogrod.jpg` — [alpha innotec, pompa ciepła przy domu](https://www.pexels.com/photo/modern-heat-pump-in-residential-setting-38067300/), przykład reklamy.
-- `serwis-hvac.jpg` — [Kathleen Austin Kuhn, przegląd jednostki zewnętrznej](https://www.pexels.com/photo/technician-inspecting-outdoor-hvac-unit-32497161/), sekcja „Dla kogo”.
+- `serwis-hvac.jpg` — [Kathleen Austin Kuhn, przegląd jednostki zewnętrznej](https://www.pexels.com/photo/technician-inspecting-outdoor-hvac-unit-32497161/), nieużywane.
 - `pompy-instalacja.jpg` — tło końcowego CTA (`#kontakt`) i Open Graph.
 
 Licencja: [Pexels](https://www.pexels.com/license/). Zdjęcia ilustrują branżę HVAC, nie są prezentacją realizacji ani zespołu Growth Automate.

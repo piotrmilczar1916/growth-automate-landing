@@ -9,5 +9,6 @@ const phone = site.phone.startsWith('[[') ? '' : site.phone.replace(/[\s()-]/g, 
 {phone && <a href={`tel:${phone}`}>{site.phone}</a>}
 <style>
   a { width: fit-content; overflow-wrap: anywhere; }
+  a[href^="mailto:"] { white-space: nowrap; overflow-wrap: normal; }
   a:hover { color: var(--rust); }
 </style>

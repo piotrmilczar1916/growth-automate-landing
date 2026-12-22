@@ -6,10 +6,6 @@ function revealAll(root: ParentNode) {
     staggerChildren(el);
     revealNestedStaggers(el);
   });
-  root.querySelectorAll('.hero-enter').forEach((el, i) => {
-    (el as HTMLElement).style.setProperty('--stagger', String(i));
-    el.classList.add('show');
-  });
 }
 
 function staggerChildren(container: Element) {
@@ -51,11 +47,6 @@ export function initHeaderScroll() {
 }
 
 export function initReveal() {
-  document.querySelectorAll('.hero-enter').forEach((el, i) => {
-    (el as HTMLElement).style.setProperty('--stagger', String(i));
-    el.classList.add('show');
-  });
-
   const targets = document.querySelectorAll('.reveal, .reveal-stagger');
   if (easeReduced() || !('IntersectionObserver' in window)) {
     revealAll(document);

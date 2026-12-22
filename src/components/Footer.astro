@@ -45,7 +45,7 @@ const company = site.company.startsWith('[[') ? '' : site.company;
   #kontakt h2 { max-width: 14em; font-size: 1.7rem; }
   .description { margin: 16px 0 20px; color: #f5f5ef; max-width: 29em; font-size: 1rem; }
   .links { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-block: 20px; font-size: 1rem; font-weight: 570; }
-  .links > div:first-child { grid-column: 1 / -1; }
+  .links > div:first-child, .contact { grid-column: 1 / -1; }
   .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 18px; }
   .links p { max-width: 23em; margin-top: 10px; }
   nav, .contact { display: grid; align-content: start; gap: 10px; }
@@ -66,7 +66,7 @@ const company = site.company.startsWith('[[') ? '' : site.company;
     #kontakt h2 { font-size: clamp(2.1rem, 4.1vw, 4.4rem); }
     .description { margin: 24px 0 32px; }
     .links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px 18px; padding-block: clamp(46px, 6vw, 92px); }
-    .links > div:first-child { grid-column: auto; }
+    .links > div:first-child, .contact { grid-column: auto; }
     nav, .contact { gap: 14px; }
     .links p { margin-top: 14px; }
     .legal { padding-block: 28px; gap: 18px; }

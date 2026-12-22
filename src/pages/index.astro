@@ -15,9 +15,9 @@ import '../styles/global.css';
 
 const social = await getImage({ src: heatPumps, width: 1200, height: 630, format: 'jpg' });
 const problems = [
-  'Pierwszy kontakt następuje zbyt późno.',
-  'Po pierwszej próbie brakuje systematycznego ponownego kontaktu.',
-  'Zapytania przepadają, bo nikt nie wrócił do klienta.',
+  'Ludzie pytają o cenę i znikają.',
+  'Jedziesz na oględziny, z których nic nie wynika.',
+  'Jesteś na montażu i nie masz kiedy oddzwonić.',
 ];
 ---
 <!doctype html>
@@ -52,10 +52,10 @@ const problems = [
       <section class="wrap block split problems">
         <div class="reveal reveal--left">
           <p class="label">Gdzie uciekają szanse?</p>
-          <h2>Nie chodzi o więcej leadów. Chodzi o&nbsp;lepsze wykorzystanie każdego zapytania.</h2>
+          <h2>Raz masz za dużo montaży, a raz pusty grafik?</h2>
         </div>
         <div class="reveal reveal--right">
-          <p class="description"><strong>Przykład:</strong> klient z reklamy wypełnia formularz w poniedziałek wieczorem. Oddzwaniasz w czwartek. W międzyczasie rozmawia już z dwiema innymi firmami.</p>
+          <p class="description">Polecenia są dobre, ale nie da się ich zaplanować.</p>
           <ul class="reveal-stagger">
             {problems.map(problem => <li>{problem}</li>)}
           </ul>
@@ -77,7 +77,6 @@ const problems = [
   .skip { position: fixed; top: -100px; left: 20px; padding: 16px; background: white; z-index: 3; }
   .skip:focus { top: 12px; }
   .problems .description { margin-bottom: 12px; }
-  .problems strong { color: var(--ink); }
   .problems li {
     position: relative;
     padding: 12px 0 12px 28px;

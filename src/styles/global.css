@@ -100,15 +100,6 @@ h3 { font-size: 1.25rem; letter-spacing: -.035em; font-weight: 680; line-height:
   animation-delay: calc(var(--stagger, 0) * 72ms);
 }
 
-.hero-enter:not(.show) {
-  opacity: 0;
-  transform: translateY(14px);
-}
-.hero-enter.show {
-  animation: reveal-up 0.82s var(--ease-out) both;
-  animation-delay: calc(70ms + var(--stagger, 0) * 85ms);
-}
-
 @keyframes reveal-up {
   from { opacity: 0; transform: translateY(var(--reveal-y)); }
   to { opacity: 1; transform: none; }
@@ -138,7 +129,6 @@ h3 { font-size: 1.25rem; letter-spacing: -.035em; font-weight: 680; line-height:
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
   .reveal:not(.show),
-  .reveal-stagger:not(.show) > *,
-  .hero-enter:not(.show) { opacity: 1; transform: none; }
+  .reveal-stagger:not(.show) > * { opacity: 1; transform: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

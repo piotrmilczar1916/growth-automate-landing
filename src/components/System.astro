@@ -6,39 +6,33 @@ import Icon from './Icon.astro';
 const stages = [
   {
     id: 'pozyskujemy',
-    name: 'Pozyskujemy',
     title: 'Reklamy, które przyprowadzają zapytania z Twojej okolicy.',
     description: 'Kampanie na Facebooku i Instagramie, kierowane na Twój obszar i Twoje usługi.',
   },
   {
     id: 'kwalifikujemy',
-    name: 'Kwalifikujemy',
     title: 'Do Ciebie trafiają zapytania, które pasują do firmy.',
     description: 'Formularz pyta o usługę, lokalizację i termin. Reszta odpada od razu.',
   },
   {
     id: 'spotkanie',
-    name: 'Prowadzimy do spotkania',
     title: 'Klient sam wybiera termin oględzin.',
     description: 'Dostaje SMS z linkiem. Jeśli woli telefon, dzwonisz na podany numer.',
   },
 ];
 ---
-<section id="jak-dzialamy" class="dark block" aria-labelledby="system-title">
+<section id="jak-dzialamy" class="block" aria-labelledby="system-title">
   <div class="wrap">
     <p class="label">Jak działamy</p>
-    <h2 id="system-title">Jeden system. Trzy etapy. Lepsza kontrola nad pozyskiwaniem klientów.</h2>
+    <h2 id="system-title">Od reklamy do oględzin w Twoim kalendarzu</h2>
     <div class="cards">
-      {stages.map(({ id, name, title, description }, i) => (
-        <article class="card" id={id} aria-labelledby={`${id}-title`}>
-          <p class="label">0{i + 1} / {name}</p>
-          <h3 id={`${id}-title`}>{title}</h3>
-          <p class="body">{description}</p>
+      {stages.map(({ id, title, description }, i) => (
+        <article id={id} aria-labelledby={`${id}-title`}>
           {i === 0 && (
             <figure class="visual ad">
               <figcaption>Twoja firma · Sponsorowane</figcaption>
               <p>Planujesz pompę ciepła do domu?</p>
-              <Picture src={heatPump} formats={['avif', 'webp']} widths={[360, 720]} sizes="(min-width: 768px) 340px, 86vw"
+              <Picture src={heatPump} formats={['avif', 'webp']} widths={[360, 720]} sizes="(min-width: 1024px) 340px, 86vw"
                 alt="Pompa ciepła w ogrodzie przy ścianie domu" loading="lazy" decoding="async" />
             </figure>
           )}
@@ -52,33 +46,39 @@ const stages = [
           )}
           {i === 2 && (
             <figure class="visual day">
-              <figcaption>Kalendarz firmy · jeden dzień</figcaption>
-              <strong>Wtorek</strong>
-              <p>14:00–14:45 · Oględziny pod montaż pompy ciepła</p>
-              <p>Anna Kowalska · Grodzisk Maz.</p>
+              <figcaption>Plan dnia</figcaption>
+              <ol>
+                <li><time>13:00</time><span></span></li>
+                <li class="busy">
+                  <time>14:00</time>
+                  <span>Oględziny · Anna Kowalska<small>14:00–14:45</small></span>
+                </li>
+                <li><time>15:00</time><span></span></li>
+                <li><time>16:00</time><span></span></li>
+              </ol>
             </figure>
           )}
+          <h3 id={`${id}-title`}>{title}</h3>
+          <p class="body">{description}</p>
         </article>
       ))}
     </div>
   </div>
 </section>
 <style>
-  h2 { max-width: 18em; margin-bottom: 16px; }
-  .cards { display: grid; gap: 10px; }
-  .card {
-    padding: 14px;
+  #jak-dzialamy { background: var(--paper); }
+  h2 { max-width: 16em; margin-bottom: 16px; }
+  .cards { display: grid; gap: 18px; }
+  article { display: flex; flex-direction: column; min-width: 0; }
+  h3 { margin: 12px 0 6px; font-size: 1.15rem; }
+  .body { font-size: 1rem; }
+  .visual {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 12px;
     border: 1px solid var(--line);
     border-radius: 14px;
-    background: #262623;
-  }
-  .card .label { color: var(--rust); }
-  h3 { margin: .35em 0 .3em; font-size: 1.2rem; }
-  .card .body { font-size: 1rem; }
-  .visual {
-    margin-top: 10px;
-    padding: 10px;
-    border-radius: 12px;
     background: white;
     color: var(--ink);
     font-size: 14px;
@@ -88,16 +88,56 @@ const stages = [
   figcaption { color: #595a54; font-size: 14px; font-weight: 560; margin-bottom: 6px; }
   .ad :global(picture), .ad :global(img) { display: block; width: 100%; }
   .ad :global(img) { height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; margin-top: 8px; }
-  .lead p, .day p { display: flex; align-items: flex-start; gap: 8px; margin-top: 6px; }
+  .lead { justify-content: flex-start; }
+  .lead p { display: flex; align-items: flex-start; gap: 8px; margin-top: 8px; }
   .lead :global(svg) { color: #246443; margin-top: 2px; }
-  .day strong { display: block; font-size: 1.15rem; letter-spacing: -.03em; }
+  .day ol { display: grid; flex: 1; }
+  .day li {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 8px;
+    align-items: start;
+    min-height: 36px;
+    padding-top: 6px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-weight: 560;
+  }
+  .day time { font-variant-numeric: tabular-nums; }
+  .day .busy span {
+    display: grid;
+    gap: 2px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--orange);
+    color: #14110e;
+    font-weight: 700;
+  }
+  .day small { font-size: 14px; font-weight: 620; }
   @media (min-width: 768px) {
-    h2 { margin-bottom: 32px; }
-    .cards { gap: 18px; }
-    .card { padding: 22px; }
-    h3 { font-size: 1.45rem; }
+    h2 { margin-bottom: 28px; }
+    .cards { gap: 22px; }
+    h3 { font-size: 1.3rem; }
   }
   @media (min-width: 1024px) {
-    .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+    .cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: auto auto auto;
+      align-items: stretch;
+    }
+    article {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      height: 100%;
+    }
+    .visual { height: 100%; min-height: 280px; }
+    .ad { justify-content: space-between; }
+    .ad :global(img) { margin-top: auto; }
+    .lead { justify-content: space-evenly; }
+    .day ol { align-content: stretch; }
+    .day li { min-height: 52px; }
+    .day .busy { align-items: stretch; }
+    .day .busy span { align-content: center; min-height: 84px; }
   }
 </style>

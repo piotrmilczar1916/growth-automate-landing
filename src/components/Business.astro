@@ -1,7 +1,7 @@
 ---
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import technician from '../images/serwis-hvac.jpg';
-import CallComparison from './CallComparison.astro';
+import Booking from './Booking.astro';
 import Icon from './Icon.astro';
 
 const fit = [
@@ -11,61 +11,63 @@ const fit = [
   'Masz budżet na reklamy (opłacany osobno, przez Ciebie).',
   'Jesteś w stanie szybko reagować na nowe zapytania, telefonem lub SMS-em, najlepiej tego samego dnia.',
 ];
-const cooperation = [
-  ['Rozmowa wstępna', 'Poznajemy Twoją firmę, ofertę i obecny sposób pozyskiwania klientów.'],
-  ['Analiza możliwości', 'Sprawdzamy, czy nasz system pasuje do modelu działania Twojej firmy.'],
-  ['Plan działania', 'Ustalamy zakres współpracy i sposób wdrożenia.'],
-  ['Uruchomienie systemu', 'Przygotowujemy kampanie, formularze, kwalifikację i proces obsługi leadów.'],
+const steps = [
+  ['Rozmowa', 'Poznajemy firmę, ofertę i obecny sposób pozyskiwania klientów.'],
+  ['Plan', 'Ustalamy kryteria, kampanie i obsługę zapytań.'],
+  ['Start', 'Uruchamiamy system i sprawdzamy zapytania oraz oględziny.'],
 ];
 ---
 <section id="dla-kogo" class="wrap split block">
   <div class="reveal reveal--left">
     <p class="label">Dla kogo</p>
     <h2>Dla lokalnych firm usługowych, które chcą rozwijać się w&nbsp;uporządkowany sposób.</h2>
-    <p class="description">Współpracujemy z firmami, które chcą zwiększyć liczbę wartościowych zapytań, poprawić sposób ich obsługi i&nbsp;lepiej wykorzystywać potencjał sprzedażowy.</p>
     <ul>
       {fit.map(item => <li><Icon name="check" size={19}/>{item}</li>)}
     </ul>
-    <p class="body specialty">Pracujemy z lokalnymi firmami usługowymi. Aktualnie specjalizujemy się w&nbsp;branży HVAC.</p>
   </div>
   <div class="photo reveal reveal--right">
-    <Image src={technician} alt="Technik sprawdza jednostkę zewnętrzną klimatyzacji przy domu"
-      widths={[480, 800, 1120, 1400]} sizes="(min-width: 960px) 41vw, 90vw" format="webp" quality={82}/>
+    <Picture src={technician} formats={['avif', 'webp']} widths={[375, 750, 1120]} sizes="(min-width: 960px) 41vw, 92vw"
+      alt="Technik sprawdza jednostkę zewnętrzną klimatyzacji przy domu" loading="lazy" decoding="async" />
   </div>
 </section>
 <section id="wspolpraca" class="wrap block">
-  <div class="reveal-stagger section-intro">
+  <span id="co-zyskujesz"></span>
+  <div class="reveal">
     <p class="label">Współpraca</p>
-    <h2>Zacznijmy od poznania Twojej firmy.</h2>
+    <h2>Co zyskasz podczas rozmowy?</h2>
   </div>
   <ol class="reveal-stagger">
-    {cooperation.map(([title, description], i) => (
-      <li><span>0{i + 1}</span><h3>{title}</h3><p class="body">{description}</p></li>
+    {steps.map(([title, description], i) => (
+      <li><span>0{i + 1}</span><div><h3>{title}</h3><p class="body">{description}</p></div></li>
     ))}
   </ol>
-  <p class="terms">Warunki współpracy ustalamy indywidualnie.</p>
+  <div class="cta"><Booking>Bezpłatna konsultacja</Booking></div>
 </section>
-<CallComparison />
 <style>
   #dla-kogo, #wspolpraca { border-top: 1px solid var(--line); }
-  .description { margin-block: 24px; }
-  .specialty { margin-top: 24px; }
+  #co-zyskujesz { display: block; scroll-margin-top: 72px; }
+  ul { margin-top: 16px; }
   ul li {
-    display: flex; align-items: center; gap: 14px; font-weight: 590; font-size: clamp(.94rem, 1.15vw, 1.1rem);
-    padding: 14px 0; border-bottom: 1px solid var(--line); letter-spacing: -.018em;
+    display: flex; align-items: flex-start; gap: 12px; font-weight: 590; font-size: 1rem;
+    padding: 8px 0; border-bottom: 1px solid var(--line); letter-spacing: -.018em; line-height: 1.4;
   }
-  ul :global(svg) { color: var(--rust); }
-  .photo { position: relative; min-height: min(85vw, 540px); }
-  .photo img { position: absolute; height: 100%; width: 100%; object-fit: cover; border-radius: 16px; object-position: 53% 50%; }
-  ol { margin-top: clamp(38px,5vw,80px); display: grid; gap: 24px; }
-  ol li { border-top: 1px solid #c6c6bf; padding-top: 18px; }
-  ol span { font-size: clamp(2rem,3vw,3.25rem); font-weight: 540; color: var(--rust); letter-spacing: -.06em; }
-  h3 { margin: 20px 0 12px; font-size: clamp(1.2rem, 1.56vw, 1.7rem); }
-  .terms { margin-top: 42px; font-size: .92rem; color: var(--muted); }
-  @media (min-width: 620px) { ol { grid-template-columns: 1fr 1fr; gap: 42px; } }
+  ul :global(svg) { color: var(--rust); margin-top: 3px; }
+  .photo { height: 220px; }
+  .photo :global(picture), .photo :global(img) { display: block; width: 100%; height: 220px; }
+  .photo :global(img) { object-fit: cover; border-radius: 16px; object-position: 53% 50%; }
+  ol { margin-top: 16px; display: grid; gap: 10px; }
+  ol li { display: flex; gap: 12px; align-items: flex-start; border-top: 1px solid #c6c6bf; padding-top: 10px; }
+  ol span { font-size: 1.4rem; font-weight: 640; color: var(--rust); letter-spacing: -.04em; }
+  h3 { margin: 0 0 4px; font-size: 1.1rem; }
+  .cta { margin-top: 20px; }
+  @media (min-width: 768px) {
+    ul li { padding: 14px 0; }
+    .photo, .photo :global(picture), .photo :global(img) { height: min(42vw, 420px); }
+    ol { gap: 20px; }
+  }
   @media (min-width: 960px) {
-    .photo { order: -1; }
-    ol { grid-template-columns: repeat(4, 1fr); gap: 2.7vw; }
-    h3 { margin-top: 32px; }
+    .photo { order: -1; height: min(36vw, 540px); }
+    .photo :global(picture), .photo :global(img) { height: 100%; }
+    ol { grid-template-columns: repeat(3, 1fr); gap: 28px; }
   }
 </style>

@@ -1,177 +1,103 @@
 ---
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import heatPump from '../images/pompa-ogrod.jpg';
 import Icon from './Icon.astro';
 
 const stages = [
-  ['Pozyskujemy', 'Tworzymy i optymalizujemy kampanie na Facebooku i Instagramie. Dla każdej z nich możesz porównać liczbę zapytań, zakwalifikowanych kontaktów i umówionych spotkań.'],
-  ['Kwalifikujemy', 'Wspólnie ustalamy, które zlecenia pasują do Twojej firmy. W formularzu pytamy na przykład o rodzaj usługi, lokalizację i termin.'],
-  ['Prowadzimy do spotkania', 'Ustalamy, kiedy i jak wrócić do klienta. W panelu widzisz, kto czeka na odpowiedź, a kto już potwierdził termin spotkania.'],
-];
-const flow = [
-  ['Reklama Meta', 'Potencjalny klient widzi reklamę Twojej usługi.'],
-  ['Formularz', 'Określa swoje potrzeby i wybiera preferowany sposób kontaktu.'],
-  ['Kwalifikacja', 'Każde zapytanie jest oceniane według kryteriów dopasowanych do Twojej firmy.'],
-  ['Zapis zapytania', 'Zakwalifikowane zapytania trafiają do panelu wraz z odpowiedziami.'],
-  ['Powiadomienie', 'Zespół otrzymuje dane i informacje potrzebne do rozmowy.'],
-  ['Pierwszy kontakt', 'Asystent prowadzi kontakt przez SMS lub pracownik Twojej firmy wykonuje telefon.'],
-  ['Follow-up', 'System kontynuuje kontakt przez SMS lub przypomina zespołowi o ponowieniu telefonu.'],
-  ['Spotkanie', 'Potwierdzony termin trafia do kalendarza firmy.'],
+  {
+    id: 'pozyskujemy',
+    name: 'Pozyskujemy',
+    title: 'Reklamy, które przyprowadzają zapytania z Twojej okolicy.',
+    description: 'Kampanie na Facebooku i Instagramie, kierowane na Twój obszar i Twoje usługi.',
+  },
+  {
+    id: 'kwalifikujemy',
+    name: 'Kwalifikujemy',
+    title: 'Do Ciebie trafiają zapytania, które pasują do firmy.',
+    description: 'Formularz pyta o usługę, lokalizację i termin. Reszta odpada od razu.',
+  },
+  {
+    id: 'spotkanie',
+    name: 'Prowadzimy do spotkania',
+    title: 'Klient sam wybiera termin oględzin.',
+    description: 'Dostaje SMS z linkiem. Jeśli woli telefon, dzwonisz na podany numer.',
+  },
 ];
 ---
-<section id="jak-dzialamy" class="dark block">
+<section id="jak-dzialamy" class="dark block" aria-labelledby="system-title">
   <div class="wrap">
-    <div class="reveal-stagger section-intro">
-      <p class="label">Jak działamy</p>
-      <h2>Jeden system. Trzy etapy.<br/> Lepsza kontrola nad pozyskiwaniem klientów.</h2>
-    </div>
-    <div class="split solution">
-      <ol class="stages reveal-stagger">
-        {stages.map(([title, description], i) => (
-          <li>
-            <h3>
-              <button class="stage" aria-pressed={i === 0} aria-controls="example">
-                <span>0{i + 1}</span>{title}<Icon name="arrow" />
-              </button>
-            </h3>
-            <p class="body">{description}</p>
-          </li>
-        ))}
-      </ol>
-      <div id="example" aria-live="polite" class="reveal reveal--right">
-        <span>Przykład działania systemu</span>
-        <div class="example-item">
-          <div class="example-title"><Icon name="meta" size={24} /> Twoja firma <small>Sponsorowane</small></div>
-          <Image src={heatPump} alt="Pompa ciepła w ogrodzie przy ścianie domu" width={900} height={500}
-            widths={[480, 720, 900]} sizes="(min-width: 960px) 32vw, 85vw" format="webp"/>
-          <div class="caption">Planujesz pompę ciepła do domu? <Icon name="diagonal" size={18}/></div>
-        </div>
-        <div class="example-item" hidden>
-          <div class="example-title"><Icon name="qualify" /> Formularz kwalifikujący</div>
-          <dl>
-            <dt>Jakiej usługi potrzebujesz?</dt><dd>Pompa ciepła</dd>
-            <dt>Gdzie ma zostać wykonany montaż?</dt><dd>Wrocław</dd>
-            <dt>Kiedy planujesz montaż?</dt><dd>W ciągu 3 miesięcy</dd>
-            <dt>Jak wolisz się kontaktować?</dt><dd>SMS</dd>
-          </dl>
-        </div>
-        <div class="example-item" hidden>
-          <div class="example-title"><Icon name="calendar" /> Kalendarz firmy</div>
-          <div class="meeting">
-            <strong>Oględziny pod montaż pompy ciepła</strong>
-            <p>Anna Kowalska · Wrocław</p>
-            <p>Wtorek, 14:00–14:45</p>
-            <span><Icon name="check" size={16}/> Termin potwierdzony przez SMS</span>
-          </div>
-        </div>
-      </div>
+    <p class="label">Jak działamy</p>
+    <h2 id="system-title">Jeden system. Trzy etapy. Lepsza kontrola nad pozyskiwaniem klientów.</h2>
+    <div class="cards">
+      {stages.map(({ id, name, title, description }, i) => (
+        <article class="card" id={id} aria-labelledby={`${id}-title`}>
+          <p class="label">0{i + 1} / {name}</p>
+          <h3 id={`${id}-title`}>{title}</h3>
+          <p class="body">{description}</p>
+          {i === 0 && (
+            <figure class="visual ad">
+              <figcaption>Twoja firma · Sponsorowane</figcaption>
+              <p>Planujesz pompę ciepła do domu?</p>
+              <Picture src={heatPump} formats={['avif', 'webp']} widths={[360, 720]} sizes="(min-width: 768px) 340px, 86vw"
+                alt="Pompa ciepła w ogrodzie przy ścianie domu" loading="lazy" decoding="async" />
+            </figure>
+          )}
+          {i === 1 && (
+            <figure class="visual lead">
+              <figcaption>Nowe zapytanie · Anna Kowalska</figcaption>
+              <p><Icon name="check" size={16} /> Pompa ciepła · usługa w ofercie</p>
+              <p><Icon name="check" size={16} /> Grodzisk Mazowiecki · obszar działania</p>
+              <p><Icon name="check" size={16} /> W ciągu 3 miesięcy · termin pasuje</p>
+            </figure>
+          )}
+          {i === 2 && (
+            <figure class="visual day">
+              <figcaption>Kalendarz firmy · jeden dzień</figcaption>
+              <strong>Wtorek</strong>
+              <p>14:00–14:45 · Oględziny pod montaż pompy ciepła</p>
+              <p>Anna Kowalska · Grodzisk Maz.</p>
+            </figure>
+          )}
+        </article>
+      ))}
     </div>
   </div>
 </section>
-<section class="wrap block flow" id="proces">
-  <div class="reveal-stagger section-intro">
-    <p class="label">Przepływ danych</p>
-    <h2>Od kliknięcia do kalendarza.</h2>
-  </div>
-  <ol class="reveal-stagger">
-    {flow.map(([title, text], i) => (
-      <li><span>0{i + 1}</span><h3>{title}</h3><p class="body">{text}</p></li>
-    ))}
-  </ol>
-</section>
-<script>
-  const stages = document.querySelectorAll<HTMLButtonElement>('.stage');
-  const previews = document.querySelectorAll<HTMLElement>('.example-item');
-  stages.forEach((button, index) => {
-    button.addEventListener('click', () => {
-      stages.forEach((stage, i) => {
-        stage.setAttribute('aria-pressed', String(i === index));
-        previews[i].hidden = i !== index;
-      });
-      if (matchMedia('(max-width: 959px)').matches) {
-        document.getElementById('example')?.scrollIntoView({
-          behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-          block: 'nearest',
-        });
-      }
-    });
-  });
-</script>
 <style>
-  h2 { max-width: 21em; }
-  .solution, .flow ol { margin-top: clamp(32px, 4vw, 70px); }
-  .stages li { border-top: 1px solid var(--line); padding: 24px 0; }
-  .stages li:last-child { border-bottom: 1px solid var(--line); }
-  .stage { display: flex; width: 100%; align-items: center; text-align: left; gap: 16px; letter-spacing: inherit; min-height: 44px; }
-  .stage span { color: var(--muted); font-size: .9rem; font-weight: 600; letter-spacing: 0; }
-  .stage :global(svg) { margin-left: auto; transition: transform .25s; }
-  .stage:hover :global(svg) { transform: translateX(4px); }
-  .stage[aria-pressed="true"] > :global(*), .stage:hover { color: var(--orange); }
-  @media (max-width: 959px) {
-    .stage :global(svg) { transform: rotate(90deg); }
-    .stage:hover :global(svg) { transform: translateY(3px) rotate(90deg); }
-  }
-  .stages p { margin: .7em 0 0 34px; }
-  #example {
-    background: radial-gradient(#ffffff1f .8px, transparent 1px) 0 0 / 17px 17px, #262623;
+  h2 { max-width: 18em; margin-bottom: 16px; }
+  .cards { display: grid; gap: 10px; }
+  .card {
+    padding: 14px;
     border: 1px solid var(--line);
     border-radius: 14px;
-    display: grid;
-    place-items: center;
-    position: relative;
-    min-height: 400px;
-    padding: 60px 6% 40px;
+    background: #262623;
   }
-  #example > span { position: absolute; top: 20px; left: 24px; font-size: .8rem; color: #d4d4cd; }
-  .example-item {
-    width: min(100%, 390px);
+  .card .label { color: var(--rust); }
+  h3 { margin: .35em 0 .3em; font-size: 1.2rem; }
+  .card .body { font-size: 1rem; }
+  .visual {
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 12px;
     background: white;
     color: var(--ink);
-    border-radius: 12px;
-    overflow: hidden;
-    font-weight: 680;
-    animation: appear .3s;
-    font-size: clamp(.83rem, 1.05vw, 1rem);
-    box-shadow: 0 12px 28px #0002;
+    font-size: 14px;
+    font-weight: 620;
+    line-height: 1.4;
   }
-  .example-title, .caption { display: flex; align-items: center; gap: 10px; padding: 18px; }
-  .example-title small { margin-left: auto; color: #62635b; font-weight: 500; }
-  .example-item img { height: auto; }
-  .caption { justify-content: space-between; }
-  dl, .meeting { padding: 20px; margin: 0; border-top: 1px solid #eee; }
-  dt { color: #64645c; font-size: .9em; font-weight: 500; }
-  dd { margin: 4px 0 18px; }
-  dd:last-child { margin: 4px 0; }
-  .meeting strong { font-size: 1.45em; letter-spacing: -.04em; }
-  .meeting p { margin: 10px 0; font-weight: 550; }
-  .meeting span { display: flex; align-items: center; gap: 8px; background: #e4f6ec; color: #246443; padding: 12px; margin-top: 32px; font-size: .9em; }
-  .flow ol { display: grid; }
-  .flow li { position: relative; padding: 5px 0 24px 54px; }
-  .flow li:last-child { padding-bottom: 0; }
-  .flow li:not(:last-child)::before { content: ''; position: absolute; inset: 0 auto 0 18px; border-left: 1px dashed #b2b2a9; }
-  .flow li span {
-    display: grid; place-items: center; background: var(--paper); border-radius: 50%;
-    width: 37px; height: 37px; border: 1px solid #bbbbb3; font-size: .8rem;
-    font-weight: 700; position: absolute; top: 0; left: 0;
+  figcaption { color: #595a54; font-size: 14px; font-weight: 560; margin-bottom: 6px; }
+  .ad :global(picture), .ad :global(img) { display: block; width: 100%; }
+  .ad :global(img) { height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; margin-top: 8px; }
+  .lead p, .day p { display: flex; align-items: flex-start; gap: 8px; margin-top: 6px; }
+  .lead :global(svg) { color: #246443; margin-top: 2px; }
+  .day strong { display: block; font-size: 1.15rem; letter-spacing: -.03em; }
+  @media (min-width: 768px) {
+    h2 { margin-bottom: 32px; }
+    .cards { gap: 18px; }
+    .card { padding: 22px; }
+    h3 { font-size: 1.45rem; }
   }
-  .flow li:is(:first-child,:last-child) span { background: var(--orange); border-color: var(--orange); }
-  .flow h3 { font-size: clamp(1.2rem, 1.45vw, 1.6rem); }
-  .flow p { margin-top: .4em; }
-  @media (min-width: 760px) {
-    .flow ol { --row-gap: 36px; grid-template-columns: repeat(4, 1fr); row-gap: var(--row-gap); }
-    .flow li { padding: 52px 10% 0 0; }
-    .flow ol li::before { content: ''; position: absolute; inset: 18px 0 auto 0; border-left: none; border-top: 1px dashed #b2b2a9; }
-    .flow li:not(:nth-child(4))::after {
-      content: ''; position: absolute; top: 14px; left: 55%; width: 8px; height: 8px;
-      border-style: solid; border-width: 1.5px 1.5px 0 0; border-color: var(--orange); transform: rotate(45deg);
-    }
-    .flow li:nth-child(n+5)::after { transform: rotate(-135deg); }
-    .flow li:nth-child(4)::after {
-      content: ''; position: absolute; top: 18px; left: 100%; width: 2vw; height: calc(100% + var(--row-gap));
-      border: 1px dashed #b2b2a9; border-left: 0; border-radius: 0 20px 20px 0;
-    }
-    .flow li:nth-child(5) { grid-column: 4; grid-row: 2; }
-    .flow li:nth-child(6) { grid-column: 3; grid-row: 2; }
-    .flow li:nth-child(7) { grid-column: 2; grid-row: 2; }
+  @media (min-width: 1024px) {
+    .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
   }
 </style>

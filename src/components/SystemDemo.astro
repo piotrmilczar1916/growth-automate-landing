@@ -1,0 +1,353 @@
+---
+import { Image } from 'astro:assets';
+import heatPump from '../images/pompa-ogrod.jpg';
+import Icon from './Icon.astro';
+
+interface Props {
+  number: number;
+  phases: readonly string[];
+}
+const { number, phases } = Astro.props;
+const answers = [
+  ['Rodzaj usługi', 'Pompa ciepła', 'Usługa w ofercie'],
+  ['Miejscowość', 'Grodzisk Mazowiecki', 'W obszarze działania'],
+  ['Termin', 'W ciągu 3 miesięcy', 'Termin pasuje'],
+];
+---
+<figure class="demo" aria-label={`Przykładowa demonstracja: ${phases.join(', ')}`}>
+  <figcaption>Przykładowa demonstracja</figcaption>
+  <span class="number" aria-hidden="true">0{number}</span>
+  <div class="scene">
+    {number === 1 && (
+      <div class="phone">
+        <div class="screen ad" data-out="2350">
+          <div class="feed">facebook <Icon name="sms" size={18} /></div>
+          <div class="profile">
+            <Icon name="meta" size={25} />
+            <span>Twoja firma <span class="muted">· Sponsorowane</span></span>
+          </div>
+          <p>Planujesz pompę ciepła do domu?</p>
+          <Image src={heatPump} alt="Pompa ciepła w ogrodzie przy ścianie domu" width={600} height={400}
+            widths={[300, 600]} sizes="260px" format="webp"/>
+          <div class="ad-link">Sprawdź ofertę <Icon name="diagonal" size={16} /></div>
+          <div class="social" aria-hidden="true">Lubię to <span>Komentarz</span> Udostępnij</div>
+          <svg class="pointer" data-in="1750" data-out="2220" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 2 21 13l-8 1 4 7-4 2-4-8-5 5Z" fill="#151513" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="screen form" data-in="2500" data-out="4850">
+          <div class="example-title"><Icon name="qualify" /> Formularz</div>
+          <dl>
+            {answers.map(([label, text]) => <div><dt>{label}</dt><dd>{text}</dd></div>)}
+          </dl>
+          <div class="send">Wyślij <Icon name="arrow" size={16}/></div>
+        </div>
+        <div class="screen thanks" data-in="5000">
+          <span><Icon name="check" size={34} /></span>
+          <strong>Dziękujemy!</strong>
+          <p>Odezwiemy się w&nbsp;ciągu kilku minut.</p>
+        </div>
+      </div>
+    )}
+    {number === 2 && (
+      <div class="application">
+        <div class="example-item inquiry">
+          <div class="example-title">
+            <span class="avatar" aria-hidden="true">AK</span>
+            <div>
+              <div class="status">
+                <span data-out="4830">Nowe zapytanie</span>
+                <span class="qualified" data-in="5000">Zakwalifikowane</span>
+              </div>
+              <strong>Anna Kowalska</strong>
+            </div>
+          </div>
+          <dl>
+            {answers.map(([label, text, criterion], i) => (
+              <div data-in={200 + i * 730}>
+                <dt>{label}</dt>
+                <dd>{text}</dd>
+                <dd class="criterion" data-in={2550 + i * 730}><Icon name="check" size={15} />{criterion}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div class="notification example-item" data-in="5480">
+          <Icon name="contact" size={23}/>
+          <p><strong>Nowe zakwalifikowane zapytanie</strong><br/>Anna Kowalska, Grodzisk Maz.</p>
+        </div>
+      </div>
+    )}
+    {number === 3 && (
+      <>
+        <div class="phone">
+          <div class="screen sms" data-out="2350">
+            <div class="conversation"><Icon name="sms" size={16}/> SMS · Anna Kowalska</div>
+            <div class="bubble" data-in="200">
+              <span>Twoja firma · 19:41</span>
+              <p>Dzień dobry, Pani Anno! Dziękujemy za zapytanie o pompę ciepła. Tu wybierze Pani termin oględzin: <span class="link">link</span></p>
+            </div>
+          </div>
+          <div class="screen slots" data-in="2500" data-out="4850">
+            <strong>Wybierz termin oględzin</strong>
+            <div class="slot">Poniedziałek, 10:00</div>
+            <div class="slot picked" data-in="3300"><Icon name="check" size={15}/> Wtorek, 14:00</div>
+            <div class="slot">Środa, 16:00</div>
+          </div>
+          <div class="screen sms confirm" data-in="5000">
+            <div class="conversation"><Icon name="sms" size={16}/> SMS · Anna Kowalska</div>
+            <div class="bubble">
+              <span>Twoja firma · 19:48</span>
+              <p>Potwierdzamy oględziny we wtorek o 14:00.</p>
+            </div>
+          </div>
+        </div>
+        <div class="example-item calendar" data-in="5600">
+          <div class="example-title"><Icon name="calendar" /> Kalendarz firmy</div>
+          <div class="meeting">
+            <strong>Oględziny pod montaż pompy ciepła</strong>
+            <p>Anna Kowalska · Grodzisk Maz.</p>
+            <p>Wtorek, 14:00–14:45</p>
+            <span><Icon name="check" size={16}/> Termin potwierdzony przez SMS</span>
+          </div>
+        </div>
+      </>
+    )}
+  </div>
+  <div class="controls">
+    <button type="button" class="toggle" aria-label="Wstrzymaj demonstrację">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path class="pause" d="M4 2h3v12H4zm5 0h3v12H9z"/>
+        <path class="play" d="M4 1l11 7L4 15z"/>
+      </svg>
+    </button>
+    <ol>
+      {phases.map(phase => <li>{phase}<div class="track"><div class="fill"></div></div></li>)}
+    </ol>
+    <button type="button" class="replay" aria-label="Powtórz demonstrację">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/>
+      </svg>
+    </button>
+  </div>
+</figure>
+<style>
+  .demo {
+    --green: #206443;
+    --soft-green: #e4f6ec;
+    --blue: #1466d9;
+    --inset: clamp(12px, 2vw, 32px);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px var(--inset);
+    background: radial-gradient(#ffffff1f .8px, transparent 1px) 0 0 / 17px 17px, #262623;
+    font-size: clamp(12px, 1vw, 14px);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  figcaption { color: #d4d4cd; font-size: max(12px, .9em); font-weight: 510; }
+  .number {
+    position: absolute;
+    top: 0;
+    right: var(--inset);
+    font-size: clamp(80px, 8.6vw, 150px);
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -.08em;
+    opacity: .05;
+    user-select: none;
+  }
+  .scene {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 456px;
+    margin: 12px 0 20px;
+    color: var(--ink);
+  }
+  /* W HTML bez odtwarzacza pozostaje ostatnia klatka. */
+  .demo:not([data-player]) [data-out] { opacity: 0; }
+  .phone {
+    position: relative;
+    isolation: isolate;
+    width: min(100%, 264px);
+    height: 456px;
+    overflow: hidden;
+    background: white;
+    border: 6px solid #10100f;
+    border-radius: 33px;
+    box-shadow: 0 0 0 1px #777770, 0 14px 32px #0004;
+    font-size: 13px;
+  }
+  .phone::before, .phone::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #10100f;
+    border-radius: 16px;
+    z-index: 1;
+  }
+  .phone::before { width: 68px; height: 14px; top: 7px; }
+  .phone::after { width: 78px; height: 4px; bottom: 7px; }
+  .screen { position: absolute; inset: 28px 0 18px; }
+  .feed, .profile, .ad-link, .social, .send, .conversation, .example-title, .notification, .meeting span, .criterion {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .feed, .ad-link, .social { justify-content: space-between; padding: 8px 12px; }
+  .feed {
+    font-size: 22px;
+    letter-spacing: -.06em;
+    font-weight: 800;
+    color: var(--blue);
+    border-bottom: 5px solid #eef0f3;
+  }
+  .profile { padding: 14px 12px 8px; font-weight: 760; }
+  .profile :global(svg), .ad-link { color: var(--blue); }
+  .muted, .social, dt, .bubble span { color: #62635b; font-size: 11px; font-weight: 550; }
+  .ad p { padding: 0 12px 12px; }
+  .ad img { width: 100%; height: 174px; object-fit: cover; }
+  .ad-link { background: #edf4ff; font-weight: 750; padding-block: 12px; }
+  .social { padding-top: 15px; }
+  .pointer { position: absolute; right: 28px; bottom: 35px; --enter: translate(36px, 32px); --exit: scale(.65); }
+  .form { padding: 6px 18px; display: grid; align-content: space-evenly; }
+  dl, dd { margin: 0; }
+  .form dl { display: grid; gap: 14px; }
+  .form dd {
+    margin-top: 4px;
+    border: 1px solid #dbdcd4;
+    padding: 11px;
+    border-radius: 8px;
+    background: var(--paper);
+  }
+  .send { background: var(--orange); padding: 12px; justify-content: center; border-radius: 24px; font-weight: 750; }
+  .thanks {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 10px;
+    padding: 24px;
+    text-align: center;
+  }
+  .thanks span, .avatar {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    color: var(--green);
+    background: var(--soft-green);
+  }
+  .thanks strong { font-size: 21px; letter-spacing: -.045em; }
+  .thanks p { color: #595a54; font-weight: 510; }
+  .example-item {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 28px #0003;
+  }
+  .example-title { font-size: 1.12em; font-weight: 700; }
+  .example-title :global(svg), .notification :global(svg) { color: #b43d07; }
+  .application { width: min(100%, 384px); }
+  .inquiry { padding: 0 20px; }
+  .inquiry .example-title { padding-block: 18px; gap: 12px; }
+  .avatar { width: 43px; background: #ffebde; color: #923408; font-size: 14px; }
+  .status { display: grid; font-size: max(11px, .8em); color: #62635b; }
+  .status span { grid-area: 1 / 1; }
+  .qualified { display: flex; gap: 6px; align-items: center; color: var(--green); }
+  .qualified::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #24945d; }
+  .inquiry dl > div { border-top: 1px solid #e7e8e1; padding-block: 12px; }
+  .inquiry dd { margin-top: 3px; }
+  .criterion { font-size: max(11px, .86em); color: var(--green); gap: 4px; }
+  .notification {
+    --enter: translateX(42px);
+    position: relative;
+    width: fit-content;
+    margin: 12px 0 0 auto;
+    padding: 13px 16px;
+    font-size: max(11px, .94em);
+    font-weight: 510;
+  }
+  .sms, .slots { display: flex; flex-direction: column; padding-inline: 12px; }
+  .sms { justify-content: flex-start; gap: 14px; padding-top: 8px; }
+  .confirm { justify-content: flex-end; padding-bottom: 22px; }
+  .slots { justify-content: center; gap: 10px; }
+  .slots strong { font-size: 14px; letter-spacing: -.03em; }
+  .slot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 1px solid #dbdcd4;
+    border-radius: 10px;
+    background: var(--paper);
+    font-size: 12px;
+  }
+  .picked { border-color: var(--orange); background: white; color: #246443; }
+  .link { color: #1466d9; text-decoration: underline; }
+  .conversation { justify-content: center; padding-bottom: 8px; border-bottom: 1px solid #eee; }
+  .bubble { max-width: 92%; align-self: start; }
+  .bubble p {
+    margin-top: 3px;
+    padding: 8px 10px;
+    background: #f0f0ed;
+    border-radius: 13px 13px 13px 3px;
+    font-size: 12px;
+    font-weight: 540;
+  }
+  .reply { align-self: end; }
+  .reply span { display: block; text-align: right; }
+  .reply p { background: #ffdfc9; border-radius: 13px 13px 3px 13px; }
+  .calendar {
+    --enter: translateY(-28px);
+    position: absolute;
+    top: 0;
+    width: min(100%, 354px);
+    box-shadow: 0 18px 40px #0004, 0 0 0 1px #15151312;
+  }
+  .calendar .example-title, .meeting { padding: 16px 20px; }
+  .meeting { border-top: 1px solid #eee; }
+  .meeting strong { font-size: 1.42em; letter-spacing: -.04em; line-height: 1.2; }
+  .meeting p { margin: 8px 0; font-weight: 550; }
+  .meeting span { background: var(--soft-green); color: var(--green); padding: 10px; margin-top: 15px; font-size: max(11px, .9em); }
+  .controls, ol { display: flex; align-items: center; gap: clamp(8px, 1vw, 18px); }
+  ol { flex: 1; }
+  li { flex: 1 0 auto; font-size: max(11px, .9em); color: var(--muted); }
+  .track { margin-top: 7px; background: #52524d; border-radius: 2px; overflow: hidden; }
+  .fill { height: 2px; transform-origin: left; background: var(--orange); }
+  button {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+  }
+  .toggle { background: var(--orange); color: var(--ink); }
+  .toggle:hover { background: #ff864d; }
+  .replay:hover { color: var(--orange); }
+  .demo:not([data-player]) button, [data-player="playing"] .play, .demo:not([data-player="playing"]) .pause { display: none; }
+  @media (max-width: 1023px) {
+    .demo { padding-block: 16px; }
+    .scene { min-height: 418px; margin: 18px 0; }
+    .phone { width: min(100%, 240px); height: 418px; font-size: 12px; }
+    .ad img { height: 148px; }
+    .bubble p, .slot { font-size: 11px; }
+    .bubble p { padding: 6px 9px; }
+    .inquiry dl > div { padding-block: 10px; }
+  }
+  @media (max-width: 480px) {
+    .controls, ol { gap: 6px; }
+    button { width: 34px; height: 34px; }
+    .calendar .example-title, .meeting { padding: 14px; }
+  }
+  @media (max-width: 360px) {
+    .controls { flex-wrap: wrap; justify-content: center; }
+    ol { order: -1; flex-basis: 100%; }
+  }
+</style>

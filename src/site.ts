@@ -13,5 +13,4 @@ export const navigation = [
   { href: '#jak-dzialamy', label: 'Jak działamy' },
   { href: '#dla-kogo', label: 'Dla kogo' },
   { href: '#wspolpraca', label: 'Współpraca' },
-  { href: '#co-zyskujesz', label: 'Co zyskasz' },
 ];

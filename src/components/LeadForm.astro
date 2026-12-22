@@ -2,76 +2,79 @@
 import ContactLinks from './ContactLinks.astro';
 import Icon from './Icon.astro';
 import { site } from '../site';
-import {
-  budgetPlaceholder, budgets, capacity, serviceTypes, sources, textFields, unknownBudget,
-} from '../lead/fields';
+import { budgets, capacity, serviceTypes, textFields, volumes } from '../lead/fields';
 
-const consent = import.meta.env.PUBLIC_LEAD_CONSENT?.trim() || '[[UZUPEŁNIJ: treść zgody do weryfikacji prawnej]]';
+const consent = import.meta.env.PUBLIC_LEAD_CONSENT?.trim()
+  || 'Zgadzam się na kontakt telefoniczny, SMS-owy i e-mailowy od Growth Automate w sprawie rozmowy o współpracy.';
+const calendarReady = URL.canParse(site.bookingUrl) && (
+  new URL(site.bookingUrl).protocol === 'https:'
+  || (import.meta.env.DEV && ['localhost', '127.0.0.1'].includes(new URL(site.bookingUrl).hostname))
+);
 const questions = [
-  'Dla jakiej firmy chcesz pozyskiwać zapytania?',
-  'Czym się zajmujesz?',
-  'Jak dziś pozyskujesz zapytania?',
-  'Jak wygląda Twoja gotowość na nowe zlecenia?',
+  'Co montujesz?',
+  'Ile montaży robicie miesięcznie?',
   'Jak się z Tobą skontaktować?',
 ];
 const groups = [
-  { step: 2, name: 'serviceType', options: serviceTypes },
-  { step: 3, name: 'sources', options: sources, label: 'Możesz wybrać kilka odpowiedzi.' },
-  { step: 4, name: 'capacity', options: capacity, label: 'Czy masz moce na dodatkowe zlecenia?' },
+  { step: 1, name: 'serviceType', options: serviceTypes },
+  { step: 2, name: 'volume', options: volumes },
+  { step: 2, name: 'capacity', options: capacity, label: 'Kiedy możesz przyjąć nowe zlecenia?' },
   {
-    step: 4, name: 'budget', options: [...(budgets.length ? budgets : [budgetPlaceholder]), unknownBudget],
-    label: 'Jaki budżet miesięcznie możesz przeznaczyć na reklamy (płatny osobno)?',
+    step: 2, name: 'budget', options: budgets,
+    label: 'Ile miesięcznie możesz wydać na reklamy?',
+    hint: 'Płacisz bezpośrednio do Meta',
   },
 ];
 ---
 <section id="formularz" aria-labelledby="form-title" tabindex="-1">
-  <h2 id="form-title">Umów krótką rozmowę</h2>
-  <p class="body" id="instructions">Wypełnij formularz (ok. 2 minut), potem wybierz termin rozmowy.</p>
+  <h2 id="form-title">Umów 20-minutową rozmowę online</h2>
+  <p class="body" id="instructions">{calendarReady
+    ? 'Odpowiedz na kilka pytań i wybierz termin.'
+    : 'Odpowiedz na kilka pytań. Odezwiemy się, żeby ustalić termin.'}</p>
   <div class="card">
-    <form action="/api/lead" method="post" novalidate aria-labelledby="form-title">
+    <form action="/api/lead" method="post" novalidate aria-labelledby="form-title" data-calendar={calendarReady ? 'yes' : undefined}>
       <input class="trap" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <div class="progress">
         <progress max={questions.length} value="1" aria-label="Postęp formularza"></progress>
         <span aria-live="polite">1 z {questions.length}</span>
       </div>
       {questions.map((question, index) => (
-        <div data-step hidden={index !== 0} role="group" aria-labelledby={`question-${index}`}>
-          <h3 id={`question-${index}`} tabindex="-1">{question}</h3>
-          {textFields.filter(field => field.step === index + 1).map(field => (
-            <div class="field">
-              <label for={field.name}>{field.label}</label>
-              <input id={field.name} name={field.name} type={field.type} autocomplete={field.autocomplete}
-                inputmode={field.type === 'tel' ? 'tel' : undefined} maxlength={field.max}
-                required aria-describedby={`${field.name}-error`} />
-              <p class="error" id={`${field.name}-error`}></p>
-            </div>
-          ))}
-          {groups.filter(group => group.step === index + 1).map(({ name, options, label }) => (
+        <div data-step hidden={index !== 0} role="group" aria-labelledby={index === 1 ? 'volume-question' : `question-${index}`}>
+          <h3 id={index === 1 ? 'volume-question' : `question-${index}`} tabindex="-1">{question}</h3>
+          {groups.filter(group => group.step === index + 1).map(({ name, options, label, hint }) => (
             <fieldset>
-              <legend class:list={{ hint: name === 'sources', visuallyHidden: !label }}>{label || question}</legend>
+              <legend class:list={{ visuallyHidden: !label }}>{label || question}</legend>
+              {hint && <p class="hint">{hint}</p>}
               {options.map(option => (
                 <label class="choice">
-                  <input type={name === 'sources' ? 'checkbox' : 'radio'} name={name} value={option}
-                    disabled={option === budgetPlaceholder} required={name !== 'sources'}
-                    aria-describedby={`${name}-error`} />
+                  <input type="radio" name={name} value={option} required aria-describedby={`${name}-error`} />
                   <span>{option}</span>
                 </label>
               ))}
               <p class="error" id={`${name}-error`}></p>
             </fieldset>
           ))}
-          {(index === 1 || index === 2) && (
+          {index === 0 && (
             <div class="field" hidden data-extra>
               <label>
-                {index === 1 ? 'Jaką usługę oferujesz?' : 'W jaki sposób? (opcjonalnie)'}
-                <input type="text" name={index === 1 ? 'otherService' : 'otherSource'} disabled
-                  maxlength="160" required={index === 1}
-                  aria-describedby={index === 1 ? 'otherService-error' : 'otherSource-error'} />
+                Jaką usługę oferujesz?
+                <input type="text" name="otherService" disabled maxlength="160" required
+                  aria-describedby="otherService-error" />
               </label>
-              <p class="error" id={index === 1 ? 'otherService-error' : 'otherSource-error'}></p>
+              <p class="error" id="otherService-error"></p>
             </div>
           )}
-          {index === 4 && (
+          {textFields.filter(field => field.step === index + 1).map(field => (
+            <div class="field">
+              <label for={field.name}>{field.label}</label>
+              <input id={field.name} name={field.name} type={field.type} autocomplete={field.autocomplete}
+                inputmode={field.type === 'tel' ? 'tel' : undefined} maxlength={field.max}
+                placeholder={'placeholder' in field ? field.placeholder : undefined}
+                required aria-describedby={`${field.name}-error`} />
+              <p class="error" id={`${field.name}-error`}></p>
+            </div>
+          ))}
+          {index === 2 && (
             <>
               <div class="consent">
                 <input type="checkbox" id="consent" name="consent" required aria-describedby="consent-error purpose" />
@@ -94,7 +97,7 @@ const groups = [
       <noscript>Włącz JavaScript, aby wypełnić i wysłać formularz.</noscript>
     </form>
     <div id="confirmation" hidden>
-      <h3 tabindex="-1">Dziękujemy! Odezwiemy się, aby ustalić termin.</h3>
+      <h3 tabindex="-1">Dziękujemy. Sprawdzimy zgłoszenie i odezwiemy się.</h3>
       <ContactLinks />
     </div>
     <div id="calendar" hidden>
@@ -109,33 +112,34 @@ const groups = [
   setupLeadForm(document.querySelector<HTMLFormElement>('#formularz form')!);
 </script>
 <style>
-  #formularz { margin: clamp(32px, 3.5vw, 60px) auto 0; scroll-margin-top: 12px; }
-  h2 { font-size: clamp(1.6rem, 2.2vw, 2.3rem); letter-spacing: -.045em; }
-  .body { margin-top: 10px; text-wrap: balance; }
+  #formularz { margin: 12px auto 0; scroll-margin-top: 72px; }
+  h2 { font-size: 1.45rem; letter-spacing: -.045em; }
+  .body { margin-top: 8px; text-wrap: balance; font-size: 1rem; }
   .card {
     max-width: 39rem;
-    margin: 22px auto 14px;
+    margin: 12px auto 10px;
     background:
       linear-gradient(white, white) padding-box,
       linear-gradient(135deg, var(--orange), #ffcfaf 40%, #ffb887 65%, var(--orange)) border-box;
-    padding: clamp(18px, 3vw, 36px);
+    padding: 16px;
     border: 2px solid transparent;
     border-radius: 14px;
     box-shadow: 0 0 36px #ff651f24, 0 12px 28px #1515130a;
     text-align: left;
     font-weight: 570;
-    font-size: .94rem;
+    font-size: 1rem;
     line-height: 1.5;
     overflow-wrap: anywhere;
   }
   .trap, .visuallyHidden { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
   .progress, .controls, .choice, .consent { display: flex; align-items: center; gap: 12px; }
-  .progress { font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .progress { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
   progress { appearance: none; flex: 1; width: 0; height: 6px; border: 0; border-radius: 6px; overflow: hidden; background: var(--line); }
   progress::-webkit-progress-bar { background: var(--line); }
   progress::-webkit-progress-value { background: var(--orange); }
   progress::-moz-progress-bar { background: var(--orange); }
-  h3 { margin-block: 18px 22px; font-size: clamp(1.25rem, 2vw, 1.6rem); text-wrap: pretty; scroll-margin-top: 64px; }
+  h3 { margin-block: 12px 12px; font-size: 1.2rem; text-wrap: pretty; scroll-margin-top: 80px; }
+  fieldset > .hint { margin: 4px 0 2px; }
   .field + .field, fieldset + .field, fieldset + fieldset, .consent { margin-top: 16px; }
   .field input, .choice {
     width: 100%;
@@ -145,7 +149,7 @@ const groups = [
     padding: 11px 14px;
     margin: 6px 0 0;
     font: inherit;
-    font-size: 1rem;
+    font-size: 16px;
     color: var(--ink);
     background: var(--paper);
   }
@@ -156,13 +160,13 @@ const groups = [
   input:is([type="checkbox"], [type="radio"]) { accent-color: var(--rust); width: 20px; height: 20px; margin: 0; flex-shrink: 0; cursor: pointer; }
   .choice:hover, .choice:has(:checked) { border-color: var(--orange); background: white; }
   .choice:has(:disabled) { color: var(--muted); cursor: not-allowed; border-color: var(--line); }
-  .consent { align-items: flex-start; font-size: .9rem; }
+  .consent { align-items: flex-start; font-size: 14px; }
   .consent a { color: var(--rust); text-decoration: underline; margin-left: .25em; }
-  .hint, .error { font-size: .88rem; font-weight: 510; color: var(--muted); }
+  .hint, .error { font-size: 14px; font-weight: 510; color: var(--muted); }
   #purpose, .error:not(:empty) { margin-top: 7px; }
   .error { color: var(--rust); }
   .field input[aria-invalid="true"] { border-color: var(--rust); }
-  .controls { margin-top: 24px; justify-content: space-between; }
+  .controls { margin-top: 16px; justify-content: space-between; }
   .controls button { min-height: 50px; }
   .controls button[type="button"] { padding: 0 6px; }
   .button { margin-left: auto; min-width: 9em; padding-block: .8em; }
@@ -171,8 +175,15 @@ const groups = [
   .card:has(#calendar:not([hidden])) { max-width: 64rem; padding: 8px; }
   #calendar h3 { text-align: center; }
   iframe { display: block; width: 100%; height: 80dvh; min-height: 580px; border: none; }
-  @media (max-width: 559px) {
-    .button { min-width: auto; flex: 1; max-width: 68%; padding-inline: 12px; gap: 8px; }
-    .controls button[hidden] + .button { max-width: none; }
+  .button { min-width: auto; flex: 1; max-width: 78%; padding-inline: 12px; gap: 8px; }
+  .controls button[hidden] + .button { max-width: none; }
+  @media (min-width: 560px) {
+    .button { min-width: 9em; max-width: none; flex: none; padding-inline: 1.5em; gap: 1.15em; }
+  }
+  @media (min-width: 768px) {
+    #formularz { margin: clamp(32px, 3.5vw, 60px) auto 0; }
+    h2 { font-size: clamp(1.6rem, 2.2vw, 2.3rem); }
+    .card { margin: 22px auto 14px; padding: clamp(18px, 3vw, 36px); }
+    h3 { margin-block: 18px 22px; font-size: clamp(1.25rem, 2vw, 1.6rem); }
   }
 </style>

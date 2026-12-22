@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getSecret } from 'astro:env/server';
-import { budgets, capacity, otherService, utmKeys, validateLead } from '../../lead/fields';
+import { otherService, skipCalendar, unknownBudget, utmKeys, validateLead } from '../../lead/fields';
 import { site } from '../../site';
 
 export const prerender = false;
@@ -63,9 +63,8 @@ export const POST: APIRoute = async ({ request, clientAddress, url }) => {
   const webhook = integrationURL(getSecret('GHL_WEBHOOK_URL')?.trim());
   if (!webhook) return reply(503, { error: 'not_configured' });
 
-  const suitable = data.serviceType !== otherService
-    && (data.capacity === capacity[0] || data.capacity === capacity[1])
-    && budgets.indexOf(data.budget) > 0;
+  const hold = skipCalendar(data);
+  const suitable = !hold && data.serviceType !== otherService && data.budget !== unknownBudget;
   const metadata = (key: string, limit: number) =>
     typeof raw[key] === 'string' ? raw[key].trim().slice(0, limit) : '';
   const utm = Object.fromEntries(utmKeys.map(key => [key, metadata(key, 256)]));
@@ -91,5 +90,5 @@ export const POST: APIRoute = async ({ request, clientAddress, url }) => {
   } catch {
     return reply(502, { error: 'delivery' });
   }
-  return reply(200, { ok: true, calendar: calendarFor(data) });
+  return reply(200, { ok: true, calendar: hold ? null : calendarFor(data) });
 };

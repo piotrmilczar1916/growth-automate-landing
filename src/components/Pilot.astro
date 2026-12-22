@@ -2,10 +2,6 @@
 import Booking from './Booking.astro';
 import Icon from './Icon.astro';
 
-/** Zmień tylko tę wartość, gdy zajmą się miejsca w pilotażu. */
-const PILOT_SPOTS_LEFT = 3;
-const PILOT_SPOTS_TOTAL = 3;
-
 const benefits = [
   'Specjalne warunki, niedostępne w standardowym cenniku',
   'Jasno określony zakres, czas trwania i kryteria oceny pilotażu',
@@ -27,14 +23,6 @@ const benefits = [
           <li><Icon name="check" size={19} />{item}</li>
         ))}
       </ul>
-      <p class="spots" aria-label={`Wolne miejsca w pilotażu: ${PILOT_SPOTS_LEFT} z ${PILOT_SPOTS_TOTAL}`}>
-        <span class="spots-text">Wolne miejsca: <strong>{PILOT_SPOTS_LEFT} z {PILOT_SPOTS_TOTAL}</strong></span>
-        <span class="spots-dots" aria-hidden="true">
-          {Array.from({ length: PILOT_SPOTS_TOTAL }, (_, i) => (
-            <span class:list={['dot', { open: i < PILOT_SPOTS_LEFT }]} />
-          ))}
-        </span>
-      </p>
       <Booking>Zgłoś firmę do pilotażu</Booking>
     </div>
   </div>
@@ -46,56 +34,36 @@ const benefits = [
   }
   .panel {
     display: grid;
-    gap: clamp(28px, 4vw, 40px);
-    padding: clamp(26px, 4vw, 44px);
+    gap: 20px;
+    padding: 22px 18px;
     border: 1px solid var(--line);
     border-radius: 16px;
     background: color-mix(in srgb, var(--paper) 72%, white);
   }
   .intro h2 { max-width: 18em; }
-  .intro .description { margin-top: .85em; max-width: 40em; }
-  .aside { display: grid; gap: clamp(22px, 3vw, 28px); align-content: start; }
+  .intro .description { margin-top: .6em; max-width: 40em; }
+  .aside { display: grid; gap: 16px; align-content: start; }
   ul { margin: 0; }
   ul li {
     display: flex;
     align-items: flex-start;
     gap: 14px;
     font-weight: 590;
-    font-size: clamp(.94rem, 1.15vw, 1.1rem);
-    padding: 14px 0;
+    font-size: 1rem;
+    padding: 8px 0;
     border-bottom: 1px solid var(--line);
     letter-spacing: -.018em;
     line-height: 1.45;
   }
   ul li:first-child { border-top: 1px solid var(--line); }
   ul :global(svg) { color: var(--rust); margin-top: 3px; flex: none; }
-  .spots {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px 16px;
-    padding: 14px 16px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--paper);
-    font-size: .92rem;
-    color: var(--muted);
+  .aside :global(.button) { width: 100%; max-width: 100%; }
+  @media (min-width: 421px) {
+    .aside :global(.button) { width: fit-content; }
   }
-  .spots strong { color: var(--ink); font-weight: 720; letter-spacing: -.02em; }
-  .spots-dots { display: inline-flex; gap: 8px; }
-  .dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    border: 1.5px solid color-mix(in srgb, var(--orange) 55%, var(--line));
-    background: transparent;
+  @media (min-width: 768px) {
+    .panel { gap: clamp(28px, 4vw, 40px); padding: clamp(26px, 4vw, 44px); }
   }
-  .dot.open {
-    background: var(--orange);
-    border-color: var(--orange);
-  }
-  .aside :global(.button) { width: fit-content; max-width: 100%; }
   @media (min-width: 960px) {
     .panel {
       grid-template-columns: 1.05fr 0.95fr;
@@ -104,9 +72,5 @@ const benefits = [
       padding: clamp(32px, 3.5vw, 48px) clamp(32px, 3.8vw, 52px);
     }
     .aside { padding-top: 2.4em; }
-  }
-  @media (max-width: 420px) {
-    .panel { padding: 22px 18px; }
-    .aside :global(.button) { width: 100%; }
   }
 </style>

@@ -10,10 +10,10 @@ const steps = [
   <div class="intro">
     <p class="label hero-enter">DLA WŁAŚCICIELI FIRM USŁUGOWYCH</p>
     <h1 id="headline" class="hero-enter">
-      <span class="headline-line">Chcesz <span class="accent">Więcej Umówionych Spotkań</span>,</span>
-      <span class="headline-line">a Mniej Gonienia Za&nbsp;Potencjalnymi Klientami?</span>
+      <span class="headline-line">Chcesz <span class="accent">więcej umówionych spotkań</span>,</span>
+      <span class="headline-line">a mniej gonić za&nbsp;zapytaniami?</span>
     </h1>
-    <p class="description hero-enter">Łączymy reklamy Meta, kwalifikację zapytań i&nbsp;sprawną obsługę potencjalnych klientów, aby ograniczyć utracone szanse i&nbsp;zwiększyć liczbę umówionych spotkań. Tworzymy system dla firm usługowych, aktualnie koncentrując się na&nbsp;branży HVAC.</p>
+    <p class="description hero-enter">Prowadzimy reklamy na Facebooku i&nbsp;Instagramie, a&nbsp;pasujące zapytania pomagamy zamienić w&nbsp;umówione oględziny.<span class="industry"> Pracujemy z&nbsp;firmami usługowymi, dziś głównie od pomp ciepła i&nbsp;klimatyzacji.</span></p>
     <div class="hero-enter"><LeadForm /></div>
     <a class="secondary hero-enter" href="#jak-dzialamy">Zobacz, jak działa system <Icon name="down" size={17}/></a>
     <p class="location hero-enter"><Icon name="pin" size={16}/> <span>Dla firm usługowych&nbsp;• HVAC: pompy ciepła i&nbsp;klimatyzacja&nbsp;•&nbsp;Polska</span></p>
@@ -32,9 +32,10 @@ const steps = [
 </section>
 <style>
   .intro {
-    padding-block: clamp(48px, 6vw, 100px);
+    padding-block: 20px 12px;
     text-align: center;
   }
+  .industry { display: none; }
   .intro .label {
     width: fit-content;
     margin-inline: auto;
@@ -42,7 +43,7 @@ const steps = [
     padding: .55em 1.15em;
     border: 1px solid var(--line);
     border-radius: 60px;
-    font-size: clamp(.66rem, 1.85vw, .74rem);
+    font-size: 14px;
     letter-spacing: .085em;
     text-wrap: balance;
   }
@@ -64,11 +65,11 @@ const steps = [
     }
   }
   h1 {
-    font-size: clamp(1.75rem, 8.8vw, 2.75rem);
-    letter-spacing: -.052em;
-    line-height: 1.1;
+    font-size: 1.55rem;
+    letter-spacing: -.048em;
+    line-height: 1.12;
     font-weight: 720;
-    margin: .55em 0 .43em;
+    margin: .4em 0 .35em;
     text-wrap: pretty;
   }
   .headline-line { display: block; }
@@ -77,7 +78,7 @@ const steps = [
   .description {
     max-width: 41em;
     margin-inline: auto;
-    font-size: clamp(1rem, 1.28vw, 1.29rem);
+    font-size: 1rem;
     text-wrap: balance;
   }
   .secondary {
@@ -89,18 +90,18 @@ const steps = [
     min-height: 46px;
     letter-spacing: -.025em;
     font-weight: 670;
-    font-size: .94rem;
+    font-size: 1rem;
     transition: color .2s;
   }
   .secondary:hover { color: var(--rust); }
   .secondary :global(svg) { transition: transform .2s; }
   .secondary:hover :global(svg) { transform: translateY(3px); }
-  .location { color: var(--muted); font-size: .83rem; font-weight: 550; text-wrap: balance; line-height: 1.5; }
+  .location { color: var(--muted); font-size: 14px; font-weight: 550; text-wrap: balance; line-height: 1.45; }
   .location :global(svg) { vertical-align: middle; margin-right: 4px; }
   .rail-band {
     position: relative;
     margin-top: clamp(4px, 1.5vw, 16px);
-    padding: clamp(22px, 3.2vw, 36px) 0 clamp(26px, 3.5vw, 40px);
+    padding: 12px 0 12px;
   }
   .rail-band::before {
     content: '';
@@ -114,9 +115,9 @@ const steps = [
     border-block: 1px solid var(--line);
   }
   .rail-kicker {
-    margin-bottom: clamp(14px, 2vw, 22px);
+    margin-bottom: 10px;
     text-align: center;
-    font-size: .72rem;
+    font-size: 14px;
     font-weight: 750;
     letter-spacing: .11em;
     text-transform: uppercase;
@@ -141,7 +142,7 @@ const steps = [
     grid-template-rows: auto auto;
     align-items: center;
     column-gap: 14px;
-    padding: 8px 0 2px;
+    padding: 2px 0 0;
     text-align: left;
   }
   .rail li .icon-wrap { grid-column: 1; grid-row: 1; }
@@ -157,12 +158,12 @@ const steps = [
     justify-self: center;
     width: 12px;
     height: 20px;
-    margin: 4px auto 6px;
+    margin: 2px auto 2px;
     background: var(--rail-arrow-down) center / contain no-repeat;
   }
   .rail-label {
     font-weight: 680;
-    font-size: clamp(.88rem, 3.6vw, 1.02rem);
+    font-size: 1rem;
     letter-spacing: -.035em;
     line-height: 1.25;
     text-wrap: pretty;
@@ -185,6 +186,20 @@ const steps = [
     border-color: var(--orange);
     color: #14110e;
     box-shadow: 0 8px 22px color-mix(in srgb, var(--orange) 35%, transparent);
+  }
+  .rail { padding-inline: 10px; }
+  .rail li { grid-template-columns: 42px minmax(0, 1fr); column-gap: 12px; }
+  .icon-wrap { width: 42px; height: 42px; }
+  @media (min-width: 768px) {
+    .intro { padding-block: 40px 24px; }
+    .rail-band { padding: clamp(22px, 3.2vw, 36px) 0 clamp(26px, 3.5vw, 40px); }
+    .rail-kicker { margin-bottom: clamp(14px, 2vw, 22px); }
+    .rail li { padding: 8px 0 2px; }
+    .rail li:not(:last-child)::after { margin: 4px auto 6px; }
+    h1 { font-size: 2.1rem; margin: .5em 0 .4em; }
+    .rail { padding-inline: clamp(12px, 4vw, 20px); }
+    .rail li { grid-template-columns: 46px minmax(0, 1fr); column-gap: 14px; }
+    .icon-wrap { width: 46px; height: 46px; }
   }
   @media (min-width: 880px) {
     h1 { font-size: clamp(2.25rem, 4.8vw, 4.76rem); }
@@ -215,7 +230,7 @@ const steps = [
     }
     .rail li:last-child { flex: 0 1 auto; }
     .rail-label {
-      font-size: clamp(.84rem, 1.05vw, 1.08rem);
+      font-size: clamp(1rem, 1.05vw, 1.08rem);
       line-height: 1.18;
     }
     .icon-wrap { width: 46px; height: 46px; flex: none; }
@@ -237,21 +252,14 @@ const steps = [
     }
   }
   @media (min-width: 1100px) {
-    .rail-label { font-size: clamp(.92rem, 1.1vw, 1.12rem); }
+    .rail-label { font-size: clamp(1rem, 1.1vw, 1.12rem); }
     .icon-wrap { width: 48px; height: 48px; }
     .rail li:not(:last-child)::after {
       margin-inline: clamp(10px, 1.5vw, 22px);
     }
   }
-  @media (max-width: 420px) {
-    h1 { font-size: clamp(1.55rem, 7.4vw, 2.75rem); letter-spacing: -.048em; }
-    .rail { padding-inline: 10px; }
-    .rail li { grid-template-columns: 42px minmax(0, 1fr); column-gap: 12px; }
-    .icon-wrap { width: 42px; height: 42px; }
-    .rail-label { font-size: .9rem; }
-  }
   @media (min-width: 960px) {
-    .intro .label { font-size: clamp(.65rem, .82vw, .82rem); }
-    .secondary { font-size: clamp(.82rem, 1.08vw, 1.06rem); }
+    .intro { padding-block: clamp(48px, 6vw, 100px); }
+    .industry { display: inline; }
   }
 </style>

@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import heatPumps from '../images/pompy-instalacja.jpg';
 import Brand from './Brand.astro';
 import Booking from './Booking.astro';
@@ -10,7 +10,7 @@ import { site, navigation } from '../site';
 const company = site.company.startsWith('[[') ? '' : site.company;
 ---
 <section id="kontakt" class="block dark">
-  <Image src={heatPumps} alt="" widths={[640, 1024, 1440, 1920]} sizes="(max-width: 900px) 960px, 100vw" format="webp"/>
+  <Picture src={heatPumps} formats={['avif', 'webp']} widths={[375, 768, 1280, 1600]} sizes="100vw" alt="" loading="lazy" decoding="async" />
   <div class="wrap reveal">
     <h2>Nie pozwól, aby wartościowe zapytania przepadały bez&nbsp;odpowiedzi.</h2>
     <p class="description">Porozmawiajmy o&nbsp;tym, jak Twoja firma pozyskuje i&nbsp;obsługuje potencjalnych klientów. Wspólnie sprawdzimy, gdzie tracisz szanse i&nbsp;jak możemy usprawnić cały proces.</p>
@@ -40,20 +40,21 @@ const company = site.company.startsWith('[[') ? '' : site.company;
 </footer>
 <style>
   #kontakt { position: relative; isolation: isolate; overflow: hidden; }
-  #kontakt img, #kontakt::before { position: absolute; inset: 0; height: 100%; width: 100%; z-index: -2; object-fit: cover; object-position: 76% 36%; }
+  #kontakt :global(img), #kontakt :global(picture), #kontakt::before { position: absolute; inset: 0; height: 100%; width: 100%; z-index: -2; object-fit: cover; object-position: 58% 42%; }
   #kontakt::before { content: ''; z-index: -1; background: linear-gradient(90deg, #10100ef2 0%, #10100ebb 53%, #10100e70); }
-  #kontakt h2 { max-width: 14em; font-size: clamp(2.1rem, 4.1vw, 4.4rem); }
-  .description { margin: 24px 0 32px; color: #f5f5ef; max-width: 29em; }
-  .links, .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px 18px; }
-  .links { padding-block: clamp(46px, 6vw, 92px); font-size: .96rem; font-weight: 570; }
-  .links p { max-width: 23em; margin-top: 14px; }
-  nav, .contact { display: grid; align-content: start; gap: 14px; }
+  #kontakt h2 { max-width: 14em; font-size: 1.7rem; }
+  .description { margin: 16px 0 20px; color: #f5f5ef; max-width: 29em; font-size: 1rem; }
+  .links { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-block: 20px; font-size: 1rem; font-weight: 570; }
+  .links > div:first-child { grid-column: 1 / -1; }
+  .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 18px; }
+  .links p { max-width: 23em; margin-top: 10px; }
+  nav, .contact { display: grid; align-content: start; gap: 10px; }
   .contact { max-width: min(24em, 100%); }
   .contact span { color: var(--muted); overflow-wrap: anywhere; }
   .legal {
     border-top: 1px solid var(--line);
-    padding-block: 28px;
-    font-size: .82rem;
+    padding-block: 12px;
+    font-size: 14px;
     color: var(--muted);
     font-weight: 530;
     gap: 18px;
@@ -61,5 +62,14 @@ const company = site.company.startsWith('[[') ? '' : site.company;
   .back { display: inline-flex; align-items: center; gap: 8px; }
   .back :global(svg) { transform: rotate(180deg); }
   a:hover { color: var(--rust); }
+  @media (min-width: 768px) {
+    #kontakt h2 { font-size: clamp(2.1rem, 4.1vw, 4.4rem); }
+    .description { margin: 24px 0 32px; }
+    .links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px 18px; padding-block: clamp(46px, 6vw, 92px); }
+    .links > div:first-child { grid-column: auto; }
+    nav, .contact { gap: 14px; }
+    .links p { margin-top: 14px; }
+    .legal { padding-block: 28px; gap: 18px; }
+  }
   @media (min-width: 960px) { #kontakt::before { background: linear-gradient(90deg,#0f0f0de8, #0f0f0dba 42%,#0f0f0d0a 92%); } }
 </style>

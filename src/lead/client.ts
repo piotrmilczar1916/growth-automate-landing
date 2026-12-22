@@ -1,4 +1,4 @@
-import { otherService, otherSource, utmKeys, validateLead } from './fields';
+import { otherService, skipCalendar, utmKeys, validateLead } from './fields';
 
 function attribution() {
   const storageKey = 'growth-automate:attribution';
@@ -25,19 +25,22 @@ export function setupLeadForm(form: HTMLFormElement) {
   const next = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
   const nextLabel = next.querySelector('span')!;
   const alert = form.querySelector('#send-error')!;
+  const volumeQuestion = form.querySelector('#volume-question')!;
   let index = 0;
 
-  function updateExtras() {
+  function updateForm() {
     const values = new FormData(form);
-    const extras = {
-      otherService: values.get('serviceType') === otherService,
-      otherSource: values.getAll('sources').includes(otherSource),
-    };
-    for (const [name, show] of Object.entries(extras)) {
-      const input = form.querySelector<HTMLInputElement>(`input[name="${name}"]`)!;
-      input.disabled = !show;
-      input.closest<HTMLElement>('[data-extra]')!.hidden = !show;
-    }
+    const other = values.get('serviceType') === otherService;
+    const input = form.querySelector<HTMLInputElement>('input[name="otherService"]')!;
+    input.disabled = !other;
+    input.closest<HTMLElement>('[data-extra]')!.hidden = !other;
+    volumeQuestion.textContent = other ? 'Ile zleceń robicie miesięcznie?' : 'Ile montaży robicie miesięcznie?';
+    if (index !== steps.length - 1) return;
+    const calendar = form.dataset.calendar === 'yes' && !skipCalendar({
+      capacity: String(values.get('capacity') || ''),
+      budget: String(values.get('budget') || ''),
+    });
+    nextLabel.textContent = calendar ? 'Wyślij i wybierz termin' : 'Wyślij zgłoszenie';
   }
 
   function showStep(step: number) {
@@ -46,10 +49,14 @@ export function setupLeadForm(form: HTMLFormElement) {
     progress.value = index + 1;
     counter.textContent = `${index + 1} z ${steps.length}`;
     back.hidden = index === 0;
-    nextLabel.textContent = index === steps.length - 1 ? 'Wyślij' : 'Dalej';
+    nextLabel.textContent = index === steps.length - 1 ? nextLabel.textContent : 'Dalej';
+    updateForm();
     alert.textContent = '';
-    steps[index].querySelector('h3')!.focus({ preventScroll: true });
-    if (form.getBoundingClientRect().top < 0) form.scrollIntoView({ block: 'start' });
+    const heading = steps[index].querySelector('h3')!;
+    heading.focus({ preventScroll: true });
+    const header = document.querySelector('header')?.getBoundingClientRect().height || 0;
+    const top = heading.getBoundingClientRect().top + window.scrollY - header - 8;
+    window.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
 
   function showErrors(errors: Record<string, string>, allSteps = false) {
@@ -88,7 +95,7 @@ export function setupLeadForm(form: HTMLFormElement) {
   form.addEventListener('input', event => {
     const input = event.target;
     if (!(input instanceof HTMLInputElement)) return;
-    if (input.name === 'serviceType' || input.name === 'sources') updateExtras();
+    if (['serviceType', 'capacity', 'budget'].includes(input.name)) updateForm();
     if (input.hasAttribute('aria-invalid')) {
       form.querySelectorAll(`[name="${input.name}"]`).forEach(item => item.removeAttribute('aria-invalid'));
       form.querySelector(`#${input.name}-error`)!.textContent = '';
@@ -107,7 +114,6 @@ export function setupLeadForm(form: HTMLFormElement) {
     const values = new FormData(form);
     const { data, errors } = validateLead({
       ...Object.fromEntries(values),
-      sources: values.getAll('sources'),
       consent: values.has('consent'),
     });
     const last = index === steps.length - 1;
@@ -150,9 +156,9 @@ export function setupLeadForm(form: HTMLFormElement) {
       steps[index].inert = false;
       form.removeAttribute('aria-busy');
       next.disabled = back.disabled = false;
-      if (index === steps.length - 1) nextLabel.textContent = 'Wyślij';
+      if (index === steps.length - 1) updateForm();
     }
   });
-  updateExtras();
+  updateForm();
   next.disabled = false;
 }

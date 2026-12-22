@@ -16,7 +16,7 @@ import '../styles/global.css';
 const social = await getImage({ src: heatPumps, width: 1200, height: 630, format: 'jpg' });
 const problems = [
   'Pierwszy kontakt następuje zbyt późno.',
-  'Po pierwszej próbie brakuje systematycznego follow-upu.',
+  'Po pierwszej próbie brakuje systematycznego ponownego kontaktu.',
   'Zapytania przepadają, bo nikt nie wrócił do klienta.',
 ];
 ---
@@ -76,13 +76,13 @@ const problems = [
 <style>
   .skip { position: fixed; top: -100px; left: 20px; padding: 16px; background: white; z-index: 3; }
   .skip:focus { top: 12px; }
-  .problems .description { margin-bottom: 24px; }
+  .problems .description { margin-bottom: 12px; }
   .problems strong { color: var(--ink); }
   .problems li {
     position: relative;
-    padding: 18px 0 18px 32px;
+    padding: 12px 0 12px 28px;
     border-top: 1px solid var(--line);
-    font-size: clamp(1rem, 1.25vw, 1.26rem);
+    font-size: 1rem;
     font-weight: 550;
     line-height: 1.5;
     letter-spacing: -.025em;

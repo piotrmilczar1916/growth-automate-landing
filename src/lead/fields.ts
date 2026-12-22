@@ -1,26 +1,25 @@
 export const otherService = 'Inna usługa';
-export const otherSource = 'Inaczej';
 export const unknownBudget = 'Jeszcze nie wiem';
-export const budgetPlaceholder = '[[UZUPEŁNIJ: widełki budżetu]]';
+export const lowestBudget = 'Poniżej 1 500 zł';
+export const unavailable = 'Na razie nie';
 
-// Kolejność od najniższego budżetu. Brak konfiguracji nie oznacza wysokiego budżetu.
-export const budgets = [...new Set<string>(
-  (import.meta.env.PUBLIC_BUDGET_RANGES || '').split('|')
-    .map((value: string) => value.trim())
-    .filter((value: string) => value && !value.startsWith('[[') && value !== unknownBudget),
-)];
 export const serviceTypes = ['Pompy ciepła', 'Klimatyzacja', 'Pompy ciepła i klimatyzacja', otherService];
-export const sources = ['Polecenia', 'Google', 'Reklamy Meta', 'Portale z ofertami', otherSource];
-export const capacity = ['Tak, od razu', 'Tak, w ciągu 1–3 miesięcy', 'Na razie nie'];
+export const volumes = ['Do 3', '4–10', 'Ponad 10'];
+export const capacity = ['Od razu', 'W ciągu 1–3 miesięcy', unavailable];
+export const budgets = [lowestBudget, '1 500–3 000 zł', '3 000–5 000 zł', 'Powyżej 5 000 zł', unknownBudget];
 export const utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const;
 
 export const textFields = [
-  { step: 1, name: 'company', label: 'Nazwa firmy', type: 'text', autocomplete: 'organization', max: 160 },
-  { step: 1, name: 'city', label: 'Miasto lub obszar działania', type: 'text', autocomplete: 'address-level2', max: 160 },
-  { step: 5, name: 'firstName', label: 'Imię', type: 'text', autocomplete: 'given-name', max: 160 },
-  { step: 5, name: 'phone', label: 'Telefon', type: 'tel', autocomplete: 'tel', max: 32 },
-  { step: 5, name: 'email', label: 'E-mail', type: 'email', autocomplete: 'email', max: 254 },
+  { step: 1, name: 'city', label: 'Gdzie montujesz?', type: 'text', autocomplete: 'address-level2', max: 160, placeholder: 'np. Radom i okolice' },
+  { step: 3, name: 'company', label: 'Nazwa firmy', type: 'text', autocomplete: 'organization', max: 160 },
+  { step: 3, name: 'firstName', label: 'Imię', type: 'text', autocomplete: 'given-name', max: 160 },
+  { step: 3, name: 'phone', label: 'Telefon', type: 'tel', autocomplete: 'tel', max: 32 },
+  { step: 3, name: 'email', label: 'E-mail', type: 'email', autocomplete: 'email', max: 254 },
 ] as const;
+
+export function skipCalendar(lead: { capacity: string; budget: string }) {
+  return lead.capacity === unavailable || lead.budget === lowestBudget;
+}
 
 // Ten sam zestaw reguł działa przed przejściem do kolejnego kroku i w API.
 export function validateLead(raw: Record<string, unknown>) {
@@ -39,11 +38,6 @@ export function validateLead(raw: Record<string, unknown>) {
   }
 
   const serviceType = choice('serviceType', serviceTypes);
-  const selected = Array.isArray(raw.sources) ? raw.sources : [];
-  const selectedSources = sources.filter(source => selected.includes(source));
-  if (!selectedSources.length || selectedSources.length !== selected.length) {
-    errors.sources = 'Wybierz co najmniej jedną odpowiedź.';
-  }
   const phone = text('phone', 32).replace(/[\s().-]/g, '');
   if (!errors.phone && !/^\+?[0-9]{9,15}$/.test(phone)) {
     errors.phone = 'Podaj numer telefonu złożony z 9–15 cyfr, opcjonalnie z prefiksem +.';
@@ -55,14 +49,13 @@ export function validateLead(raw: Record<string, unknown>) {
   if (raw.consent !== true) errors.consent = 'Zaznacz zgodę, aby wysłać formularz.';
 
   const data = {
-    company: text('company'),
-    city: text('city'),
     serviceType,
     otherService: serviceType === otherService ? text('otherService') : '',
-    sources: selectedSources,
-    otherSource: selectedSources.includes(otherSource) ? text('otherSource', 160, false) : '',
+    city: text('city'),
+    volume: choice('volume', volumes),
     capacity: choice('capacity', capacity),
-    budget: choice('budget', [...budgets, unknownBudget]),
+    budget: choice('budget', budgets),
+    company: text('company'),
     firstName: text('firstName'),
     phone,
     email,

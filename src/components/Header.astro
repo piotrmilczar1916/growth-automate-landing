@@ -44,8 +44,8 @@ import Booking from './Booking.astro';
     align-items: center;
     justify-content: space-between;
     gap: 10px 14px;
-    min-height: 68px;
-    padding-block: 8px;
+    min-height: 56px;
+    padding-block: 6px;
   }
   .bar :global(.brand) { min-width: 0; flex: 1 1 120px; max-width: calc(100% - 9.5rem); }
   .actions {
@@ -63,6 +63,6 @@ import Booking from './Booking.astro';
     .actions { gap: clamp(6px, 1.5vw, 12px); flex: 1 1 9.5rem; }
   }
   @media (min-width: 960px) {
-    .bar { min-height: clamp(80px, 6.3vw, 94px); }
+    .bar { min-height: 64px; }
   }
 </style>

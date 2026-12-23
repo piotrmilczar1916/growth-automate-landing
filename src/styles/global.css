@@ -18,7 +18,7 @@ body { font-size: 1rem; line-height: 1.5; }
   background: var(--paper);
   color: var(--ink);
   scroll-behavior: smooth;
-  scroll-padding-top: 72px;
+  scroll-padding-top: 60px;
   -webkit-font-smoothing: antialiased;
 }
 * { box-sizing: border-box; }
@@ -115,7 +115,7 @@ h3 { font-size: 1.25rem; letter-spacing: -.035em; font-weight: 680; line-height:
 @keyframes appear { from { transform: translateY(10px); opacity: 0; } to { opacity: 1; transform: none; } }
 
 @media (min-width: 768px) {
-  :root { --gutter: max(4.9vw, 18px); --space: clamp(66px, 7.9vw, 138px); scroll-padding-top: clamp(68px, 6.3vw, 94px); }
+  :root { --gutter: max(4.9vw, 18px); --space: clamp(66px, 7.9vw, 138px); scroll-padding-top: 68px; }
   .split { gap: 36px; }
   h2 { font-size: clamp(1.9rem, 3.3vw, 3.55rem); letter-spacing: -.055em; line-height: 1.12; }
   h3 { font-size: clamp(1.28rem, 1.65vw, 1.8rem); }

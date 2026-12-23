@@ -52,8 +52,6 @@ import heatPump from '../images/pompa-ogrod.jpg';
       <li><button type="button"><time>19:46</time><span><strong>Masz oględziny w&nbsp;kalendarzu</strong><em>Klientka dostaje potwierdzenie i&nbsp;przypomnienie.</em></span></button></li>
     </ol>
     <div class="jd-track" aria-hidden="true"></div>
-
-    <div class="jd-foot"><span>Przykład, dane są fikcyjne.</span><button type="button" class="jd-again" hidden>Obejrzyj jeszcze raz</button></div>
   </div>
 </section>
 <style is:global>
@@ -115,9 +113,7 @@ import heatPump from '../images/pompa-ogrod.jpg';
   .jd-steps strong{display:block;font-size:17px;line-height:24px;font-weight:660;letter-spacing:-.01em}
   .jd-steps em{display:block;margin-top:2px;font-style:normal;font-size:15px;line-height:1.45;color:var(--jd-muted)}
   .jd-steps .on time{color:var(--jd-accent-ink);font-weight:650}
-  .jd-steps button:focus-visible,.jd-again:focus-visible{outline:2px solid var(--jd-ink);outline-offset:3px;border-radius:4px}
-  .jd-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;font-size:14px;color:var(--jd-muted)}
-  .jd-again{min-height:44px;padding:0;border:0;background:none;color:var(--jd-ink);font:inherit;font-weight:620;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+  .jd-steps button:focus-visible{outline:2px solid var(--jd-ink);outline-offset:3px;border-radius:4px}
   .jd-track{display:none}
 
   @media (max-width:899px){
@@ -137,7 +133,6 @@ import heatPump from '../images/pompa-ogrod.jpg';
     .jd-days .wide,.jd-cols .wide{display:block}
     .jd-steps button{padding:16px 0 16px 20px;grid-template-columns:64px 1fr}
     .jd-steps strong{font-size:19px}
-    .jd-foot{grid-column:1}
   }
   @media (prefers-reduced-motion:reduce){.jd *,.jd *::after{transition:none!important}}
 </style>
@@ -145,12 +140,10 @@ import heatPump from '../images/pompa-ogrod.jpg';
   {
     const root = document.querySelector('.jd');
     const steps = [...root.querySelectorAll('.jd-steps li')];
-    const again = root.querySelector('.jd-again');
     const slot = root.querySelector('.slot');
     const block = root.querySelector('.jd-new');
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const ease = 'cubic-bezier(.22,.8,.3,1)';
-    const hold = [0, 2400, 3400, 2600];
     const stacked = matchMedia('(max-width: 899px)');
     const stage = root.querySelector('.jd-stage');
     let timers = [], flight, frame = 0, current = 0, held = false;
@@ -185,12 +178,6 @@ import heatPump from '../images/pompa-ogrod.jpg';
       if (!calm && n === 2) root.querySelector('.jd-ok').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, delay: 320, fill: 'backwards' });
       if (!calm && n === 3) later(() => slot.classList.add('picked'), 220);
       if (!calm && n === 4 && before === '3') fly();
-      if (n === 4) again.hidden = false;
-    }
-
-    function play(n = 1) {
-      show(n);
-      if (n < 4) later(() => play(n + 1), hold[n]);
     }
 
     function stepFromScroll() {
@@ -232,7 +219,6 @@ import heatPump from '../images/pompa-ogrod.jpg';
       current = i + 1;
       show(i + 1);
     }));
-    again.addEventListener('click', () => { stop(); held = true; play(); });
 
     const list = root.querySelector('.jd-steps');
     const syncSteps = () => list.toggleAttribute('inert', stacked.matches);

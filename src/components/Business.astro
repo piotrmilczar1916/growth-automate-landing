@@ -4,19 +4,21 @@ import installers from '../images/montaz-pompy.jpg';
 import Icon from './Icon.astro';
 
 const fit = [
-  'Masz ekipę i miejsce na dodatkowe montaże.',
-  'Działasz na określonym obszarze.',
-  'Możesz wydać na reklamy min. 1 500 zł miesięcznie, płacone bezpośrednio do Meta.',
-  'Ktoś w firmie może szybko oddzwonić do klienta.',
+  'Masz własne ekipy montażowe i możesz przyjąć więcej zleceń.',
+  'Działasz od lat i masz realizacje, które możesz pokazać.',
+  'Większość klientów masz z poleceń i chcesz drugiego, regularnego źródła.',
+  'Albo już się reklamujesz, ale zapytania przepadają, zanim ktoś się nimi zajmie.',
 ];
 ---
 <section id="dla-kogo" class="wrap split block">
   <div class="reveal reveal--left">
     <p class="label">Dla kogo</p>
-    <h2>Dla firm, które montują pompy ciepła i&nbsp;klimatyzację</h2>
+    <h2>Masz ekipy i&nbsp;dobre realizacje. Brakuje stałego dopływu zapytań.</h2>
+    <p class="description">Pracujemy z firmami, które montują u&nbsp;właścicieli domów i&nbsp;mieszkań: pompy ciepła, klimatyzację, rekuperację, wentylację i&nbsp;nowe ogrzewanie.</p>
     <ul>
       {fit.map(item => <li><Icon name="check" size={19}/>{item}</li>)}
     </ul>
+    <p class="need"><strong>Na start potrzebujesz:</strong> min. 1&nbsp;500&nbsp;zł miesięcznie na reklamy i&nbsp;osoby, która szybko oddzwoni do klienta.</p>
   </div>
   <div class="photo reveal reveal--right">
     <Picture src={installers} formats={['avif', 'webp']} widths={[375, 750, 819]} sizes="(min-width: 960px) 41vw, 92vw"
@@ -24,22 +26,38 @@ const fit = [
   </div>
 </section>
 <style>
-  #dla-kogo { border-top: 1px solid var(--line); }
+  #dla-kogo { border-top: 1px solid var(--line); align-items: start; }
+  .description { margin-top: 12px; }
   ul { margin-top: 16px; }
   ul li {
     display: flex; align-items: flex-start; gap: 12px; font-weight: 590; font-size: 1rem;
     padding: 8px 0; border-bottom: 1px solid var(--line); letter-spacing: -.018em; line-height: 1.4;
   }
   ul :global(svg) { color: var(--rust); margin-top: 3px; }
-  .photo { height: 360px; }
-  .photo :global(picture), .photo :global(img) { display: block; width: 100%; height: 360px; }
+  ul li:last-child { border-bottom: 0; }
+  .need {
+    margin-top: 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 1rem;
+    line-height: 1.45;
+    letter-spacing: -.018em;
+    font-weight: 485;
+    color: var(--muted);
+  }
+  .need strong { font-weight: 720; color: var(--ink); }
+  .photo { height: 200px; }
+  .photo :global(picture), .photo :global(img) { display: block; width: 100%; height: 200px; }
   .photo :global(img) { object-fit: cover; border-radius: 16px; object-position: 50% 42%; }
   @media (min-width: 768px) {
     ul li { padding: 14px 0; }
     .photo, .photo :global(picture), .photo :global(img) { height: min(78vw, 600px); }
   }
   @media (min-width: 960px) {
-    .photo { height: min(36vw, 540px); }
-    .photo :global(picture), .photo :global(img) { height: 100%; }
+    #dla-kogo { align-items: stretch; }
+    .photo { position: relative; height: auto; min-height: 0; align-self: stretch; }
+    .photo :global(picture), .photo :global(img) {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+    }
   }
 </style>

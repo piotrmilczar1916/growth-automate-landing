@@ -1,0 +1,250 @@
+---
+import { Picture } from 'astro:assets';
+import heatPump from '../images/pompa-ogrod.jpg';
+---
+<!-- Sekcja „Jak działamy”. Samodzielna: style, HTML i skrypt bez zależności. -->
+<section class="jd" id="jak-dzialamy" aria-labelledby="jd-title">
+  <h2 id="jd-title">Od reklamy do&nbsp;oględzin w&nbsp;Twoim kalendarzu</h2>
+  <p class="jd-lead">Tak może wyglądać droga jednego zapytania.</p>
+
+  <div class="jd-body">
+    <div class="jd-stage" aria-hidden="true">
+      <div class="jd-cal">
+        <div class="jd-days"><span></span><span class="wide">Pon.</span><span class="wide">Wt.</span><span>Śr.</span><span>Czw.</span><span>Pt.</span></div>
+        <div class="jd-cols">
+          <div class="jd-hours"><span style="top:0">8:00</span><span style="top:25%">10:00</span><span style="top:50%">12:00</span><span style="top:75%">14:00</span></div>
+          <div class="jd-col wide"><div class="jd-ev" style="top:1%;height:73%">Montaż<small>Piaseczno</small></div></div>
+          <div class="jd-col wide"><div class="jd-ev" style="top:1%;height:48%">Montaż<small>Piaseczno</small></div><div class="jd-ev" style="top:63%;height:24%">Serwis<small>Pruszków</small></div></div>
+          <div class="jd-col"><div class="jd-ev" style="top:1%;height:23%">Serwis<small>Błonie</small></div><div class="jd-ev" style="top:50.5%;height:48%">Montaż<small>Milanówek</small></div></div>
+          <div class="jd-col"><div class="jd-ev" style="top:1%;height:60%">Montaż<small>Milanówek</small></div><div class="jd-ev jd-new" style="top:75.5%;height:14%"><span>Oględziny<small>Anna K.</small></span></div></div>
+          <div class="jd-col"><div class="jd-ev" style="top:26%;height:60%">Montaż<small>Żyrardów</small></div></div>
+        </div>
+      </div>
+
+      <div class="jd-card c1">
+        <p class="jd-from">Twoja firma · Sponsorowane</p>
+        <Picture src={heatPump} formats={['avif', 'webp']} widths={[660, 820]} sizes="330px" alt="" width={820} height={547} loading="lazy" decoding="async" />
+        <div class="jd-cta"><span>Montaż pompy ciepła<small>Gwarancja 7 lat<br>Gotowe w&nbsp;2 dni</small></span><i>Zapytaj</i></div>
+      </div>
+
+      <div class="jd-card c2">
+        <p class="jd-from">Nowe zapytanie · Pompa ciepła</p>
+        <b>Anna Kowalska</b>
+        <dl>
+          <div><dt>Budynek</dt><dd>Dom jednorodzinny</dd><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <div><dt>Miejsce</dt><dd>Grodzisk Mazowiecki</dd><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <div><dt>Termin</dt><dd>W ciągu 3 miesięcy</dd><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        </dl>
+        <p class="jd-ok">Spełnia Twoje kryteria</p>
+      </div>
+
+      <div class="jd-card c3">
+        <p class="jd-from">SMS do klientki</p>
+        <p class="jd-sms">Dzień dobry, Pani Anno! Kiedy możemy przyjechać na oględziny?</p>
+        <div class="jd-slots"><span>Środa, 10:00</span><span class="slot">Czwartek, 14:00</span><span>Piątek, 8:00</span></div>
+      </div>
+    </div>
+
+    <ol class="jd-steps">
+      <li><button type="button"><time>19:41</time><span><strong>Anna widzi Twoją reklamę</strong><em>Promuje jedną usługę i&nbsp;mówi o&nbsp;Twojej ofercie, gwarancji i&nbsp;korzyściach.</em></span></button></li>
+      <li><button type="button"><time>19:43</time><span><strong>Odpowiada na kilka pytań</strong><em>Zapytanie pasuje, więc od razu dostajesz SMS-a i&nbsp;e-mail.</em></span></button></li>
+      <li><button type="button"><time>19:44</time><span><strong>Wybiera termin z&nbsp;linku</strong><em>Widzi tylko wolne godziny. Jeśli woli telefon, dostajesz jej numer i&nbsp;dzwonisz.</em></span></button></li>
+      <li><button type="button"><time>19:46</time><span><strong>Masz oględziny w&nbsp;kalendarzu</strong><em>Klientka dostaje potwierdzenie i&nbsp;przypomnienie.</em></span></button></li>
+    </ol>
+    <div class="jd-track" aria-hidden="true"></div>
+
+    <div class="jd-foot"><span>Przykład, dane są fikcyjne.</span><button type="button" class="jd-again" hidden>Obejrzyj jeszcze raz</button></div>
+  </div>
+</section>
+<style is:global>
+  .jd{--jd-ink:#151513;--jd-muted:#5c5c55;--jd-line:#e2e2da;--jd-bg:#fafaf5;--jd-accent:var(--orange, #ff651f);--jd-accent-ink:#b8430a;--jd-ok:#1c6b47;--jd-ease:cubic-bezier(.22,.8,.3,1);
+    position:relative;max-width:1200px;margin:0 auto;padding:0 18px 56px;padding-top:calc(var(--space) + 1.25rem + .45 * 1.5rem);color:var(--jd-ink);font-family:inherit}
+  .jd *{box-sizing:border-box;margin:0;min-width:0}
+  .jd h2{max-width:17em;text-wrap:balance}
+  .jd-lead{margin-top:12px;color:var(--jd-muted);font-size:16px;line-height:1.5}
+  .jd-body{display:grid;gap:20px;margin-top:24px}
+
+  /* Scena: tydzień firmy */
+  .jd-stage{position:relative;height:404px;overflow:hidden;background:#fff;border:1px solid var(--jd-line);border-radius:16px}
+  .jd-cal{position:absolute;inset:0;display:grid;grid-template-rows:44px 1fr;transition:opacity .32s var(--jd-ease)}
+  .jd:not([data-step="4"]) .jd-cal{opacity:.38}
+  .jd-days,.jd-cols{display:grid;grid-template-columns:44px repeat(3,minmax(0,1fr))}
+  .jd-days{align-items:center;border-bottom:1px solid var(--jd-line);font-size:14px;font-weight:600}
+  .jd-days span{padding-left:8px}
+  .jd-days .wide,.jd-cols .wide{display:none}
+  .jd-hours{position:relative;font-size:12px;color:var(--jd-muted);font-variant-numeric:tabular-nums}
+  .jd-hours span{position:absolute;right:8px;transform:translateY(4px)}
+  .jd-col{position:relative;border-left:1px solid var(--jd-line);background:repeating-linear-gradient(to bottom,transparent 0 calc(12.5% - 1px),#eeeee7 calc(12.5% - 1px) 12.5%)}
+  .jd-ev{position:absolute;left:4px;right:4px;overflow:hidden;padding:7px 8px;border-radius:7px;background:#ecece4;color:#4b4b45;font-size:13px;line-height:1.3;font-weight:560}
+  .jd-ev small{display:block;font-size:12px;font-weight:450}
+  .jd-new{z-index:3;padding:5px 8px;background:var(--jd-accent);color:var(--jd-ink);font-weight:680;transform-origin:0 0;visibility:hidden}
+  .jd-new small{font-weight:600}
+  .jd-new span{display:block;transition:opacity .25s}
+  .jd[data-step="4"] .jd-new{visibility:visible}
+  .jd-new.fly span{opacity:0}
+
+  /* Karty nad kalendarzem */
+  .jd-card{position:absolute;z-index:2;left:50%;top:50%;width:min(330px,calc(100% - 32px));padding:14px;background:#fff;border:1px solid #d9d9d0;border-radius:14px;box-shadow:0 10px 30px rgb(21 21 19/.12);
+    opacity:0;visibility:hidden;transform:translate(-50%,calc(-50% + 18px));transition:opacity .22s,transform .32s var(--jd-ease),visibility 0s .32s}
+  .jd[data-step="1"] .c1,.jd[data-step="2"] .c2,.jd[data-step="3"] .c3{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition-delay:0s}
+  .jd-from{font-size:14px;color:var(--jd-muted)}
+  .jd-card b{display:block;margin-top:2px;font-size:17px;font-weight:680;letter-spacing:-.01em}
+  .c1 picture{display:block;width:100%;margin:12px 0}
+  .c1 img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin:0;border-radius:8px}
+  .jd-cta{display:flex;gap:12px;justify-content:space-between;align-items:center;font-size:15px;font-weight:650}
+  .jd-cta small{display:block;margin-top:3px;font-size:14px;line-height:1.4;font-weight:500;color:var(--jd-muted)}
+  .jd-cta i{flex:none;font-style:normal;padding:9px 14px;border-radius:8px;background:var(--jd-ink);color:#fff}
+  .c2 dl{margin-top:12px}
+  .c2 dl div{display:grid;grid-template-columns:1fr 22px;align-items:center;padding:10px 0;border-top:1px solid var(--jd-line)}
+  .c2 dt{font-size:14px;color:var(--jd-muted)}
+  .c2 dd{grid-column:1;font-size:16px;font-weight:620}
+  .c2 svg{grid-column:2;grid-row:1/3;width:22px;height:22px;fill:none;stroke:var(--jd-ok);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24}
+  .jd-ok{margin-top:4px;padding:10px 12px;border-radius:8px;background:#e3f3ea;color:var(--jd-ok);font-size:15px;font-weight:650}
+  .jd-sms{margin-top:12px;padding:12px 14px;border-radius:14px 14px 14px 4px;background:#f0f0e9;font-size:16px;line-height:1.45}
+  .jd-slots{display:grid;gap:8px;margin-top:12px}
+  .jd-slots span{padding:11px 14px;border:1px solid var(--jd-line);border-radius:9px;font-size:16px;font-weight:600;transition:background-color .25s,border-color .25s}
+  .jd .picked{background:var(--jd-accent);border-color:var(--jd-accent)}
+
+  /* Kroki */
+  .jd-steps{list-style:none;padding:0;align-self:center}
+  .jd-steps button{position:relative;display:grid;grid-template-columns:58px 1fr;width:100%;padding:12px 0 12px 16px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+  .jd-steps button::before,.jd-steps button::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--jd-line)}
+  .jd-steps button::after{background:var(--jd-accent);transform:scaleY(0);transform-origin:top;transition:transform .5s var(--jd-ease)}
+  .jd-steps .done button::after{transform:none}
+  .jd-steps time{font-size:15px;line-height:24px;color:var(--jd-muted);font-variant-numeric:tabular-nums}
+  .jd-steps strong{display:block;font-size:17px;line-height:24px;font-weight:660;letter-spacing:-.01em}
+  .jd-steps em{display:block;margin-top:2px;font-style:normal;font-size:15px;line-height:1.45;color:var(--jd-muted)}
+  .jd-steps .on time{color:var(--jd-accent-ink);font-weight:650}
+  .jd-steps button:focus-visible,.jd-again:focus-visible{outline:2px solid var(--jd-ink);outline-offset:3px;border-radius:4px}
+  .jd-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;font-size:14px;color:var(--jd-muted)}
+  .jd-again{min-height:44px;padding:0;border:0;background:none;color:var(--jd-ink);font:inherit;font-weight:620;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+  .jd-track{display:none}
+
+  @media (max-width:899px){
+    .jd-stage{position:sticky;top:68px;z-index:2}
+    .jd-steps{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+    .jd-track{display:block;height:92vh}
+  }
+  @media (min-width:768px){
+    .jd{padding-top:calc(var(--space) + 1.25rem + .45 * clamp(1.9rem, 3.3vw, 3.55rem))}
+  }
+  @media (min-width:900px){
+    .jd{padding-bottom:104px;padding-inline:24px}
+    .jd-body{grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:20px 56px;margin-top:40px;min-height:780px}
+    .jd-stage{position:sticky;top:100px;align-self:start;height:520px}
+    .jd-steps{position:sticky;top:128px;align-self:start}
+    .jd-days,.jd-cols{grid-template-columns:56px repeat(5,minmax(0,1fr))}
+    .jd-days .wide,.jd-cols .wide{display:block}
+    .jd-steps button{padding:16px 0 16px 20px;grid-template-columns:64px 1fr}
+    .jd-steps strong{font-size:19px}
+    .jd-foot{grid-column:1}
+  }
+  @media (prefers-reduced-motion:reduce){.jd *,.jd *::after{transition:none!important}}
+</style>
+<script>
+  {
+    const root = document.querySelector('.jd');
+    const steps = [...root.querySelectorAll('.jd-steps li')];
+    const again = root.querySelector('.jd-again');
+    const slot = root.querySelector('.slot');
+    const block = root.querySelector('.jd-new');
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ease = 'cubic-bezier(.22,.8,.3,1)';
+    const hold = [0, 2400, 3400, 2600];
+    const stacked = matchMedia('(max-width: 899px)');
+    const stage = root.querySelector('.jd-stage');
+    let timers = [], flight, frame = 0, current = 0, held = false;
+
+    const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+    const stop = () => { timers.forEach(clearTimeout); timers = []; };
+
+    // Wybrany termin przelatuje z SMS-a w wolne miejsce w kalendarzu
+    function fly() {
+      const a = slot.getBoundingClientRect(), b = block.getBoundingClientRect();
+      block.classList.add('fly');
+      flight = block.animate(
+        [{ transform: `translate(${a.left - b.left}px,${a.top - b.top}px) scale(${a.width / b.width},${a.height / b.height})` }, { transform: 'none' }],
+        { duration: 520, easing: ease }
+      );
+      flight.onfinish = () => block.classList.remove('fly');
+    }
+
+    function show(n) {
+      const before = root.dataset.step;
+      flight?.cancel();
+      block.classList.remove('fly');
+      root.dataset.step = n;
+      steps.forEach((li, i) => {
+        li.classList.toggle('done', i < n);
+        li.classList.toggle('on', i === n - 1);
+        li.firstElementChild.setAttribute('aria-current', i === n - 1 ? 'step' : 'false');
+      });
+      slot.classList.toggle('picked', n === 4 || (n === 3 && calm));
+      if (!calm && n === 2) root.querySelectorAll('.c2 svg').forEach((s, i) =>
+        s.animate([{ strokeDashoffset: 24 }, { strokeDashoffset: 0 }], { duration: 200, delay: 40 + i * 90, fill: 'backwards', easing: 'ease-out' }));
+      if (!calm && n === 2) root.querySelector('.jd-ok').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, delay: 320, fill: 'backwards' });
+      if (!calm && n === 3) later(() => slot.classList.add('picked'), 220);
+      if (!calm && n === 4 && before === '3') fly();
+      if (n === 4) again.hidden = false;
+    }
+
+    function play(n = 1) {
+      show(n);
+      if (n < 4) later(() => play(n + 1), hold[n]);
+    }
+
+    function stepFromScroll() {
+      if (stacked.matches) {
+        const stageBox = stage.getBoundingClientRect();
+        if (stageBox.top > 80) return 1;
+        const track = root.querySelector('.jd-track').getBoundingClientRect();
+        const span = Math.max(1, track.height);
+        const p = (stageBox.bottom - track.top) / span;
+        if (p < .2) return 1;
+        if (p < .46) return 2;
+        if (p < .72) return 3;
+        return 4;
+      }
+      const bodyTop = root.querySelector('.jd-body').getBoundingClientRect().top;
+      if (bodyTop > 120) return 1;
+      if (bodyTop > -20) return 2;
+      if (bodyTop > -140) return 3;
+      return 4;
+    }
+
+    function aim() {
+      if (held) return;
+      const n = stepFromScroll();
+      if (n === current) return;
+      stop();
+      current = n;
+      show(n);
+    }
+
+    function onScroll() {
+      if (frame) return;
+      frame = requestAnimationFrame(() => { frame = 0; aim(); });
+    }
+
+    steps.forEach((li, i) => li.firstElementChild.addEventListener('click', () => {
+      stop();
+      held = true;
+      current = i + 1;
+      show(i + 1);
+    }));
+    again.addEventListener('click', () => { stop(); held = true; play(); });
+
+    const list = root.querySelector('.jd-steps');
+    const syncSteps = () => list.toggleAttribute('inert', stacked.matches);
+    stacked.addEventListener('change', syncSteps);
+    syncSteps();
+
+    if (calm) { current = 4; show(4); }
+    else {
+      current = 1;
+      show(1);
+      addEventListener('scroll', () => { held = false; onScroll(); }, { passive: true });
+      aim();
+    }
+  }
+</script>

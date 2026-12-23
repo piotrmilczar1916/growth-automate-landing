@@ -1,0 +1,162 @@
+<!-- Sekcja „Jak zaczynamy współpracę”. Samodzielna: style, HTML i skrypt bez zależności. -->
+<section class="jz" id="wspolpraca" aria-labelledby="jz-title">
+  <div class="jz-head">
+    <h2 id="jz-title">Jak zaczynamy współpracę</h2>
+    <p class="jz-lead">Od zgłoszenia do&nbsp;działającego systemu.</p>
+  </div>
+
+  <div class="jz-run">
+    <svg class="jz-pipe" aria-hidden="true"><path class="p-out"/><path class="p-in"/><path class="p-hot" pathLength="1"/></svg>
+    <ol class="jz-list">
+      <li>
+        <span class="jz-node" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/></svg></span>
+        <div class="jz-text"><h3>Wysyłasz zgłoszenie</h3><p>Wypełniasz krótki formularz. Oddzwaniamy, żeby ustalić termin rozmowy.</p></div>
+      </li>
+      <li>
+        <span class="jz-node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v11H11l-4.500 3.500v-3.500H4z"/><path d="M8.500 11h7"/></svg></span>
+        <div class="jz-text"><h3>Rozmawiamy 20 minut online</h3><p>Wybieramy usługę na&nbsp;start. Pytamy o&nbsp;ofertę, gwarancję i&nbsp;to, za&nbsp;co klienci wybierają właśnie Ciebie.</p></div>
+      </li>
+      <li>
+        <span class="jz-node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.500h8l4.500 4.500v12.500H6z"/><path d="M9 14.500l2.200 2.200 4.300-4.500"/></svg></span>
+        <div class="jz-text"><h3>Dostajesz konkretną propozycję</h3><p>Kampania na wybraną usługę, kryteria zapytań, stała cena miesięczna i&nbsp;obszar na wyłączność.</p></div>
+      </li>
+      <li>
+        <span class="jz-node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10v4.500h3.500L16 19V5.500L7.500 10z"/><path d="M19 9.500c1.200 1.500 1.200 4 0 5.500M8.500 14.500V19"/></svg></span>
+        <div class="jz-text"><h3>Ruszają reklamy i&nbsp;cały system</h3><p>Reklamy pod Twoją ofertę, formularz, powiadomienia, SMS-y i&nbsp;kalendarz. Przed startem testujemy całość.</p></div>
+      </li>
+    </ol>
+    <div class="jz-end">
+      <div class="jz-rad" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i></div>
+      <a class="jz-cta" href="#formularz">Umów rozmowę</a>
+    </div>
+  </div>
+</section>
+<style is:global>
+  .jz{--jz-ink:#151513;--jz-muted:#5c5c55;--jz-line:#d2d2c8;--jz-bg:#fafaf5;--jz-accent:var(--orange, #ff651f);--jz-node:48px;
+    max-width:1200px;margin:0 auto;padding:0 18px 56px;padding-top:calc(var(--space) + 1.25rem + .45 * 1.5rem);color:var(--jz-ink);font-family:inherit}
+  .jz *{box-sizing:border-box;margin:0;min-width:0}
+  .jz h2{text-wrap:balance}
+  .jz-lead{margin-top:12px;color:var(--jz-muted);font-size:16px;line-height:1.5}
+  .jz-run{position:relative;margin-top:28px}
+  .jz-pipe{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+  .jz-pipe path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .p-out{stroke:var(--jz-line);stroke-width:14}
+  .p-in{stroke:#f1f1ea;stroke-width:10}
+  .p-hot{stroke:var(--jz-accent);stroke-width:10;stroke-dasharray:1 2;stroke-dashoffset:0}
+  .jz-list{position:relative;list-style:none;padding:0}
+  .jz-list li{display:grid;grid-template-columns:var(--jz-node) 1fr;gap:18px;padding-bottom:36px}
+  .jz-node{display:grid;place-items:center;width:var(--jz-node);height:var(--jz-node);border:2px solid var(--jz-line);border-radius:50%;background:#fff;transition:background-color .35s,border-color .35s}
+  .jz-node svg{width:22px;height:22px;fill:none;stroke:var(--jz-ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .jz-list h3{font-size:19px;line-height:1.3;font-weight:660;letter-spacing:-.015em;padding-top:2px}
+  .jz-list p{margin-top:4px;font-size:16px;line-height:1.5;color:var(--jz-muted);max-width:30em}
+  .jz-text{transition:opacity .4s}
+  .jz.live li:not(.hot) .jz-text{opacity:.5}
+  .hot .jz-node{background:var(--jz-accent);border-color:var(--jz-accent)}
+  .jz-end{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px;padding-left:calc(var(--jz-node) + 18px)}
+  .jz-rad{display:flex;gap:4px;position:relative}
+  .jz-rad::before,.jz-rad::after{content:"";position:absolute;left:0;right:0;height:8px;background:var(--jz-line);transition:background-color .5s .3s}
+  .jz-rad::before{top:12px}.jz-rad::after{bottom:12px}
+  .jz-rad i{position:relative;z-index:1;width:17px;height:84px;border-radius:8px;border:2px solid var(--jz-line);background:#fff;transition:background-color .5s,border-color .5s;transition-delay:calc(var(--i)*90ms)}
+  .warm .jz-rad i{background:var(--jz-accent);border-color:var(--jz-accent)}
+  .warm .jz-rad::before,.warm .jz-rad::after{background:var(--jz-accent)}
+  .jz-cta{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:26px;background:var(--jz-accent);color:var(--jz-ink);font-size:16px;font-weight:680;text-decoration:none;white-space:nowrap}
+  .jz-cta:hover{background:#ff7a3d}
+  .jz-cta:focus-visible{outline:2px solid var(--jz-ink);outline-offset:3px}
+
+  @media (min-width:768px){
+    .jz{padding-top:calc(var(--space) + 1.25rem + .45 * clamp(1.9rem, 3.3vw, 3.55rem))}
+  }
+  @media (min-width:900px){
+    .jz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:64px;padding-bottom:104px;padding-inline:24px}
+    .jz-head{position:sticky;top:120px;align-self:start}
+    .jz-run{margin-top:0}
+    .jz-list li{grid-template-columns:136px 1fr;gap:28px;min-height:158px;padding-bottom:0}
+    .jz-list li:nth-child(even) .jz-node{justify-self:end}
+    .jz-list h3{font-size:22px}
+    .jz-list p{font-size:17px}
+    .jz-end{padding-left:164px}
+  }
+  @media (prefers-reduced-motion:reduce){.jz *,.jz *::before,.jz *::after{transition:none!important}}
+</style>
+<script>
+  {
+    const root = document.querySelector('.jz');
+    const run = root.querySelector('.jz-run');
+    const paths = [...root.querySelectorAll('.jz-pipe path')];
+    const hot = root.querySelector('.p-hot');
+    const items = [...root.querySelectorAll('.jz-list li')];
+    const rad = root.querySelector('.jz-rad');
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let total = 1, marks = [], samples = [], now = 0, frame = 0;
+
+    // Rura prowadzona pod kątem prostym przez środki kółek aż do grzejnika
+    function layout() {
+      const o = run.getBoundingClientRect();
+      const pts = items.map(li => {
+        const r = li.querySelector('.jz-node').getBoundingClientRect();
+        return [r.left - o.left + r.width / 2, r.top - o.top + r.height / 2];
+      });
+      const r = rad.getBoundingClientRect();
+      const end = [r.left - o.left, r.top - o.top + 16];
+      const c = 18;
+      let d = `M${pts[0]}`;
+      const lengths = [0];
+      const measure = () => { hot.setAttribute('d', d); return hot.getTotalLength(); };
+      for (let i = 1; i < pts.length; i++) {
+        const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], dx = x1 - x0;
+        if (Math.abs(dx) < 2 * c) d += `L${x1} ${y1}`;
+        else {
+          const m = (y0 + y1) / 2 + 16, s = Math.sign(dx);
+          d += `L${x0} ${m - c}Q${x0} ${m} ${x0 + s * c} ${m}L${x1 - s * c} ${m}Q${x1} ${m} ${x1} ${m + c}L${x1} ${y1}`;
+        }
+        lengths.push(measure());
+      }
+      const [x] = pts[pts.length - 1], s = Math.sign(end[0] - x);
+      d += `L${x} ${end[1] - c}Q${x} ${end[1]} ${x + s * c} ${end[1]}L${end[0]} ${end[1]}`;
+      paths.forEach(p => p.setAttribute('d', d));
+      total = hot.getTotalLength();
+      marks = lengths.map(l => l / total);
+      samples = Array.from({ length: 81 }, (_, i) => hot.getPointAtLength(total * i / 80).y);
+      paint();
+    }
+
+    function paint() {
+      hot.style.strokeDasharray = `${now} 2`;
+      hot.style.visibility = now > .002 ? 'visible' : 'hidden';
+      items.forEach((li, i) => li.classList.toggle('hot', now > 0 && now >= marks[i] - .015));
+      root.classList.toggle('warm', now > .985);
+    }
+
+    // Ciepło stoi na linii 70% ekranu i jedzie razem ze scrollem, także w górę
+    function progressAt(y) {
+      if (!samples.length || y <= samples[0]) return y > (samples[0] ?? 0) ? .004 : 0;
+      if (y >= samples[samples.length - 1]) return 1;
+      let i = 0;
+      while (i < samples.length - 1 && samples[i + 1] <= y) i++;
+      const span = samples[i + 1] - samples[i];
+      const t = span > 0 ? (y - samples[i]) / span : 1;
+      return (i + Math.min(1, Math.max(0, t))) / (samples.length - 1);
+    }
+
+    function aim() {
+      const y = innerHeight * .7 - run.getBoundingClientRect().top;
+      const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+      now = bottom ? 1 : progressAt(y);
+      paint();
+    }
+
+    function onScroll() {
+      if (frame) return;
+      frame = requestAnimationFrame(() => { frame = 0; aim(); });
+    }
+
+    if (calm) { now = 1; paint(); }
+    else {
+      root.classList.add('live');
+      addEventListener('scroll', onScroll, { passive: true });
+      aim();
+    }
+    const sizes = new ResizeObserver(() => { layout(); if (!calm) aim(); });
+    sizes.observe(run);
+  }
+</script>

@@ -31,12 +31,13 @@ const benefits = [
 <style>
   #pilotaz {
     border-top: 1px solid var(--line);
-    scroll-margin-top: clamp(76px, 7vw, 100px);
+    padding-top: max(8px, calc(var(--space) - 23px));
   }
   .panel {
     display: grid;
     gap: 20px;
     padding: 22px 18px;
+    padding-top: 22px;
     border: 1px solid var(--line);
     border-radius: 16px;
     background: color-mix(in srgb, var(--paper) 72%, white);
@@ -63,9 +64,11 @@ const benefits = [
     .aside :global(.button) { width: fit-content; }
   }
   @media (min-width: 768px) {
+    #pilotaz { padding-top: max(12px, calc(var(--space) - clamp(26px, 4vw, 44px) - 1px)); }
     .panel { gap: clamp(28px, 4vw, 40px); padding: clamp(26px, 4vw, 44px); }
   }
   @media (min-width: 960px) {
+    #pilotaz { padding-top: max(16px, calc(var(--space) - clamp(32px, 3.5vw, 48px) - 1px)); }
     .panel {
       grid-template-columns: 1.05fr 0.95fr;
       align-items: start;

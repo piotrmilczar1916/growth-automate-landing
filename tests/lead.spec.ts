@@ -51,7 +51,7 @@ for (const scenario of ['empty', 'contact', 'calendar', 'prefill']) {
       await page.goto(`${base}/polityka-prywatnosci`);
       await page.goto(base);
       await expect(page.getByRole('heading', { name: 'Umów 20-minutową rozmowę online' })).toBeVisible();
-      await expect(page.locator('#jak-dzialamy article')).toHaveCount(3);
+      await expect(page.locator('#jak-dzialamy .jd-steps button')).toHaveCount(4);
       await expect(page.locator('#kontakt a[href="#formularz"]')).toHaveCount(1);
       const headerCta = page.locator('header a[href="#formularz"]');
       if (await headerCta.isVisible()) await headerCta.click();

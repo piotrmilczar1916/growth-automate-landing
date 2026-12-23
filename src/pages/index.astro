@@ -78,6 +78,7 @@ const problems = [
 <style>
   .skip { position: fixed; top: -100px; left: 20px; padding: 16px; background: white; z-index: 3; }
   .skip:focus { top: 12px; }
+  .problems { padding-bottom: 0; }
   .problems .description { margin-bottom: 12px; }
   .problems li {
     position: relative;
@@ -90,4 +91,9 @@ const problems = [
   }
   .problems li:last-child { border-bottom: 1px solid var(--line); }
   .problems li::before { content: ''; position: absolute; top: calc(18px + .75em); left: 0; height: 2px; width: 14px; background: var(--orange); }
+  @media (min-width: 768px) {
+    .problems {
+      padding-bottom: max(0px, calc((2 * var(--space) - (var(--space) + 1.25rem + .45 * clamp(1.9rem, 3.3vw, 3.55rem))) / 3));
+    }
+  }
 </style>

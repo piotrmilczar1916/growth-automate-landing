@@ -10,41 +10,35 @@ const benefits = [
 ];
 ---
 <section id="pilotaz" class="wrap block" aria-labelledby="pilot-title">
+  <div class="intro reveal reveal--left">
+    <p class="label">Pilotaż</p>
+    <h2 id="pilot-title">Szukamy 3 firm HVAC do&nbsp;pilotażu</h2>
+    <p class="description">
+      Uruchamiamy system z maksymalnie trzema firmami. W zamian za niższą cenę prosimy o zgodę na pokazanie uzgodnionych wyników.
+    </p>
+  </div>
   <div class="panel reveal">
-    <div class="intro">
-      <p class="label">Pilotaż</p>
-      <h2 id="pilot-title">Szukamy 3 firm HVAC do&nbsp;pilotażu</h2>
-      <p class="description">
-        Uruchamiamy system z maksymalnie trzema firmami. W zamian za niższą cenę prosimy o zgodę na pokazanie uzgodnionych wyników.
-      </p>
-    </div>
-    <div class="aside">
-      <ul class="reveal-stagger">
-        {benefits.map((item) => (
-          <li><Icon name="check" size={19} />{item}</li>
-        ))}
-      </ul>
-      <Booking>Zgłoś firmę do pilotażu</Booking>
-    </div>
+    <ul class="reveal-stagger">
+      {benefits.map((item) => (
+        <li><Icon name="check" size={19} />{item}</li>
+      ))}
+    </ul>
+    <Booking>Zgłoś firmę do pilotażu</Booking>
   </div>
 </section>
 <style>
-  #pilotaz {
-    border-top: 1px solid var(--line);
-    padding-top: max(8px, calc(var(--space) - 23px));
-  }
+  #pilotaz { border-top: 1px solid var(--line); }
+  .intro { margin-bottom: 20px; }
+  .intro h2 { max-width: 18em; }
+  .intro .description { margin-top: .6em; max-width: 40em; }
   .panel {
     display: grid;
-    gap: 20px;
+    gap: 16px;
     padding: 22px 18px;
-    padding-top: 22px;
     border: 1px solid var(--line);
     border-radius: 16px;
     background: color-mix(in srgb, var(--paper) 72%, white);
   }
-  .intro h2 { max-width: 18em; }
-  .intro .description { margin-top: .6em; max-width: 40em; }
-  .aside { display: grid; gap: 16px; align-content: start; }
   ul { margin: 0; }
   ul li {
     display: flex;
@@ -59,22 +53,12 @@ const benefits = [
   }
   ul li:first-child { border-top: 1px solid var(--line); }
   ul :global(svg) { color: var(--rust); margin-top: 3px; flex: none; }
-  .aside :global(.button) { width: 100%; max-width: 100%; }
+  .panel :global(.button) { width: 100%; max-width: 100%; }
   @media (min-width: 421px) {
-    .aside :global(.button) { width: fit-content; }
+    .panel :global(.button) { width: fit-content; }
   }
   @media (min-width: 768px) {
-    #pilotaz { padding-top: max(12px, calc(var(--space) - clamp(26px, 4vw, 44px) - 1px)); }
-    .panel { gap: clamp(28px, 4vw, 40px); padding: clamp(26px, 4vw, 44px); }
-  }
-  @media (min-width: 960px) {
-    #pilotaz { padding-top: max(16px, calc(var(--space) - clamp(32px, 3.5vw, 48px) - 1px)); }
-    .panel {
-      grid-template-columns: 1.05fr 0.95fr;
-      align-items: start;
-      gap: clamp(32px, 4vw, 56px);
-      padding: clamp(32px, 3.5vw, 48px) clamp(32px, 3.8vw, 52px);
-    }
-    .aside { padding-top: 2.4em; }
+    .intro { margin-bottom: clamp(24px, 3vw, 36px); }
+    .panel { gap: 20px; padding: clamp(26px, 4vw, 44px); }
   }
 </style>

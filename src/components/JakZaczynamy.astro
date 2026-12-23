@@ -33,7 +33,7 @@
 </section>
 <style is:global>
   .jz{--jz-ink:#151513;--jz-muted:#5c5c55;--jz-line:#d2d2c8;--jz-bg:#fafaf5;--jz-accent:var(--orange, #ff651f);--jz-node:48px;
-    max-width:1200px;margin:0 auto;padding:0 18px 56px;padding-top:calc(var(--space) + 1.25rem + .45 * 1.5rem);color:var(--jz-ink);font-family:inherit}
+    width:min(calc(100% - 2 * var(--gutter)), 1500px);margin:0 auto;padding:0 0 56px;padding-top:calc(var(--space) + 1.25rem + .45 * 1.5rem);color:var(--jz-ink);font-family:inherit}
   .jz *{box-sizing:border-box;margin:0;min-width:0}
   .jz h2{text-wrap:balance}
   .jz-lead{margin-top:12px;color:var(--jz-muted);font-size:16px;line-height:1.5}
@@ -67,7 +67,7 @@
     .jz{padding-top:calc(var(--space) + 1.25rem + .45 * clamp(1.9rem, 3.3vw, 3.55rem))}
   }
   @media (min-width:900px){
-    .jz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:64px;padding-bottom:104px;padding-inline:24px}
+    .jz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:64px;padding-bottom:104px}
     .jz-head{position:sticky;top:120px;align-self:start}
     .jz-run{margin-top:0}
     .jz-list li{grid-template-columns:136px 1fr;gap:28px;min-height:158px;padding-bottom:0}

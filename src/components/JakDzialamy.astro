@@ -4,8 +4,8 @@ import heatPump from '../images/pompa-ogrod.jpg';
 ---
 <!-- Sekcja „Jak działamy”. Samodzielna: style, HTML i skrypt bez zależności. -->
 <section class="jd" id="jak-dzialamy" aria-labelledby="jd-title">
-  <h2 id="jd-title">Od reklamy do&nbsp;oględzin w&nbsp;Twoim kalendarzu</h2>
-  <p class="jd-lead">Tak może wyglądać droga jednego zapytania.</p>
+  <h2 id="jd-title">Tak puste miejsce w&nbsp;grafiku zamienia się&nbsp;w&nbsp;oględziny</h2>
+  <p class="jd-lead">Przykład jednego zapytania, od reklamy do terminu w Twoim kalendarzu.</p>
 
   <div class="jd-body">
     <div class="jd-stage" aria-hidden="true">
@@ -46,17 +46,17 @@ import heatPump from '../images/pompa-ogrod.jpg';
     </div>
 
     <ol class="jd-steps">
-      <li><button type="button"><time>19:41</time><span><strong>Anna widzi Twoją reklamę</strong><em>Promuje jedną usługę i&nbsp;mówi o&nbsp;Twojej ofercie, gwarancji i&nbsp;korzyściach.</em></span></button></li>
-      <li><button type="button"><time>19:43</time><span><strong>Odpowiada na kilka pytań</strong><em>Zapytanie pasuje, więc od razu dostajesz SMS-a i&nbsp;e-mail.</em></span></button></li>
-      <li><button type="button"><time>19:44</time><span><strong>Wybiera termin z&nbsp;linku</strong><em>Widzi tylko wolne godziny. Jeśli woli telefon, dostajesz jej numer i&nbsp;dzwonisz.</em></span></button></li>
-      <li><button type="button"><time>19:46</time><span><strong>Masz oględziny w&nbsp;kalendarzu</strong><em>Klientka dostaje potwierdzenie i&nbsp;przypomnienie.</em></span></button></li>
+      <li><button type="button"><time>19:41</time><span><strong>Anna widzi Twoją reklamę</strong><em>Promuje jedną usługę w Twojej okolicy i mówi o Twojej ofercie, gwarancji i korzyściach.</em></span></button></li>
+      <li><button type="button"><time>19:43</time><span><strong>Odpowiada na kilka pytań</strong><em>Dzięki nim nie jedziesz na oględziny w ciemno. Zapytanie pasuje, więc dostajesz SMS-a i e-mail.</em></span></button></li>
+      <li><button type="button"><time>19:44</time><span><strong>Wybiera termin z&nbsp;linku</strong><em>Nie czeka, aż ktoś oddzwoni. Jeśli woli telefon, dostajesz jej numer i dzwonisz.</em></span></button></li>
+      <li><button type="button"><time>19:46</time><span><strong>Masz oględziny w&nbsp;kalendarzu</strong><em>Klientka dostaje potwierdzenie i przypomnienie.</em></span></button></li>
     </ol>
     <div class="jd-track" aria-hidden="true"></div>
   </div>
 </section>
 <style is:global>
   .jd{--jd-ink:#151513;--jd-muted:#5c5c55;--jd-line:#e2e2da;--jd-bg:#fafaf5;--jd-accent:var(--orange, #ff651f);--jd-accent-ink:#b8430a;--jd-ok:#1c6b47;--jd-ease:cubic-bezier(.22,.8,.3,1);
-    position:relative;max-width:1200px;margin:0 auto;padding:0 18px 56px;padding-top:calc(var(--space) + 1.25rem + .45 * 1.5rem);color:var(--jd-ink);font-family:inherit}
+    position:relative;width:min(calc(100% - 2 * var(--gutter)), 1500px);margin:0 auto;padding:0 0 56px;padding-top:calc(var(--space) + 1.25rem + .45 * 1.5rem);color:var(--jd-ink);font-family:inherit}
   .jd *{box-sizing:border-box;margin:0;min-width:0}
   .jd h2{max-width:17em;text-wrap:balance}
   .jd-lead{margin-top:12px;color:var(--jd-muted);font-size:16px;line-height:1.5}
@@ -119,14 +119,14 @@ import heatPump from '../images/pompa-ogrod.jpg';
   @media (max-width:899px){
     .jd-stage{position:sticky;top:68px;z-index:2}
     .jd-steps{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
-    .jd-track{display:block;height:92vh}
+    .jd-track{display:block;height:148vh}
   }
   @media (min-width:768px){
     .jd{padding-top:calc(var(--space) + 1.25rem + .45 * clamp(1.9rem, 3.3vw, 3.55rem))}
   }
   @media (min-width:900px){
-    .jd{padding-bottom:104px;padding-inline:24px}
-    .jd-body{grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:20px 56px;margin-top:40px;min-height:780px}
+    .jd{padding-bottom:104px}
+    .jd-body{grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:20px 56px;margin-top:40px;min-height:1280px}
     .jd-stage{position:sticky;top:100px;align-self:start;height:520px}
     .jd-steps{position:sticky;top:128px;align-self:start}
     .jd-days,.jd-cols{grid-template-columns:56px repeat(5,minmax(0,1fr))}
@@ -193,9 +193,9 @@ import heatPump from '../images/pompa-ogrod.jpg';
         return 4;
       }
       const bodyTop = root.querySelector('.jd-body').getBoundingClientRect().top;
-      if (bodyTop > 120) return 1;
-      if (bodyTop > -20) return 2;
-      if (bodyTop > -140) return 3;
+      if (bodyTop > 20) return 1;
+      if (bodyTop > -220) return 2;
+      if (bodyTop > -460) return 3;
       return 4;
     }
 

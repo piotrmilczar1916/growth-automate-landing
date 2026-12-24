@@ -62,7 +62,7 @@ for (const scenario of ['empty', 'contact', 'calendar', 'prefill']) {
       await next.click();
       await expect(form.locator('[name=serviceType]').first()).toBeFocused();
       await fits();
-      await choose(scenario === 'contact' ? 'Inna usługa' : 'Pompy ciepła');
+      await choose(scenario === 'contact' ? 'Coś innego' : 'Pompy ciepła');
       if (scenario === 'contact') {
         await next.click();
         await expect(form.locator('[name=otherService]')).toBeFocused();

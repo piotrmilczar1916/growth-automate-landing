@@ -2,7 +2,7 @@
 import ContactLinks from './ContactLinks.astro';
 import Icon from './Icon.astro';
 import { site } from '../site';
-import { budgets, capacity, serviceTypes, textFields, volumes } from '../lead/fields';
+import { budgets, capacity, otherService, serviceTypes, textFields, volumes } from '../lead/fields';
 
 const consent = import.meta.env.PUBLIC_LEAD_CONSENT?.trim()
   || 'Zgadzam się na kontakt telefoniczny, SMS-owy i e-mailowy od Growth Automate w sprawie rozmowy o współpracy.';
@@ -48,7 +48,7 @@ const groups = [
               {options.map(option => (
                 <label class="choice">
                   <input type="radio" name={name} value={option} required aria-describedby={`${name}-error`} />
-                  <span>{option}</span>
+                  <span>{option === otherService ? 'Coś innego' : option}</span>
                 </label>
               ))}
               <p class="error" id={`${name}-error`}></p>

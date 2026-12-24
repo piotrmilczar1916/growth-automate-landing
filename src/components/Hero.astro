@@ -4,15 +4,15 @@ import Icon from './Icon.astro';
 ---
 <section class="wrap hero" aria-labelledby="headline">
   <div class="intro">
-    <p class="label">DLA WŁAŚCICIELI FIRM USŁUGOWYCH</p>
+    <p class="label">DLA FIRM MONTAŻOWYCH I INSTALACYJNYCH</p>
     <h1 id="headline">
       <span class="headline-line">Chcesz <span class="accent">więcej umówionych spotkań</span>,</span>
       <span class="headline-line">a&nbsp;mniej gonić za&nbsp;zapytaniami?</span>
     </h1>
-    <p class="description">Prowadzimy reklamy na Facebooku i&nbsp;Instagramie, a&nbsp;pasujące zapytania pomagamy zamienić w&nbsp;umówione oględziny.<span class="industry"> Pracujemy z&nbsp;firmami usługowymi, dziś głównie od pomp ciepła i&nbsp;klimatyzacji.</span></p>
+    <p class="description">Prowadzimy reklamy na Facebooku i&nbsp;Instagramie, a&nbsp;pasujące zapytania pomagamy zamienić w&nbsp;spotkania w&nbsp;Twoim kalendarzu. Pracujemy z&nbsp;firmami montażowymi i&nbsp;instalacyjnymi, dziś głównie od pomp ciepła i&nbsp;klimatyzacji.</p>
     <div><LeadForm /></div>
     <a class="secondary" href="#jak-dzialamy">Zobacz, jak działa system <Icon name="down" size={17}/></a>
-    <p class="location"><Icon name="pin" size={16}/> <span>Dla firm usługowych&nbsp;• HVAC: pompy ciepła i&nbsp;klimatyzacja&nbsp;•&nbsp;Polska</span></p>
+    <p class="location"><Icon name="pin" size={16}/> <span>Dla firm montażowych i&nbsp;instalacyjnych&nbsp;• Dziś głównie pompy ciepła i&nbsp;klimatyzacja&nbsp;•&nbsp;Polska</span></p>
   </div>
 </section>
 <style>
@@ -20,7 +20,6 @@ import Icon from './Icon.astro';
     padding-block: 20px 12px;
     text-align: center;
   }
-  .industry { display: none; }
   .intro .label {
     width: fit-content;
     max-width: 100%;
@@ -32,6 +31,9 @@ import Icon from './Icon.astro';
     font-size: 14px;
     letter-spacing: .02em;
     white-space: nowrap;
+  }
+  @media (max-width: 767px) {
+    .intro .label { font-size: 12.5px; letter-spacing: 0; padding-inline: .55em; gap: .35em; }
   }
   .intro .label::before {
     width: .55em;
@@ -88,6 +90,5 @@ import Icon from './Icon.astro';
   }
   @media (min-width: 960px) {
     .intro { padding-block: clamp(48px, 6vw, 100px); }
-    .industry { display: inline; }
   }
 </style>

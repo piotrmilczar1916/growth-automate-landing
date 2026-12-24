@@ -5,8 +5,8 @@ export const site = {
   email: import.meta.env.PUBLIC_CONTACT_EMAIL?.trim() || 'growthautomate.kontakt@gmail.com',
   phone: import.meta.env.PUBLIC_CONTACT_PHONE?.trim() || '+48 572 224 343',
   company: import.meta.env.PUBLIC_COMPANY_DETAILS?.trim() || '[[UZUPEŁNIJ: nazwa firmy, NIP, adres]]',
-  title: 'Growth Automate — więcej umówionych spotkań dla firm usługowych i HVAC',
-  description: 'Prowadzimy reklamy na Facebooku i Instagramie dla firm montujących pompy ciepła i klimatyzację. Pasujące zapytania pomagamy zamienić w umówione oględziny.',
+  title: 'Growth Automate — więcej umówionych spotkań dla firm montażowych i instalacyjnych',
+  description: 'Prowadzimy reklamy na Facebooku i Instagramie dla firm montażowych i instalacyjnych, m.in. od pomp ciepła i klimatyzacji. Pasujące zapytania pomagamy zamienić w umówione spotkania.',
 };
 
 export const navigation = [

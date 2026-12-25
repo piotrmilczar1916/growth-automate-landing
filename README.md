@@ -24,9 +24,9 @@ Statyczne strony w Astro i endpoint Netlify `POST /api/lead` (adapter `@astrojs/
 
 `src/components/LeadForm.astro` zawiera kroki i wygląd karty, `src/lead/client.ts` obsługuje nawigację, błędy i wysyłkę. Wspólna walidacja jest w `src/lead/fields.ts`, a przekazanie do GHL w `src/pages/api/lead.ts`.
 
-Zmapuj w workflow pola JSON: `serviceType`, `otherService`, `city`, `volume`, `capacity`, `budget`, `company`, `firstName`, `phone`, `email`, `consent` (boolean), `timestamp` (ISO UTC), `pageUrl`, `tag`, `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `referrer`. Źródło bez UTM to `organic`. W przeglądarce między odsłonami przechowywane są tylko parametry kampanii i referrer, nie odpowiedzi.
+Zmapuj w workflow pola JSON: `serviceType`, `otherService`, `city`, `jobValue`, `budget`, `company`, `firstName`, `phone`, `email`, `consent` (boolean), `timestamp` (ISO UTC), `pageUrl`, `tag`, `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `referrer`. Źródło bez UTM to `organic`. W przeglądarce między odsłonami przechowywane są tylko parametry kampanii i referrer, nie odpowiedzi.
 
-Serwer przypisuje `pasuje`, gdy usługa nie jest „Inna usługa”, budżet nie jest „Poniżej 1 500 zł” ani „Jeszcze nie wiem”, a nowe zlecenia można przyjąć od razu albo w ciągu 1–3 miesięcy. Kalendarz pojawia się po wysłaniu, chyba że wybrano „Na razie nie” albo „Poniżej 1 500 zł”. Pozostałe zgłoszenia mają `do-sprawdzenia`. Limit 8 prób na minutę na IP działa w pamięci jednej instancji funkcji, nie jest współdzielony między instancjami Netlify.
+Serwer przypisuje `pasuje`, gdy usługa nie jest „Coś innego”, a budżet nie jest „Poniżej 1 500 zł” ani „Jeszcze nie wiem”. Kalendarz pojawia się po wysłaniu, chyba że wybrano „Poniżej 1 500 zł”. Pozostałe zgłoszenia mają `do-sprawdzenia`. Limit 8 prób na minutę na IP działa w pamięci jednej instancji funkcji, nie jest współdzielony między instancjami Netlify.
 
 ## Edycja
 

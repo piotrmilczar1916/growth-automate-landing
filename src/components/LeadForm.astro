@@ -2,7 +2,7 @@
 import ContactLinks from './ContactLinks.astro';
 import Icon from './Icon.astro';
 import { site } from '../site';
-import { budgets, capacity, otherService, serviceTypes, textFields, volumes } from '../lead/fields';
+import { budgets, jobValues, otherService, serviceTypes, textFields } from '../lead/fields';
 
 const consent = import.meta.env.PUBLIC_LEAD_CONSENT?.trim()
   || 'Zgadzam się na kontakt telefoniczny, SMS-owy i e-mailowy od Growth Automate w sprawie rozmowy o współpracy.';
@@ -11,18 +11,17 @@ const calendarReady = URL.canParse(site.bookingUrl) && (
   || (import.meta.env.DEV && ['localhost', '127.0.0.1'].includes(new URL(site.bookingUrl).hostname))
 );
 const questions = [
-  'Co montujesz?',
-  'Ile montaży robicie miesięcznie?',
+  'Co głównie montujecie?',
+  'Ile zwykle kosztuje u Was jedno zlecenie?',
   'Jak się z\u00A0Tobą skontaktować?',
 ];
 const groups = [
   { step: 1, name: 'serviceType', options: serviceTypes },
-  { step: 2, name: 'volume', options: volumes },
-  { step: 2, name: 'capacity', options: capacity, label: 'Kiedy możesz przyjąć nowe zlecenia?' },
+  { step: 2, name: 'jobValue', options: jobValues },
   {
     step: 2, name: 'budget', options: budgets,
-    label: 'Ile miesięcznie możesz wydać na reklamy?',
-    hint: 'Płacisz bezpośrednio do Meta',
+    label: 'Ile miesięcznie możecie wydać na reklamy?',
+    hint: 'Płacicie bezpośrednio do Meta',
   },
 ];
 ---
@@ -39,8 +38,8 @@ const groups = [
         <span aria-live="polite">1 z {questions.length}</span>
       </div>
       {questions.map((question, index) => (
-        <div data-step hidden={index !== 0} role="group" aria-labelledby={index === 1 ? 'volume-question' : `question-${index}`}>
-          <h3 id={index === 1 ? 'volume-question' : `question-${index}`} tabindex="-1">{question}</h3>
+        <div data-step hidden={index !== 0} role="group" aria-labelledby={`question-${index}`}>
+          <h3 id={`question-${index}`} tabindex="-1">{question}</h3>
           {groups.filter(group => group.step === index + 1).map(({ name, options, label, hint }) => (
             <fieldset>
               <legend class:list={{ visuallyHidden: !label }}>{label || question}</legend>
@@ -48,7 +47,7 @@ const groups = [
               {options.map(option => (
                 <label class="choice">
                   <input type="radio" name={name} value={option} required aria-describedby={`${name}-error`} />
-                  <span>{option === otherService ? 'Coś innego' : option}</span>
+                  <span>{option}</span>
                 </label>
               ))}
               <p class="error" id={`${name}-error`}></p>
@@ -57,7 +56,7 @@ const groups = [
           {index === 0 && (
             <div class="field" hidden data-extra>
               <label>
-                Jaką usługę oferujesz?
+                Jaką usługę oferujecie?
                 <input type="text" name="otherService" disabled maxlength="160" required
                   aria-describedby="otherService-error" />
               </label>
@@ -77,14 +76,13 @@ const groups = [
           {index === 2 && (
             <>
               <div class="consent">
-                <input type="checkbox" id="consent" name="consent" required aria-describedby="consent-error purpose" />
+                <input type="checkbox" id="consent" name="consent" required aria-describedby="consent-error" />
                 <div>
                   <label for="consent">{consent}</label>
                   <a href={site.privacyUrl} target="_blank" rel="noopener">Polityka prywatności</a>
                 </div>
               </div>
               <p class="error" id="consent-error"></p>
-              <p class="hint" id="purpose">Dane posłużą do kontaktu w sprawie rozmowy.</p>
             </>
           )}
         </div>
@@ -163,7 +161,7 @@ const groups = [
   .consent { align-items: flex-start; font-size: 14px; }
   .consent a { color: var(--rust); text-decoration: underline; margin-left: .25em; }
   .hint, .error { font-size: 14px; font-weight: 510; color: var(--muted); }
-  #purpose, .error:not(:empty) { margin-top: 7px; }
+  .error:not(:empty) { margin-top: 7px; }
   .error { color: var(--rust); }
   .field input[aria-invalid="true"] { border-color: var(--rust); }
   .controls { margin-top: 16px; justify-content: space-between; }

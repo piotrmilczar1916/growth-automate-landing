@@ -62,33 +62,30 @@ for (const scenario of ['empty', 'contact', 'calendar', 'prefill']) {
       await next.click();
       await expect(form.locator('[name=serviceType]').first()).toBeFocused();
       await fits();
-      await choose(scenario === 'contact' ? 'Coś innego' : 'Pompy ciepła');
+      await choose(scenario === 'contact' ? 'Coś innego' : 'Pompy ciepła, klimatyzacja, wentylacja');
       if (scenario === 'contact') {
         await next.click();
         await expect(form.locator('[name=otherService]')).toBeFocused();
         await form.locator('[name=otherService]').fill('TEST');
       }
-      await form.locator('#city').fill('TEST');
-      await form.locator('#city').press('Enter');
-      await expect(form.locator('#volume-question')).toHaveText(
-        scenario === 'contact' ? 'Ile zleceń robicie miesięcznie?' : 'Ile montaży robicie miesięcznie?',
-      );
+      await next.click();
+      await expect(form.locator('#question-1')).toHaveText('Ile zwykle kosztuje u Was jedno zlecenie?');
       await fits();
       await next.click();
-      await expect(form.locator('#volume-error')).not.toBeEmpty();
-      await choose('Do 3');
-      await choose(scenario === 'contact' ? 'Na razie nie' : 'Od razu');
+      await expect(form.locator('#jobValue-error')).not.toBeEmpty();
+      await choose('Do 5 000 zł');
       await choose(scenario === 'contact' ? 'Poniżej 1 500 zł' : scenario === 'empty' ? 'Jeszcze nie wiem' : '1 500–3 000 zł');
       await fits();
       await form.getByText('Wstecz').click();
-      await expect(form.locator('#city')).toHaveValue('TEST');
+      await expect(form.locator(`[name=serviceType][value="${scenario === 'contact' ? 'Coś innego' : 'Pompy ciepła, klimatyzacja, wentylacja'}"]`)).toBeChecked();
       await next.click();
-      await expect(form.locator('[name=volume][value="Do 3"]')).toBeChecked();
+      await expect(form.locator('[name=jobValue][value="Do 5 000 zł"]')).toBeChecked();
       await next.click();
       await expect(form.locator('.progress span')).toHaveText('3 z 3');
       const sendLabel = scenario === 'contact' || scenario === 'empty' ? 'Wyślij zgłoszenie' : 'Wyślij i wybierz termin';
       const send = form.getByRole('button', { name: sendLabel });
       await expect(send).toBeVisible();
+      await form.locator('#city').fill('TEST');
       await form.locator('#company').fill('TEST');
       await form.locator('#firstName').fill('Test');
       await form.locator('#phone').fill('12');
@@ -127,8 +124,8 @@ for (const scenario of ['empty', 'contact', 'calendar', 'prefill']) {
       expect(leads).toHaveLength(1);
       expect(leads[0]).toMatchObject({
         company: 'TEST', city: 'TEST', firstName: 'Test', consent: true,
-        volume: 'Do 3',
-        capacity: scenario === 'contact' ? 'Na razie nie' : 'Od razu',
+        jobValue: 'Do 5 000 zł',
+        serviceType: scenario === 'contact' ? 'Coś innego' : 'Pompy ciepła, klimatyzacja, wentylacja',
         budget: scenario === 'contact' ? 'Poniżej 1 500 zł' : scenario === 'empty' ? 'Jeszcze nie wiem' : '1 500–3 000 zł',
         utm_source: 'test', utm_medium: 'm', utm_campaign: 'c', utm_content: 'a', utm_term: 't',
         referrer, pageUrl: `${base}/`, timestamp: expect.any(String),
@@ -141,16 +138,15 @@ for (const scenario of ['empty', 'contact', 'calendar', 'prefill']) {
         expect((await post({ consent: false })).status()).toBe(422);
         expect((await post({ website: 'TEST' })).status()).toBe(400);
         expect((await post({ budget: 'spoza listy' })).status()).toBe(422);
-        for (const fields of [{ budget: 'Poniżej 1 500 zł' }, { capacity: 'Na razie nie' }]) {
-          const held = await post({ ...fields, utm_source: '' });
-          expect(held.status()).toBe(200);
-          expect(await held.json()).toEqual({ ok: true, calendar: null });
-          expect(leads.at(-1)).toMatchObject({ tag: 'do-sprawdzenia', utm_source: 'organic' });
-        }
-        expect((await post({ budget: 'Jeszcze nie wiem', capacity: 'W ciągu 1–3 miesięcy', tag: 'do-sprawdzenia' })).status()).toBe(200);
+        const held = await post({ budget: 'Poniżej 1 500 zł', utm_source: '' });
+        expect(held.status()).toBe(200);
+        expect(await held.json()).toEqual({ ok: true, calendar: null });
+        expect(leads.at(-1)).toMatchObject({ tag: 'do-sprawdzenia', utm_source: 'organic' });
+        expect((await post({ budget: 'Jeszcze nie wiem', tag: 'do-sprawdzenia' })).status()).toBe(200);
         expect(leads.at(-1)?.tag).toBe('do-sprawdzenia');
-        expect((await post({ capacity: 'W ciągu 1–3 miesięcy', budget: '3 000–5 000 zł' })).status()).toBe(200);
+        expect((await post({ budget: 'Powyżej 3 000 zł' })).status()).toBe(200);
         expect(leads.at(-1)?.tag).toBe('pasuje');
+        expect((await post({})).status()).toBe(200);
         expect((await post({})).status()).toBe(429);
       }
     } finally {

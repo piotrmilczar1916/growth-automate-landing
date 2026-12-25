@@ -25,7 +25,6 @@ export function setupLeadForm(form: HTMLFormElement) {
   const next = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
   const nextLabel = next.querySelector('span')!;
   const alert = form.querySelector('#send-error')!;
-  const volumeQuestion = form.querySelector('#volume-question')!;
   let index = 0;
 
   function updateForm() {
@@ -34,10 +33,8 @@ export function setupLeadForm(form: HTMLFormElement) {
     const input = form.querySelector<HTMLInputElement>('input[name="otherService"]')!;
     input.disabled = !other;
     input.closest<HTMLElement>('[data-extra]')!.hidden = !other;
-    volumeQuestion.textContent = other ? 'Ile zleceń robicie miesięcznie?' : 'Ile montaży robicie miesięcznie?';
     if (index !== steps.length - 1) return;
     const calendar = form.dataset.calendar === 'yes' && !skipCalendar({
-      capacity: String(values.get('capacity') || ''),
       budget: String(values.get('budget') || ''),
     });
     nextLabel.textContent = calendar ? 'Wyślij i wybierz termin' : 'Wyślij zgłoszenie';
@@ -52,11 +49,11 @@ export function setupLeadForm(form: HTMLFormElement) {
     nextLabel.textContent = index === steps.length - 1 ? nextLabel.textContent : 'Dalej';
     updateForm();
     alert.textContent = '';
-    const heading = steps[index].querySelector('h3')!;
-    heading.focus({ preventScroll: true });
+    const card = form.closest('.card') ?? form;
     const header = document.querySelector('header')?.getBoundingClientRect().height || 0;
-    const top = heading.getBoundingClientRect().top + window.scrollY - header - 8;
-    window.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    const top = card.getBoundingClientRect().top + window.scrollY - header - 8;
+    window.scrollTo({ top: Math.max(0, top), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    steps[index].querySelector('h3')!.focus({ preventScroll: true });
   }
 
   function showErrors(errors: Record<string, string>, allSteps = false) {
@@ -95,7 +92,7 @@ export function setupLeadForm(form: HTMLFormElement) {
   form.addEventListener('input', event => {
     const input = event.target;
     if (!(input instanceof HTMLInputElement)) return;
-    if (['serviceType', 'capacity', 'budget'].includes(input.name)) updateForm();
+    if (['serviceType', 'budget'].includes(input.name)) updateForm();
     if (input.hasAttribute('aria-invalid')) {
       form.querySelectorAll(`[name="${input.name}"]`).forEach(item => item.removeAttribute('aria-invalid'));
       form.querySelector(`#${input.name}-error`)!.textContent = '';

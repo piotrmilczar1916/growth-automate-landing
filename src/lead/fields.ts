@@ -1,24 +1,28 @@
-export const otherService = 'Inna usługa';
+export const otherService = 'Coś innego';
 export const unknownBudget = 'Jeszcze nie wiem';
 export const lowestBudget = 'Poniżej 1 500 zł';
-export const unavailable = 'Na razie nie';
 
-export const serviceTypes = ['Pompy ciepła', 'Klimatyzacja', 'Pompy ciepła i klimatyzacja', otherService];
-export const volumes = ['Do 3', '4–10', 'Ponad 10'];
-export const capacity = ['Od razu', 'W ciągu 1–3 miesięcy', unavailable];
-export const budgets = [lowestBudget, '1 500–3 000 zł', '3 000–5 000 zł', 'Powyżej 5 000 zł', unknownBudget];
+export const serviceTypes = [
+  'Pompy ciepła, klimatyzacja, wentylacja',
+  'Fotowoltaika i magazyny energii',
+  'Okna, drzwi, bramy',
+  'Tarasy, pergole, ogrodzenia',
+  otherService,
+];
+export const jobValues = ['Do 5 000 zł', '5 000–15 000 zł', '15 000–30 000 zł', 'Ponad 30 000 zł'];
+export const budgets = [lowestBudget, '1 500–3 000 zł', 'Powyżej 3 000 zł', unknownBudget];
 export const utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const;
 
 export const textFields = [
-  { step: 1, name: 'city', label: 'Gdzie montujesz?', type: 'text', autocomplete: 'address-level2', max: 160, placeholder: 'np. Radom i okolice' },
+  { step: 3, name: 'city', label: 'Gdzie montujecie?', type: 'text', autocomplete: 'address-level2', max: 160, placeholder: 'np. Radom i okolice' },
   { step: 3, name: 'company', label: 'Nazwa firmy', type: 'text', autocomplete: 'organization', max: 160 },
   { step: 3, name: 'firstName', label: 'Imię', type: 'text', autocomplete: 'given-name', max: 160 },
   { step: 3, name: 'phone', label: 'Telefon', type: 'tel', autocomplete: 'tel', max: 32 },
   { step: 3, name: 'email', label: 'E-mail', type: 'email', autocomplete: 'email', max: 254 },
 ] as const;
 
-export function skipCalendar(lead: { capacity: string; budget: string }) {
-  return lead.capacity === unavailable || lead.budget === lowestBudget;
+export function skipCalendar(lead: { budget: string }) {
+  return lead.budget === lowestBudget;
 }
 
 // Ten sam zestaw reguł działa przed przejściem do kolejnego kroku i w API.
@@ -52,8 +56,7 @@ export function validateLead(raw: Record<string, unknown>) {
     serviceType,
     otherService: serviceType === otherService ? text('otherService') : '',
     city: text('city'),
-    volume: choice('volume', volumes),
-    capacity: choice('capacity', capacity),
+    jobValue: choice('jobValue', jobValues),
     budget: choice('budget', budgets),
     company: text('company'),
     firstName: text('firstName'),
